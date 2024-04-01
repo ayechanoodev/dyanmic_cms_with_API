@@ -70,6 +70,10 @@ class MainCategoryResource extends Resource
                 FileUpload::make('cover_img'),
                 TextInput::make('slug')->required(),
                 Checkbox::make('published'),
+                Checkbox::make('is_child')
+                    ->live(),
+                Select::make('parent_id')
+                    ->options(MainCategory::all()->pluck('name','id'))
 
 
 
