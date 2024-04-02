@@ -16,4 +16,14 @@ class EditPractical extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        if($data['goto']){
+            $data['link_exist'] = true;
+    }
+//        unset($data['is_admin']);
+
+        return $data;
+    }
 }

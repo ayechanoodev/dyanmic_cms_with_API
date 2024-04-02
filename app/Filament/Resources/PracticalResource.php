@@ -8,12 +8,18 @@ use App\Models\MainCategory;
 use App\Models\Practical;
 use App\Models\Type;
 use Filament\Forms;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Checkbox;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\Section;
 
 class PracticalResource extends Resource
 {
@@ -25,8 +31,36 @@ class PracticalResource extends Resource
     {
         return $form
             ->schema([
-               Forms\Components\Select::make('type_id')
-                    ->options()
+
+                TextInput::make('en_title')
+                    ->label('Title in EN ')->required(),
+                TextInput::make('mm_title')
+                    ->label('Title in MM'),
+                TextInput::make('en_desc')
+                    ->label('Short Description in EN')->required(),
+
+                TextInput::make('mm_desc')
+                    ->label('Short Description in MM'),
+
+                FileUpload::make('cover_img')->columnSpan(1)->required(),
+
+                Checkbox::make('link_exist')->label('add link?')->live(),
+                TextInput::make('link_en_name')->label('Text in EM')->visible(fn(Forms\Get $get) => $get('link_exist') )->required(fn(Forms\Get $get) => $get('link_exist')),
+                TextInput::make('link_mm_name')->label('Text in MM')->visible(fn(Forms\Get $get) => $get('link_exist') ),
+
+                Select::make('goto')
+                    ->label('Choose Redirect Link')
+                    ->options(MainCategory::all()->pluck('name', 'id'))
+                    ->visible(fn(Forms\Get $get) => $get('link_exist') )
+                    ->required(fn(Forms\Get $get) => $get('link_exist') ),
+
+
+                Select::make('main_category_id')
+                    ->options(MainCategory::all()->pluck('name', 'id'))
+                    ->required(),
+
+
+
             ]);
     }
 
@@ -34,7 +68,9 @@ class PracticalResource extends Resource
     {
         return $table
             ->columns([
-                //
+                Tables\Columns\TextColumn::make('en_title')->label('name'),
+                Tables\Columns\TextColumn::make('cover_img')->label('Thumbnail'),
+                Tables\Columns\TextColumn::make('category.name'),
             ])
             ->filters([
                 //
