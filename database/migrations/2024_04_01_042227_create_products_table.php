@@ -14,16 +14,16 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('name')->nullable();
-            $table->string('application')->nullable();
-            $table->string('segmentation')->nullable();
             $table->string('overview')->nullable();
             $table->string('specification')->nullable();
             $table->string('feature')->nullable();
             $table->string('image')->nullable();
-            $table->unsignedBigInteger('category_id');
-            // $table->foreign('category_id')
-            //         ->references('id')
-            //         ->on('main_categories');
+            $table->unsignedBigInteger('main_category_id');
+             $table->foreign('main_category_id')
+                     ->references('id')
+                     ->on('main_categories')
+                    ->onDelete('cascade')
+                    ->onUpdate('cascade');
             $table->timestamps();
         });
     }

@@ -4,6 +4,8 @@ namespace App\Filament\Resources\MainCategoryResource\Pages;
 
 use App\Filament\Resources\MainCategoryResource;
 use Filament\Actions;
+use Filament\Forms\Components\Checkbox;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditMainCategory extends EditRecord
@@ -16,4 +18,16 @@ class EditMainCategory extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+    protected function mutateFormDataBeforeEdit(array $data): array
+    {
+        dd('hie');
+//        $data['user_id'] = auth()->id();
+        if($data['link_exist'] == false){
+            unset($data['link_exist']);
+        }
+
+        return $data;
+    }
+
+
 }

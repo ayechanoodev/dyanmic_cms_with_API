@@ -11,15 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('main_fields', function (Blueprint $table) {
+        Schema::create('fields', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('product_id');
+
+            $table->unsignedBigInteger('main_category_id');
             $table->string('name')->nullable();
-            $table->foreign('product_id')
-                    ->references('id')
-                    ->on('products')
-                    ->onDelete('cascade')
-                    ->onUpdate('cascade');
+            $table->foreign('main_category_id')
+                ->references('id')
+                ->on('main_categories')
+                ->onDelete('cascade')
+                ->onUpdate('cascade');
             $table->timestamps();
         });
     }
@@ -29,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('main_fields');
+        Schema::dropIfExists('fields');
     }
 };

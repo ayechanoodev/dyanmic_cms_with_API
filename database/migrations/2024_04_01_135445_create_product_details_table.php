@@ -15,13 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('value');
             $table->unsignedBigInteger('product_id');
-            $table->unsignedBigInteger('main_field_id');
+            $table->unsignedBigInteger('field_id');
             $table->foreign('product_id')->references('id')
                     ->on('products')
                     ->onDelete('cascade')
                     ->onUpdate('cascade');
-            $table->foreign('main_field_id')->references('id')
-                    ->on('main_fields')
+            $table->foreign('field_id')->references('id')
+                    ->on('fields')
                     ->onDelete('cascade')
                     ->onUpdate('cascade');
             $table->timestamps();
