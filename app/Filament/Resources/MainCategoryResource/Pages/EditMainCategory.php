@@ -18,14 +18,11 @@ class EditMainCategory extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
-    protected function mutateFormDataBeforeEdit(array $data): array
+    protected function mutateFormDataBeforeFill(array $data): array
     {
-        dd('hie');
-//        $data['user_id'] = auth()->id();
-        if($data['link_exist'] == false){
-            unset($data['link_exist']);
-        }
-
+            if($data['parent_id']){
+                $data['is_child'] = true;
+            }
         return $data;
     }
 

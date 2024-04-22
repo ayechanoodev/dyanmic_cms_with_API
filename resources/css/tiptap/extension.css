@@ -1,0 +1,11 @@
+
+.tiptap-toolbar button{
+
+    box-shadow: none;
+
+}
+.tiptap-content {
+    *{
+        color: #fff !important;
+    }
+}

@@ -22,7 +22,9 @@ use Filament\Tables\Columns\TextColumn;
 
 class ProductDetailResource extends Resource
 {
+    protected static ?string $navigationGroup = 'Product Settings';
     protected static ?string $model = ProductDetail::class;
+    protected static ?int $navigationSort = 9;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 

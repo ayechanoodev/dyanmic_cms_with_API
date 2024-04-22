@@ -9,7 +9,7 @@ class ProductDetail extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['product_id', 'main_field_id', 'value'];
+    protected $fillable = ['product_id', 'field_id', 'value'];
 
     public function product()
     {

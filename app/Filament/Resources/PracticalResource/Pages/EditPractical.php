@@ -21,7 +21,10 @@ class EditPractical extends EditRecord
     {
         if($data['goto']){
             $data['link_exist'] = true;
-    }
+        }
+
+
+
 //        unset($data['is_admin']);
 
         return $data;

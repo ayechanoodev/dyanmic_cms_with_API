@@ -30,5 +30,10 @@ class MainCategory extends Model
         }
     }
 
+    public  function  children()
+    {
+        return $this->hasMany(MainCategory::class, 'parent_id','id');
+    }
+
 
 }

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Models\Field;
 use Filament\Forms;
 use Filament\Tables;
 use App\Models\Product;
@@ -17,72 +18,160 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\RichEditor;
 use Illuminate\Database\Eloquent\Builder;
 use Filament\Forms\Components\MarkdownEditor;
 use App\Filament\Resources\ProductResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\ProductResource\RelationManagers;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Tabs;
+use Filament\Forms\Components\Grid;
+use Filament\Forms\Get;
+use FilamentTiptapEditor\TiptapEditor;
+
+use Illuminate\Database\Eloquent\Model;
+
+
 
 class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
+    protected static ?int $navigationSort = 9;
+
+    protected static ?string $navigationGroup = 'Product Settings';
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    public static function styles(): array
+    {
+
+    }
+
     public static function form(Form $form): Form
     {
+
         return $form
             ->schema([
-                TextInput::make('name'),
+                Section::make()
+                ->schema([
+                    TextInput::make('name'),
 
-                Select::make('category_id')->label('Choose Category')->options(
-                    ['1' => 'Fire',
-                    '2' => 'Flue']
-                )
-                ->searchable()
-                ->required(),
-                TagsInput::make('application')->label('Application')
-                ->suggestions([
-                    'Argiculture',
-                    'Automotive',
-                    'Construction',
-                    'Defense',
-                    'Fire pumps',
-                    'Marine',
-                ])
-                ->required(),
-                TagsInput::make('segmentation')->label('Segmentation')
-                ->suggestions([
-                    'Argiculture',
-                    'Data Center',
-                    'Healthcare',
-                    'Oil & Gas',
-                    'Fire Utility',
-                    'Telecom/IT',
-                ])
-                ->required(),
-                FileUpload::make('image')
-                ->panelAspectRatio('2.5:1'),
-                MarkdownEditor::make('overview')->label('Overview'),
-                RichEditor::make('specification')->toolbarButtons([
+                    Select::make('application')
+                        ->multiple()
+                        ->options( MainCategory::doesnthave('children')->get()->pluck('name','id')),
 
-                    'blockquote',
-                    'bold',
-                    'h2',
-                    'h3',
-                    'undo',
-                ])->label('Specification'),
 
-                RichEditor::make('feature')->toolbarButtons([
+                    Select::make('main_category_id')->label('Choose Category')
+                        ->options(
+                            fn($record) => (MainCategory::doesntHave('children')->with('parent')->get()->groupBy('parent.name')->map->pluck('name','id'))
+                        )
+                        ->getOptionLabelFromRecordUsing(fn (Model $record) => dd($record))
+                        ->searchable()
+                        ->required()
+                        ->live()
+                        ->afterStateUpdated(fn(Select $component) => $component->getContainer()->getComponent('dynamicProductFields')->getChildComponentContainer()->fill()),
 
-                    'blockquote',
-                    'bold',
-                    'h2',
-                    'h3',
-                    'undo',
-                ])->label('Feature'),
-            ]);
+                    Grid::make(2)
+                        ->label('i am here')
+                        ->schema(function (Get $get) :array {
+
+                            $parent_cat =  MainCategory::where('id',$get('main_category_id'))->first();
+
+                            if($parent_cat){
+                                $fields = Field::with('category')->where('main_category_id',$parent_cat->parent_id)
+                                    ->get();
+
+                                $list[$parent_cat->name] = [];
+                                $list['default'] = [];
+
+                                foreach($fields as $field){
+                                    $item =
+                                        TextInput::make("field.{$field->id}")
+                                            ->label($field->name);
+                                    array_push($list[$parent_cat->name],$item);
+                                }
+                                return $list[$parent_cat->name];
+
+                            }else{
+                                return [];
+                            }
+
+                        })->key('dynamicProductFields'),
+
+                ])->columnSpan(2),
+
+                Section::make()
+                    ->schema([
+                        FileUpload::make('image'),
+                        Textarea::make('cover_desc')->rows(3)
+                    ])->columnSpan(1),
+
+                Grid::make()
+                    ->schema([
+                        Tabs::make('general_info')
+                            ->tabs([
+
+                                Tabs\Tab::make('Overview')
+                                    ->schema([
+                                        RichEditor::make('overview')->hiddenLabel()
+                                            ->toolbarButtons([
+                                                'blockquote',
+                                                'bold',
+                                                'bulletList',
+                                                'h2',
+                                                'h3',
+                                                'italic',
+                                                'link',
+                                                'orderedList',
+                                                'redo',
+                                                'strike',
+                                                'underline',
+                                                'undo',
+
+                                            ])
+                                    ]),
+
+                                Tabs\Tab::make('Specifications')
+                                    ->schema([
+                                        TiptapEditor::make('specification')
+                                            ->profile('default')
+                                            ->required()
+                                            ->disableFloatingMenus()
+                                            ->disableBubbleMenus()
+                                            ->extraInputAttributes(['style' => 'min-height: 12rem;']),
+
+                                    ]),
+
+
+                                Tabs\Tab::make('Features')
+                                    ->schema([
+                                        RichEditor::make('features')->hiddenLabel()->toolbarButtons([
+                                            'blockquote',
+                                            'bold',
+                                            'bulletList',
+                                            'h2',
+                                            'h3',
+                                            'italic',
+                                            'link',
+                                            'orderedList',
+                                            'redo',
+                                            'strike',
+                                            'underline',
+                                            'undo',
+                                        ])
+                                    ]),
+
+                            ])
+                    ])->columns(1),
+
+
+
+
+
+
+            ])->columns(3);
     }
 
     public static function table(Table $table): Table
@@ -94,9 +183,21 @@ class ProductResource extends Resource
 
                 TextColumn::make('category.name'),
                 ImageColumn::make('image'),
-                TextColumn::make('application'),
-                TextColumn::make('segmentation'),
-                TextColumn::make('overview')
+                TextColumn::make('applications')
+                    ->getStateUsing( function (Model $record){
+
+
+                       foreach($record->applications as $k=>$app){
+                           $string =$app->maincategory->name;
+                           if($k != count($record->applications)-1){
+                               $string .= ',';
+                           }
+
+                       }
+
+                       return $string;
+                    })
+
             ])
             ->filters([
                 //

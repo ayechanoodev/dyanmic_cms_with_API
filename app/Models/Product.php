@@ -9,7 +9,8 @@ class Product extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'application', 'overview', 'specification', 'feature', 'image', 'category_id', 'segmentation'];
+    protected $fillable = ['name', 'application', 'overview', 'specification', 'feature', 'image',
+        'main_category_id', 'segmentation'];
 
     protected $casts = [
         'application' => 'array',
@@ -18,16 +19,28 @@ class Product extends Model
 
     public function category()
     {
-        return $this->belongsTo(MainCategory::class);
+        return $this->belongsTo(MainCategory::class,'main_category_id','id');
     }
 
-    public function mainField()
+    public function fileds()
     {
         return $this->belongsToMany(MainField::class, 'id', 'product_id');
     }
 
-    public function productDetail()
+    public function productDetails()
     {
-        return $this->hasMany(ProductDetail::class, 'id', 'product_id');
+        return $this->hasMany(ProductDetail::class, 'product_id', 'id');
     }
+
+    public  function applications()
+    {
+        return $this->hasMany(Application::class);
+    }
+
+    public  function getApplicationAttribute()
+    {
+        return $this->hasMany(Application::class)->pluck('main_category_id');
+    }
+
+
 }

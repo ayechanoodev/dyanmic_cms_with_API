@@ -23,7 +23,9 @@ use Filament\Forms\Components\Section;
 
 class PracticalResource extends Resource
 {
+    protected static ?string $navigationGroup = 'Pages';
     protected static ?string $model = Practical::class;
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 

@@ -27,6 +27,8 @@ use Filament\Forms\Components\RichEditor;
 
 class MainCategoryResource extends Resource
 {
+    protected static ?string $navigationGroup = 'Site Settings';
+    protected static ?int $navigationSort = 10;
 
     protected static ?string $model = MainCategory::class;
 
@@ -67,13 +69,15 @@ class MainCategoryResource extends Resource
                 Textarea::make('cover_mm_desc')->label('Cover Description in MM')->rows(5)
                     ->cols(10),
 
-                FileUpload::make('cover_img'),
+
+
                 TextInput::make('slug')->required(),
                 Checkbox::make('published'),
                 Checkbox::make('is_child')
                     ->live(),
                 Select::make('parent_id')
                     ->options(MainCategory::all()->pluck('name','id'))
+                    ->visible(fn(GET $get) => $get('is_child') == true  )
 
 
 
