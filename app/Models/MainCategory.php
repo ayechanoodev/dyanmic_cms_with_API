@@ -36,4 +36,14 @@ class MainCategory extends Model
     }
 
 
+    public  function products()
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    public  function practicals()
+    {
+        return $this->hasMany(Practical::class);
+    }
+
 }

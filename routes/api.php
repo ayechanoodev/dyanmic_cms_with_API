@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\FrontEndController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,3 +18,17 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+
+// get Type
+
+Route::get('/types', [FrontEndController::class, 'getTypes']);
+
+//category and sub categories get
+
+Route::get('/main-categories', [FrontEndController::class, 'getMaincategories']);
+Route::get('/sub-categories', [FrontEndController::class, 'getSubCategories']);
+
+
+Route::get('/page', [\App\Http\Controllers\Api\PageController::class, 'getPage']);
+

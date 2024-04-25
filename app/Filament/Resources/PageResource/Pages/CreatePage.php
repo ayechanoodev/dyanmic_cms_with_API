@@ -50,10 +50,15 @@ class CreatePage extends CreateRecord
 
             //page_footer create
 
+        if(array_key_exists('footer_id', $data) && !is_null($data['footer_id'])){
+
             PageFooter::create([
                 'page_id' => $page->id,
                 'footer_id' => $data['footer_id']
             ]);
+
+        }
+
 
             return $page;
 

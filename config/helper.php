@@ -9,5 +9,9 @@ return [
         '1' => 'row',
         '2' => 'square-card',
         '3' => 'circle-card'
-    ]
+    ],
+    'action_link_type' => [
+        '1' => 'internal',
+    '0' => 'external'
+]
 ];

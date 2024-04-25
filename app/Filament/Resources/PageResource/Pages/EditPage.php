@@ -41,7 +41,10 @@ class EditPage extends EditRecord
                array_push($data['banners'], $item);
        }
 
-       $data['footer_id'] = $model->footer->id;
+       if($model->footer){
+           $data['footer_id'] = $model->footer->id;
+       }
+
 
 
 
@@ -83,9 +86,15 @@ class EditPage extends EditRecord
         }
 
 
-        $record->footer->update([
-            'footer_id' => $data['footer_id']
-        ]);
+        if(array_key_exists('footer_id', $data) && !is_null($data['footer_id'])){
+
+            $record->footer->update([
+                'footer_id' => $data['footer_id']
+            ]);
+
+        }
+
+
 
 
 

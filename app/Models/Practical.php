@@ -15,4 +15,5 @@ class Practical extends Model
     {
         return $this->belongsTo(MainCategory::class,  'main_category_id', 'id');
     }
+
 }
