@@ -60,9 +60,12 @@ class FooterResource extends Resource
 //                            $set('type',  1);
                             $item = Section::make('Image Section')
                                 ->schema([
+
+                                    TextInput::make('detail.f1.title_en')->label('Title in EN'),
+                                    TextInput::make('detail.f1.title_mm')->label('Title in MM'),
+                                    Textarea::make('detail.f1.desc_en')->label('Description in EN'),
+                                    Textarea::make('detail.f1.desc_mm')->label('Description in MM'),
                                     FileUpload::make('detail.f1.image')->label('Choose Background Image'),
-                                    TextInput::make('detail.f1.title')->label('Title'),
-                                    Textarea::make('detail.f1.desc')->label('Description'),
                                     Radio::make('detail.f1.action_link_exist')
                                         ->label('Use internal?')
                                         ->boolean()

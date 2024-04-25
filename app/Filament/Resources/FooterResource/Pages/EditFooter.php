@@ -63,7 +63,7 @@ class EditFooter extends EditRecord
 
         foreach($data['detail'] as $detail){
 
-            if(is_null($detail['title'])){
+            if(is_null($detail['title_en'])){
                 continue;
             }
 
@@ -86,8 +86,10 @@ class EditFooter extends EditRecord
             Footerdetail::create([
                 'footer_id' => $record->id,
                 'image' => $detail['image'],
-                'title' => $detail['title'],
-                'desc' => $detail['desc'],
+                'title_en' => $detail['title_en'],
+                'title_mm' => $detail['title_mm'],
+                'desc_en' => $detail['desc_en'],
+                'desc_mm' => $detail['desc_mm'],
                 'action_link_exist' => 1,
                 'action_link_type' => $link_type,
                 'action_link' => $slug
