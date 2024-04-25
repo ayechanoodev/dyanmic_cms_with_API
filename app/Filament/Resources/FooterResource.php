@@ -40,7 +40,6 @@ class FooterResource extends Resource
     {
         return $form
             ->schema([
-                TextInput::make('title'),
                 Radio::make('type')
                     ->options([
                         1 => 'Image Section',
@@ -48,6 +47,18 @@ class FooterResource extends Resource
                     ])
                     ->default(1)
                     ->live(),
+                Section::make('')->schema(function(Get $get){
+                    if($get('type') == 2){
+                        return [
+                            TextInput::make('title_en'),
+                            TextInput::make('title_mm'),
+                            Forms\Components\RichEditor::make('desc_en')->label('description in EN'),
+                            Forms\Components\RichEditor::make('desc_mm')->label('description in MM'),
+                        ];
+                    }
+                    return [];
+                })->visible(fn(Get $get) => $get('type') == 2),
+
 
                 Grid::make(2)
                     ->label('i am here')
