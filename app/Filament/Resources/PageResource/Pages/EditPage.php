@@ -3,8 +3,12 @@
 namespace App\Filament\Resources\PageResource\Pages;
 
 use App\Filament\Resources\PageResource;
+use App\Models\Application;
+use App\Models\Bannerdetail;
+use App\Models\ProductDetail;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Database\Eloquent\Model;
 
 class EditPage extends EditRecord
 {
@@ -16,4 +20,79 @@ class EditPage extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+       $model = $this->record;
+
+
+       $data['banners'] = [];
+
+       foreach($model->banners as $banner)
+       {
+           $item = [
+               'title_en' => $banner->title_en,
+               'title_mm' => $banner->title_mm,
+               'desc_en' => $banner->desc_en,
+               'desc_mm' => $banner->desc_mm,
+               'image' => $banner->image
+           ];
+
+               array_push($data['banners'], $item);
+       }
+
+       $data['footer_id'] = $model->footer->id;
+
+
+
+      return $data;
+
+
+    }
+
+    protected function handleRecordUpdate(Model $record, array $data): Model
+    {
+        //create Product
+        $page = [
+            'code' => 'product',
+            'type_id' => $data['type_id'],
+            'main_category_id' => $data['main_category_id'],
+            'title_en' => $data['title_en'],
+            'desc_en' => $data['desc_en'],
+            'title_mm' => $data['title_mm'],
+            'desc_mm' => $data['desc_mm']
+        ];
+
+        $record->update($page);
+        $record->refresh();
+
+
+        $main_banner = $record->mainbanner;
+
+        $record->banners()->delete();
+
+        foreach($data['banners'] as $banner){
+            Bannerdetail::create([
+                'banner_id' => $main_banner->id,
+                'title_en' => $banner['title_en'],
+                'title_mm' => $banner['title_mm'],
+                'desc_en' => $banner['desc_en'],
+                'desc_mm' => $banner['desc_mm'],
+                'image' => $banner['image'],
+            ]);
+        }
+
+
+        $record->footer->update([
+            'footer_id' => $data['footer_id']
+        ]);
+
+
+
+
+
+        return $record;
+    }
+
+
 }

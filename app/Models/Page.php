@@ -20,4 +20,19 @@ class Page extends Model
     {
         return $this->belongsTo(MainCategory::class, 'main_category_id', 'id');
     }
+
+    public  function mainbanner()
+    {
+        return $this->hasOne(Banner::class);
+    }
+
+    public  function banners()
+    {
+        return $this->hasManyThrough(Bannerdetail::class,Banner::class, 'page_id', 'banner_id', 'id', 'id');
+    }
+
+    public  function  footer()
+    {
+        return $this->hasOneThrough(Footer::class,PageFooter::class, 'page_id', 'id', 'id', 'footer_id');
+    }
 }
