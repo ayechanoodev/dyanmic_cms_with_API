@@ -76,7 +76,7 @@ class FooterResource extends Resource
                                             if($get('detail.f1.action_link_exist') == true){
                                                 return [
                                                     Select::make('detail.f1.link')
-                                                        ->options(MainCategory::pluck('slug'))
+                                                        ->options(MainCategory::get()->pluck('slug', 'id'))
                                                 ];
                                             }else{
                                                 return [
@@ -102,7 +102,7 @@ class FooterResource extends Resource
                                         TextInput::make('detail.f'.$i.'.title')->label('Title'),
                                         Textarea::make('detail.f'.$i.'.desc')->label('Description'),
                                         Select::make('detail.f'.$i.'.link')->label('Choose Slug')
-                                            ->options(MainCategory::pluck('slug'))
+                                            ->options(MainCategory::get()->pluck('slug', 'id'))
                                     ])->columns(2);
                                 $i++;
                                 array_push($list['2'], $item);

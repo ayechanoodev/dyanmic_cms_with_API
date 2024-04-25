@@ -9,5 +9,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Page extends Model
 {
     use HasFactory;
-    protected $fillable = ['code', 'type_id','main_category_id', 'title', 'short_desc', 'description', 'page_slug'];
+    protected $fillable = ['code', 'type_id','main_category_id', 'title_en', 'title_mm', 'desc_en', 'desc_mm', 'description', 'page_slug'];
+
+    public  function type()
+    {
+        return $this->belongsTo(Type::class);
+    }
+
+    public  function maincategory()
+    {
+        return $this->belongsTo(MainCategory::class, 'main_category_id', 'id');
+    }
 }

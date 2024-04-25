@@ -3,6 +3,7 @@ export default {
     content: [
         "./resources/**/*.blade.php",
         "./resources/**/*.js",
+        './vendor/filament/**/*.blade.php',
         "./resources/**/*.vue",
     ],
   theme: {

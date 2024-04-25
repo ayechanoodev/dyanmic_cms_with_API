@@ -15,8 +15,6 @@ class CreateFooter extends CreateRecord
     protected static string $resource = FooterResource::class;
     protected function handleRecordCreation(array $data): Model
     {
-
-        dd($data);
         $footer = Footer::create([
             'title' => $data['title'],
             'remark' => $data['remark'] ?? null,
