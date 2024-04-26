@@ -29,6 +29,8 @@ Route::get('/types', [FrontEndController::class, 'getTypes']);
 Route::get('/main-categories', [FrontEndController::class, 'getMaincategories']);
 Route::get('/sub-categories', [FrontEndController::class, 'getSubCategories']);
 
+Route::get('/category-by-slug', [FrontEndController::class , 'getCategoryBySlug']);
+
 
 Route::get('/page', [\App\Http\Controllers\Api\PageController::class, 'getPage']);
 

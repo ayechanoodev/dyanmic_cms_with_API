@@ -40,6 +40,44 @@ class FrontEndController extends Controller
         return response()->json($list);
     }
 
+    public function getCategoryBySlug(Request $request){
+
+
+        $request->validate([
+            'parent_slug' => 'string',
+            'slug' => 'string|required',
+        ]);
+
+        $opts = $request->all();
+        $query = MainCategory::query();
+        if(array_key_exists('slug', $opts) && !is_null($opts['slug'])){
+            $query->where('slug', 'like', "%{$opts['slug']}%");
+        }
+        if(array_key_exists('parent_slug', $opts) && !is_null($opts['parent_slug'])){
+            $query->whereHas('parent', function($q) use ($opts){
+                return $q->where('slug', 'like', "%{$opts['parent_slug']}%");
+            });
+        }
+        $data = $query->first();
+        if($data){
+             return response()->json(
+                 [
+                     'data' => [
+                         'id' => $data->id,
+                         'slug' => $data->slug
+                     ],
+                     'status' => true
+                 ]
+             );
+        }else{
+            return [
+                'data' => null,
+                'status' => false
+            ];
+        }
+
+    }
+
     public  function checkSubCategoryExist($model)
     {
         return count($model->children()) > 0 ? true: false;

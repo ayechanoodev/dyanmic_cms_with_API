@@ -41,7 +41,7 @@ class MainCategoryresource extends JsonResource
         "parent_id"=> $this->parent_id,
         "published"=> $this->published,
         "is_child"=> $this->is_child,
-            'list' => $this->children
+            'list ' => $this->children
         ];
     }
 }

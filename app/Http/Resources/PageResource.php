@@ -25,10 +25,8 @@ class PageResource extends JsonResource
                     'en' => $this->desc_en,
                     'mm' => $this->desc_mm,
                 ],
-                "title_en"=> "100 YEARS OF POWERING AGRICULTURE",
-                "desc_en"=> "Since 1919, we’ve helped farmers move food from field to table. Around one million of our agriculture engines power farming around the world.",
                 "created_at"=> $this->created_at,
-                "updated_at"=> $this->updated_at
+                "updated_at"=> $this->updated_at,
         ];
         $maincategory = $this->maincategory;
         $children = $maincategory->children;
