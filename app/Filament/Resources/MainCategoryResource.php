@@ -69,7 +69,7 @@ class MainCategoryResource extends Resource
                 Textarea::make('cover_mm_desc')->label('Cover Description in MM')->rows(5)
                     ->cols(10),
 
-
+                FileUpload::make('cover_img'),
 
                 TextInput::make('slug')->required(),
                 Checkbox::make('published'),
