@@ -33,7 +33,7 @@ class PageResource extends JsonResource
         $maincategory = $this->maincategory;
         $children = $maincategory->children;
         if(count($children) > 0){
-          $data['list'] = $children;
+          $data['list'] = MainCategoryresource::collection($children);
             $data ['products'] = null;
 
         }else{
