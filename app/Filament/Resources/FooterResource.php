@@ -59,7 +59,6 @@ class FooterResource extends Resource
                     return [];
                 })->visible(fn(Get $get) => $get('type') == 2),
 
-
                 Grid::make(2)
                     ->label('i am here')
                     ->schema(function (Get $get , Livewire $livewire) :array {

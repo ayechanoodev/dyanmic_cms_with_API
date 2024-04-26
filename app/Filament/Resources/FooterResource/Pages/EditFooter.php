@@ -55,7 +55,13 @@ class EditFooter extends EditRecord
 
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
-        $record->title = $data['title'];
+            if($data['type'] == 2){
+
+                $record->title_en = $data['title_en'];
+                $record->title_mm = $data['title_mm'];
+                $record->desc_en = $data['desc_en'];
+                $record->desc_mm = $data['desc_mm'];
+            }
         $record->type = $data['type'];
         $record->save();
 
