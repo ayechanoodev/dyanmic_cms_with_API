@@ -88,7 +88,7 @@ class EditPage extends EditRecord
 
         if(array_key_exists('footer_id', $data) && !is_null($data['footer_id'])){
 
-            $record->footer->update([
+            $record->footer()->update([
                 'footer_id' => $data['footer_id']
             ]);
 

@@ -12,7 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('footers', function (Blueprint $table) {
-            //
+            if(!Schema::hasColumn('footers', 'title_en')){
+                $table->text('title_en')->nullable();
+            }
+            if(!Schema::hasColumn('footers', 'desc_en')){
+                $table->text('desc_en')->nullable();
+            }
+            if(!Schema::hasColumn('footers', 'title_mm')){
+                $table->text('title_mm')->nullable();
+            }
+            if(!Schema::hasColumn('footers', 'desc_mm')){
+                $table->text('desc_mm')->nullable();
+            }
         });
     }
 

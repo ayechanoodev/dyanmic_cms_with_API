@@ -112,8 +112,10 @@ class FooterResource extends Resource
                                 $item = Section::make('Item'.$i)
                                     ->schema([
                                         FileUpload::make('detail.f'.$i.'.image')->label('Image'),
-                                        TextInput::make('detail.f'.$i.'.title')->label('Title'),
-                                        Textarea::make('detail.f'.$i.'.desc')->label('Description'),
+                                        TextInput::make('detail.f'.$i.'.title_en')->label('Title in EN'),
+                                        TextInput::make('detail.f'.$i.'.title_mm')->label('Title in MM'),
+                                        Textarea::make('detail.f'.$i.'.desc_en')->label('Description in EN'),
+                                        Textarea::make('detail.f'.$i.'.desc_mm')->label('Description in MM'),
                                         Select::make('detail.f'.$i.'.link')->label('Choose Slug')
                                             ->options(MainCategory::get()->pluck('slug', 'id'))
                                     ])->columns(2);
