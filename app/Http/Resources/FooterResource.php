@@ -16,7 +16,7 @@ class FooterResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'type' => config('helper.footer_type'.$this->type),
+            'type' => config('helper.footer_type.'.$this->type),
             "title"=>[
                 'en' => $this->title_en,
                 'mm' => $this->title_mm,
