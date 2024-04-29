@@ -14,9 +14,10 @@ class PageResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+
         $data =  ["id"=> $this->id,
                 "type"=> $this->type_id,
-                "main_category_id"=> $this->maincategory_id,
+                "main_category_id"=> $this->main_category_id,
                 "title"=>[
                     'en' => $this->title_en,
                     'mm' => $this->title_mm,

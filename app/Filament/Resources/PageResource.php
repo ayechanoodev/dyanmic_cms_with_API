@@ -35,98 +35,101 @@ class PageResource extends Resource
 
     public static function form(Form $form): Form
     {
-        return $form
-            ->schema([
-                Forms\Components\Select::make('type_id')
-                    ->options(Type::all()->pluck('name', 'id'))->live(),
-                Forms\Components\Section::make(fn(Forms\Get $get) => !is_null(Type::find($get('type_id'))) ? Type::find($get('type_id'))->name.' New Form' : '' )
-                    ->schema(function( Forms\Get $get){
-                        $parent_id = $get('type_id');
-                       if($parent_id == 1){
-                           return [
-                               Wizard::make([
 
-                                   Wizard\Step::make('Page Information')
-                                       ->schema([
-                                           Components\TextInput::make('title_en')->label('Title in EN'),
-                                           Components\TextInput::make('title_mm')->label('Title in MM'),
-                                           Components\Textarea::make('desc_en')->label('Description in EN'),
-                                           Components\Textarea::make('desc_mm')->label('Description in MM'),
-                                           Components\Select::make('main_category_id')
-                                               ->label('Category')
-                                            ->options(function(Forms\Get $get) {
-                                                $type = $get('type_id');
-                                                return MainCategory::where('type_id', $type)->get()->pluck('name', 'id');
-                                            })->live(),
-                                           ChildCategoryList::make('Child Category Include')
-                                               ->label('Child Category Includes')
-                                            ->items(function(Forms\Get $get){
-                                                $parent_id = $get('main_category_id');
-                                                if(is_null($parent_id)){
-                                                    return [];
-                                                }
-                                                return MainCategory::where('parent_id', $parent_id)->get()->pluck('name','id')->toArray();
+        return $form->schema([
+            Components\Select::make('type_id')
+                ->options(Type::all()->pluck('name', 'id'))->live(),
+            Components\Section::make('Fill the information')
+            ->schema(function(){
 
-                                            })
+                    return [
+                        Wizard::make([
+                            Wizard\Step::make('Order')
+                                ->schema([
+                                    Components\TextInput::make('title_en')->label('Title in EN'),
+                                    Components\TextInput::make('title_mm')->label('Title in MM'),
+                                   TiptapEditor::make('desc_en')->label('Description in EN'),
+                                   TiptapEditor::make('desc_mm')->label('Description in MM'),
+                                    Components\Select::make('main_category_id')
+                                        ->label('Category')
+                                        ->options(function(Forms\Get $get) {
+                                            $type = $get('type_id');
+                                            return MainCategory::where('type_id', $type)->get()->pluck('name', 'id');
+                                        })->live(),
+                                    ChildCategoryList::make('Child Category Include')
+                                        ->label('Child Category Includes')
+                                        ->items(function(Forms\Get $get){
+                                            $parent_id = $get('main_category_id');
+                                            if(is_null($parent_id)){
+                                                return [];
+                                            }
+                                            return MainCategory::where('parent_id', $parent_id)->get()->pluck('name','id')->toArray();
 
-                                       ]),
-                                   Wizard\Step::make('Banner')
-                                       ->schema(function(Forms\Get $get){
-                                           $i = 1;
-                                           $menu = [];
-                                           while ($i != 5){
-                                               $item = Components\Section::make('Banner No'.$i)
-                                                   ->schema([
-                                                       Components\TextInput::make("banners.{$i}.title_en"),
-                                                       Components\TextInput::make("banners.{$i}.title_mm"),
-                                                       Components\TextInput::make("banners.{$i}.desc_en"),
-                                                       Components\TextInput::make("banners.{$i}.desc_mm"),
-                                                       Components\FileUpload::make("banners.{$i}.image")
-                                                   ])
-                                                   ->columns(2);
-                                               array_push($menu,$item);
-                                               $i++;
-                                           }
-                                           return $menu;
-                                       }),
-                                   Wizard\Step::make('Footer')
-                                       ->schema([
-                                           Components\Section::make('')
-                                               ->schema([
-                                                   Components\Select::make('footer_id')
-                                                       ->options(Footer::get()->pluck('title', 'id'))
-                                                       ->live()->columnSpanFull(),
+                                        })
+                                ]),
+                            Wizard\Step::make('Delivery')
+                                ->schema([
 
-                                                   FooterVerticalCard::make('')
-                                                       ->items(function(Forms\Get $get){
-                                                           $footer_id = $get('footer_id');
+                                    Components\Section::make('')
+                                        ->schema(function(){
+                                            $i = 1;
+                                            $menu = [];
+                                            while ($i != 5){
+                                                $item = Components\Section::make('Banner No'.$i)
+                                                    ->schema([
+                                                        Components\TextInput::make("banners.{$i}.title_en"),
+                                                        Components\TextInput::make("banners.{$i}.title_mm"),
+                                                        Components\TextInput::make("banners.{$i}.desc_en"),
+                                                        Components\TextInput::make("banners.{$i}.desc_mm"),
+                                                        Components\FileUpload::make("banners.{$i}.image")
+                                                    ])
+                                                    ->columns(2);
+                                                array_push($menu,$item);
+                                                $i++;
+                                            }
+                                            return $menu;
+                                        })
+                                    ]),
+                            Wizard\Step::make('Billing')
+                                ->schema([
+                                    Components\Section::make('')
+                                        ->schema([
+                                            Components\Select::make('footer_id')
+                                                ->options(Footer::get()->pluck('title', 'id'))
+                                                ->live()->columnSpanFull(),
 
-                                                           if(is_null($footer_id)){
-                                                               return null;
-                                                           }
-                                                           return  Footerdetail::where('footer_id', $footer_id)->get()->map(function($record){
-                                                               return [
-                                                                   'title' => $record->title,
-                                                                   'image' => $record->image,
-                                                                   'desc' => $record->desc,
-                                                                   'action_link_exist' => $record->action_link_exist,
-                                                                   'acton_link_type' => $record->action_link_type,
-                                                                   'slug' => $record->action_link,
-                                                               ];
+                                            FooterVerticalCard::make('')
+                                                ->items(function(Forms\Get $get){
+                                                    $footer_id = $get('footer_id');
 
-                                                           });
+                                                    if(is_null($footer_id)){
+                                                        return null;
+                                                    }
+                                                    return  Footerdetail::where('footer_id', $footer_id)->get()->map(function($record){
+                                                        return [
+                                                            'title' => $record->title,
+                                                            'image' => $record->image,
+                                                            'desc' => $record->desc,
+                                                            'action_link_exist' => $record->action_link_exist,
+                                                            'acton_link_type' => $record->action_link_type,
+                                                            'slug' => $record->action_link,
+                                                        ];
+
+                                                    });
 
 
-                                                       })->columnSpanFull()
-                                               ])->columns(3)
-                                       ])
+                                                })->columnSpanFull()
+                                        ])->columns(3)
+                                ]),
+                        ])
+                    ];
 
-                               ])
-                           ];
-                       }
-                       return [];
-                    })
-            ]);
+
+
+            })
+        ]);
+
+
     }
 
     public static function table(Table $table): Table

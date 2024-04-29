@@ -14,12 +14,10 @@ class CreatePage extends CreateRecord
 {
     protected static string $resource = PageResource::class;
 
-    public function mount(): void
-    {
-        $this->form->fill();
-    }
+
     protected function handleRecordCreation(array $data): Model
     {
+
 
 //        protected $fillable = ['code', 'type_id','main_category_id', 'title', 'short_desc', 'description', 'page_slug'];
         $page = static::getModel()::create([
