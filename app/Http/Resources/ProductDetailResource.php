@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Models\MainField;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class ProductDetailResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        $data =  parent::toArray($request);
+
+        $data['image'] = url('storage/'.$data['image']);
+        $data['main_specifics'] = $this->productDetails->map(function($item){
+
+            return [
+                'id' => $item->id,
+                'field_name' => $item->field->name,
+                'value' => $item->value
+            ];
+        });
+        return $data;
+    }
+}

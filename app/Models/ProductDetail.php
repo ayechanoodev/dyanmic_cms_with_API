@@ -16,8 +16,8 @@ class ProductDetail extends Model
         return $this->belongsTo(Product::class, 'product_id');
     }
 
-    public function mainField()
+    public function field()
     {
-        return $this->belongsTo(MainField::class, 'main_field_id');
+        return $this->belongsTo(Field::class, 'field_id');
     }
 }
