@@ -104,15 +104,34 @@ class ProductResource extends Resource
 
                 Section::make()
                     ->schema([
-                        FileUpload::make('image'),
-                        Textarea::make('cover_desc')->rows(3)
+                        FileUpload::make('image')->label('Upload Image'),
+                        FileUpload::make('brouchure_pdf')->label('Upload Brouchure')
+                            ->directory('brouchures')->downloadable(),
+//                        Textarea::make('cover_desc')->rows(3)
                     ])->columnSpan(1),
 
                 Grid::make()
                     ->schema([
                         Tabs::make('general_info')
                             ->tabs([
-
+                                Tabs\Tab::make('Description')
+                                    ->schema([
+                                        RichEditor::make('overview')->hiddenLabel()
+                                            ->toolbarButtons([
+                                                'blockquote',
+                                                'bold',
+                                                'bulletList',
+                                                'h2',
+                                                'h3',
+                                                'italic',
+                                                'link',
+                                                'orderedList',
+                                                'redo',
+                                                'strike',
+                                                'underline',
+                                                'undo',
+                                            ])
+                                    ]),
                                 Tabs\Tab::make('Cover Information')
                                     ->schema([
                                         RichEditor::make('cover_title_en')->label('Cover Title in En')
@@ -131,28 +150,9 @@ class ProductResource extends Resource
                                             ->cols(10),
                                         FileUpload::make('cover_img')
 
-                                    ])->columns(2),
+                                    ])->columns(2)
 
-                                Tabs\Tab::make('Overview')
-                                    ->schema([
-                                        RichEditor::make('overview')->hiddenLabel()
-                                            ->toolbarButtons([
-                                                'blockquote',
-                                                'bold',
-                                                'bulletList',
-                                                'h2',
-                                                'h3',
-                                                'italic',
-                                                'link',
-                                                'orderedList',
-                                                'redo',
-                                                'strike',
-                                                'underline',
-                                                'undo',
-                                            ])
-                                    ]),
-
-                                Tabs\Tab::make('Specifications')
+                                /*Tabs\Tab::make('Specifications')
                                     ->schema([
                                         TiptapEditor::make('specification')
                                             ->profile('default')
@@ -179,7 +179,7 @@ class ProductResource extends Resource
                                             'underline',
                                             'undo',
                                         ])
-                                    ]),
+                                    ]),*/
 
                             ])
                     ])->columns(1),
@@ -243,3 +243,4 @@ class ProductResource extends Resource
         ];
     }
 }
+
