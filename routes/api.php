@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\FrontEndController;
+use App\Http\Controllers\Api\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,4 +34,14 @@ Route::get('/category-by-slug', [FrontEndController::class , 'getCategoryBySlug'
 
 
 Route::get('/page', [\App\Http\Controllers\Api\PageController::class, 'getPage']);
+
+
+//product list
+
+Route::get('products_by_category_id',[ProductController::class,'productsByCategoryId']);
+
+
+
+
+
 

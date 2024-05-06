@@ -44,6 +44,11 @@ class EditProduct extends EditRecord
             'feature' => $data['features'],
             'image' => $data['image'],
             'main_category_id' => $data['main_category_id'],
+            'cover_title_en' => $data['cover_title_en'],
+            'cover_title_mm' => $data['cover_title_mm'],
+            'cover_desc_en' => $data['cover_desc_en'],
+            'cover_desc_mm' => $data['cover_desc_mm'],
+            'cover_img' => $data['cover_img'],
         ];
 
         $record->update($product);

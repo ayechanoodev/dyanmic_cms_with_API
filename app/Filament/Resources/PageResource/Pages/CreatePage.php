@@ -19,6 +19,7 @@ class CreatePage extends CreateRecord
     {
 
 
+
 //        protected $fillable = ['code', 'type_id','main_category_id', 'title', 'short_desc', 'description', 'page_slug'];
         $page = static::getModel()::create([
             'code' => 'product',
@@ -27,7 +28,12 @@ class CreatePage extends CreateRecord
             'title_en' => $data['title_en'],
             'desc_en' => $data['desc_en'],
             'title_mm' => $data['title_mm'],
-            'desc_mm' => $data['desc_mm']
+            'desc_mm' => $data['desc_mm'],
+            'cover_title_en' => $data['cover_title_en'],
+            'cover_title_mm' => $data['cover_title_mm'],
+            'cover_desc_en' => $data['cover_desc_en'],
+            'cover_desc_mm' => $data['cover_desc_mm'],
+            'cover_img' => $data['cover_img'],
         ]);
 
 //        create banner

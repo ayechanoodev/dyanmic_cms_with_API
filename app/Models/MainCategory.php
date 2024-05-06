@@ -41,6 +41,11 @@ class MainCategory extends Model
         return $this->hasMany(Product::class);
     }
 
+    public  function popularProducts()
+    {
+        return $this->hasMany(Product::class)->where('is_popular', true);
+    }
+
     public  function practicals()
     {
         return $this->hasMany(Practical::class);
