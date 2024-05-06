@@ -37,7 +37,7 @@ class PageResource extends JsonResource
 
         }else{
             $data['list'] = null;
-            $data ['products'] = ProductResource::collection($this->maincategory->products);
+            $data ['products'] = ProductResource::collection($this->maincategory->popularProducts);
         }
 
         $data['paracticals'] = PracticalResource::collection($this->maincategory->practicals);

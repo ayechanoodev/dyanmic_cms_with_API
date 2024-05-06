@@ -113,6 +113,26 @@ class ProductResource extends Resource
                         Tabs::make('general_info')
                             ->tabs([
 
+                                Tabs\Tab::make('Cover Information')
+                                    ->schema([
+                                        RichEditor::make('cover_title_en')->label('Cover Title in En')
+                                            ->toolbarButtons([
+                                                'h2',
+                                                'h3',
+                                            ]),
+                                        RichEditor::make('cover_title_mm')->label('Cover Title in ')
+                                            ->toolbarButtons([
+                                                'h2',
+                                                'h3',
+                                            ]),
+                                        Textarea::make('cover_desc_en')->label('Cover Description in En')->rows(5)
+                                            ->cols(10),
+                                        Textarea::make('cover_desc_mm')->label('Cover Description in MM')->rows(5)
+                                            ->cols(10),
+                                        FileUpload::make('cover_img')
+
+                                    ])->columns(2),
+
                                 Tabs\Tab::make('Overview')
                                     ->schema([
                                         RichEditor::make('overview')->hiddenLabel()
@@ -129,7 +149,6 @@ class ProductResource extends Resource
                                                 'strike',
                                                 'underline',
                                                 'undo',
-
                                             ])
                                     ]),
 
@@ -143,7 +162,6 @@ class ProductResource extends Resource
                                             ->extraInputAttributes(['style' => 'min-height: 12rem;']),
 
                                     ]),
-
 
                                 Tabs\Tab::make('Features')
                                     ->schema([
@@ -166,11 +184,6 @@ class ProductResource extends Resource
                             ])
                     ])->columns(1),
 
-
-
-
-
-
             ])->columns(3);
     }
 
@@ -180,7 +193,7 @@ class ProductResource extends Resource
             ->columns([
                 TextColumn::make('name')
                 ->searchable(),
-
+                Tables\Columns\CheckboxColumn::make('is_popular'),
                 TextColumn::make('category.name'),
                 ImageColumn::make('image'),
                 TextColumn::make('applications')
@@ -204,7 +217,8 @@ class ProductResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make()
+                Tables\Actions\DeleteAction::make(),
+
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

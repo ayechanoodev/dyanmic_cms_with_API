@@ -14,6 +14,7 @@ class ProductResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+
         return [
         "id"=> $this->id,
             "name" => [
@@ -32,6 +33,15 @@ class ProductResource extends JsonResource
                 'en' => $this->feature,
                 'mm' => $this->feature,
             ],
+            'cover_title' => [
+                'en' => $this->cover_title_en,
+                'mm' => $this->cover_title_mm,
+            ],
+            'cover_desc' => [
+                'en' => $this->cover_desc_en,
+                'mm' => $this->cover_desc_mm,
+            ],
+            'cover_img' => url($this->cover_img),
             "image"=> url('storage/'.$this->image),
             "main_category_id"=> $this->main_category_id,
             "created_at"=> $this->created_at,
