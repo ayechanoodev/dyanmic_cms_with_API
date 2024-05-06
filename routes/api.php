@@ -41,6 +41,9 @@ Route::get('/page', [\App\Http\Controllers\Api\PageController::class, 'getPage']
 Route::get('products_by_category_id',[ProductController::class,'productsByCategoryId']);
 
 
+Route::get('product/{id}',[ProductController::class,'detail']);
+
+
 
 
 

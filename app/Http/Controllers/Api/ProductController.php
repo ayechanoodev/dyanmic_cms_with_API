@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\ProductDetailResource;
 use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -20,8 +21,19 @@ class ProductController extends Controller
         }
 
         return response()->json([
-            'data' => ProductResource::collection($query->get()),
+            'data' => ProductDetailResource::collection($query->get()),
             'status' => true
         ]);
+    }
+
+    public  function detail($id)
+    {
+         $product = Product::find($id);
+
+        return response()->json([
+            'data' => new  ProductDetailResource($product),
+            'status' => true
+        ]);
+
     }
 }
