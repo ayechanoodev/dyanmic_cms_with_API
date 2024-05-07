@@ -135,7 +135,7 @@ class FrontEndController extends Controller
                     ],
                     'children' => []];
                 if($category->ChildCount > 0){
-                    $ret[$category->slug]['children']= $this->recurse($categories, $category->id, $level+1);
+                    array_push($ret[$category->slug]['children'],$this->recurse($categories, $category->id, $level+1));
                 }else{
                     $ret[$category->slug]['children'] = null;
                 }
