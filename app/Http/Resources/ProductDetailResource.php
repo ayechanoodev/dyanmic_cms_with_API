@@ -16,10 +16,10 @@ class ProductDetailResource extends JsonResource
     public function toArray(Request $request): array
     {
         $data =  parent::toArray($request);
-        if(array_key_exists('specification')){
+        if(array_key_exists('specification',$data)){
             unset($data['specification']);
         }
-        if(array_key_exists('feature')){
+        if(array_key_exists('feature', $data)){
             unset($data['feature']);
         }
 
