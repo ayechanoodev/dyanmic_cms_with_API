@@ -51,11 +51,11 @@ class FrontEndController extends Controller
         $opts = $request->all();
         $query = MainCategory::query();
         if(array_key_exists('slug', $opts) && !is_null($opts['slug'])){
-            $query->where('slug', 'like', "%{$opts['slug']}%");
+            $query->where('slug', '=', "{$opts['slug']}");
         }
         if(array_key_exists('parent_slug', $opts) && !is_null($opts['parent_slug'])){
             $query->whereHas('parent', function($q) use ($opts){
-                return $q->where('slug', 'like', "%{$opts['parent_slug']}%");
+                return $q->where('slug', '=', "{$opts['parent_slug']}");
             });
         }
         $data = $query->first();
