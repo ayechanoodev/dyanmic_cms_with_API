@@ -82,4 +82,79 @@ class FrontEndController extends Controller
     {
         return count($model->children()) > 0 ? true: false;
     }
+
+    public  function getNavlist(Request $request)
+    {
+
+        try{
+
+            $data = \DB::select('
+  select main_categories.*,
+  (select count(distinct c1.id)
+   from main_categories as c1 where c1.parent_id = main_categories.id )
+   as ChildCount from main_categories');
+
+            $data =  $this->recurse($data);
+
+            $final_data =  [...$data,...config('helper.extra_nav')];
+
+            return response()->json([
+                'data' => $final_data,
+                'msg' => 'success',
+                'status' => true
+            ]);
+
+        }catch (\Exception $e){
+            return response()->json(['error'=>'something went worng'], 500);
+        }
+
+
+
+    }
+
+    function recurse($categories, $parent = null, $level = 0)
+    {
+        $ret = [];
+        foreach($categories as $index => $category)
+        {
+
+            if($category->parent_id == $parent)
+            {
+                $ret[$category->slug] = [
+                    'slug' => $category->slug,
+                    'label' => [
+                        'en' => $category->nav_en_title,
+                        'mm' => $category->nav_mm_title,
+                    ],
+                    'children' => []];
+                if($category->ChildCount > 0){
+                    $ret[$category->slug]['children']= $this->recurse($categories, $category->id, $level+1);
+                }else{
+                    $ret[$category->slug]['children'] = null;
+                }
+
+
+            }
+        }
+        return $ret;
+    }
+
+//    function recurse($categories, $parent = null, $level = 0)
+//    {
+//        $ret = '<ul>';
+//        foreach($categories as $index => $category)
+//        {
+//
+//            if($category->parent_id == $parent)
+//            {
+//                $ret .= '<li><a href="#"><p class="Tier' . $level . '">' . $category->slug . '</p></a>';
+//                if($category->ChildCount > 0)
+//                    $ret .= $this->recurse($categories, $category->id, $level+1);
+//                $ret .= '</li>';
+//            }
+//        }
+//        return $ret . '</ul>';
+//    }
+
+
 }

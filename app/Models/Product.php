@@ -10,7 +10,7 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = ['name', 'application', 'overview', 'specification', 'feature', 'image',
-        'main_category_id', 'segmentation','cover_img','cover_title_en', 'cover_title_mm', 'cover_desc_en', 'is_popular'];
+        'main_category_id', 'segmentation','cover_img','cover_title_en', 'cover_title_mm', 'cover_desc_en', 'is_popular','brouchure_pdf'];
 
     protected $casts = [
         'application' => 'array',

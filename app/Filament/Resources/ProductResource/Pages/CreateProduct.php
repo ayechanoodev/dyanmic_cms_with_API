@@ -21,9 +21,10 @@ class CreateProduct extends CreateRecord
         $product = [
             'name' => $data['name'],
             'overview' => $data['overview'],
-            'specification' => $data['specification'],
-            'feature' => $data['features'],
+//            'specification' => $data['specification'],
+//            'feature' => $data['features'],
             'image' => $data['image'],
+            'brouchure_pdf' => $data['brouchure_pdf'],
             'main_category_id' => $data['main_category_id'],
         ];
        $product = static::getModel()::create($product);

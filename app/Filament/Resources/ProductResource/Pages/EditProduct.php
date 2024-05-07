@@ -28,6 +28,10 @@ class EditProduct extends EditRecord
        $data['application'] = $model->application;
 
        $data['field'] = $model->productDetails->pluck('value','field_id');
+       $data['brouchure_pdf_old'] = url('storage/'.$model->brouchure_pdf);
+
+
+
 
         $data['features'] = $this->record->feature;
 
@@ -40,9 +44,10 @@ class EditProduct extends EditRecord
         $product = [
             'name' => $data['name'],
             'overview' => $data['overview'],
-            'specification' => $data['specification'],
-            'feature' => $data['features'],
+//            'specification' => $data['specification'],
+//            'feature' => $data['features'],
             'image' => $data['image'],
+            'brouchure_pdf' => $data['brouchure_pdf'],
             'main_category_id' => $data['main_category_id'],
             'cover_title_en' => $data['cover_title_en'],
             'cover_title_mm' => $data['cover_title_mm'],

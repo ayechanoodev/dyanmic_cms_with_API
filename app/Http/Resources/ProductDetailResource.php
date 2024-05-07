@@ -16,8 +16,15 @@ class ProductDetailResource extends JsonResource
     public function toArray(Request $request): array
     {
         $data =  parent::toArray($request);
+        if(array_key_exists('specification')){
+            unset($data['specification']);
+        }
+        if(array_key_exists('feature')){
+            unset($data['feature']);
+        }
 
         $data['image'] = url('storage/'.$data['image']);
+        $data['brouchure_pdf'] = url('storage/'.$data['brouchure_pdf']);
         $data['main_specifics'] = $this->productDetails->map(function($item){
 
             return [

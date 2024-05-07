@@ -25,14 +25,14 @@ class ProductResource extends JsonResource
                 'en' => $this->overview,
                 'mm' => $this->overview,
             ] ,
-            "specification" =>[
-                'en' => $this->specification,
-                'mm' => $this->specification,
-            ] ,
-            "feature"=>[
-                'en' => $this->feature,
-                'mm' => $this->feature,
-            ],
+//            "specification" =>[
+//                'en' => $this->specification,
+//                'mm' => $this->specification,
+//            ] ,
+//            "feature"=>[
+//                'en' => $this->feature,
+//                'mm' => $this->feature,
+//            ],
             'cover_title' => [
                 'en' => $this->cover_title_en,
                 'mm' => $this->cover_title_mm,
