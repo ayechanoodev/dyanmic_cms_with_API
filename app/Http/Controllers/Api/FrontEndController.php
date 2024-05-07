@@ -26,12 +26,12 @@ class FrontEndController extends Controller
     {
         $opt = $request->all();
 
-        $categories = MainCategory::where('type_id', $opt['type_id'])
+        $cat = MainCategory::where('type_id', $opt['type_id'])
                 ->whereNull('parent_id')
-                ->get();
+                ->first();
 
         return response()->json([
-            'data' => MainCategoryresource::collection($categories),
+            'data' => new MainCategoryresource($cat),
             'status' => true
         ]);
 
