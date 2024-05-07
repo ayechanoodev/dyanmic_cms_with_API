@@ -24,6 +24,7 @@ class ProductDetailResource extends JsonResource
         }
 
         $data['image'] = url('storage/'.$data['image']);
+        $data['brouchure_pdf'] = url('storage/'.$data['brouchure_pdf']);
         $data['main_specifics'] = $this->productDetails->map(function($item){
 
             return [

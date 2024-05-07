@@ -43,6 +43,8 @@ Route::get('products_by_category_id',[ProductController::class,'productsByCatego
 
 Route::get('product/{id}',[ProductController::class,'detail']);
 
+Route::get('nav-list',[FrontEndController::class, 'getNavlist']);
+
 
 
 
