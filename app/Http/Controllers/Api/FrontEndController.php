@@ -30,14 +30,21 @@ class FrontEndController extends Controller
                 ->whereNull('parent_id')
                 ->get();
 
-        return response()->json(MainCategoryresource::collection($categories));
+        return response()->json([
+            'data' => MainCategoryresource::collection($categories),
+            'status' => true
+        ]);
 
     }
 
     public  function getSubCategories(Request $request){
         $opts = $request->all();
         $list = MainCategory::where('parent_id', $opts['category_id'])->get();
-        return response()->json($list);
+
+        return response()->json([
+            'data' => $list,
+            'status' => true
+        ]);
     }
 
     public function getCategoryBySlug(Request $request){
@@ -139,22 +146,6 @@ class FrontEndController extends Controller
         return $ret;
     }
 
-//    function recurse($categories, $parent = null, $level = 0)
-//    {
-//        $ret = '<ul>';
-//        foreach($categories as $index => $category)
-//        {
-//
-//            if($category->parent_id == $parent)
-//            {
-//                $ret .= '<li><a href="#"><p class="Tier' . $level . '">' . $category->slug . '</p></a>';
-//                if($category->ChildCount > 0)
-//                    $ret .= $this->recurse($categories, $category->id, $level+1);
-//                $ret .= '</li>';
-//            }
-//        }
-//        return $ret . '</ul>';
-//    }
 
 
 }
