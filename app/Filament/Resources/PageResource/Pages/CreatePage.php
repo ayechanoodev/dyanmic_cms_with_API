@@ -29,7 +29,7 @@ class CreatePage extends CreateRecord
             'desc_en' => $data['desc_en'],
             'title_mm' => $data['title_mm'],
             'desc_mm' => $data['desc_mm'],
-            'image' => $data['image'],
+
 
         ]);
 
