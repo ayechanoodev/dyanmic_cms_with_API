@@ -29,11 +29,8 @@ class CreatePage extends CreateRecord
             'desc_en' => $data['desc_en'],
             'title_mm' => $data['title_mm'],
             'desc_mm' => $data['desc_mm'],
-            'cover_title_en' => $data['cover_title_en'],
-            'cover_title_mm' => $data['cover_title_mm'],
-            'cover_desc_en' => $data['cover_desc_en'],
-            'cover_desc_mm' => $data['cover_desc_mm'],
-            'cover_img' => $data['cover_img'],
+            'image' => $data['image'],
+
         ]);
 
 //        create banner
