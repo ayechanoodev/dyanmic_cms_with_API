@@ -63,7 +63,9 @@ class EditPage extends EditRecord
             'title_en' => $data['title_en'],
             'desc_en' => $data['desc_en'],
             'title_mm' => $data['title_mm'],
-            'desc_mm' => $data['desc_mm']
+            'desc_mm' => $data['desc_mm'],
+            'card_style' => $data['card_style'],
+            'card_image_style' => $data['card_image_style'],
         ];
 
         $record->update($page);
