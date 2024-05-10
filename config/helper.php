@@ -64,5 +64,13 @@ return [
             'slug' =>'contact-us',
             'children' => null
         ],
+    ],
+    'card_image' => [
+        'circle' => 1,
+        'square' => 2
+    ],
+    'card_style' => [
+        'vertical' => 1,
+        'horizontal' => 2
     ]
 ];

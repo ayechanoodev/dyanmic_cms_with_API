@@ -26,6 +26,8 @@ class PageResource extends JsonResource
                     'en' => $this->desc_en,
                     'mm' => $this->desc_mm,
                 ],
+            'card_type' => array_flip(config('helper.card_style'))[$this->card_style],
+            'card_image_type' => array_flip(config('helper.card_image'))[$this->card_image_style],
                 "created_at"=> $this->created_at,
                 "updated_at"=> $this->updated_at,
         ];

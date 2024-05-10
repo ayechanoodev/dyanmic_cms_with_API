@@ -56,6 +56,7 @@ class PageResource extends Resource
                                             $type = $get('type_id');
                                             return MainCategory::where('type_id', $type)->get()->pluck('name', 'id');
                                         })->live(),
+
                                     ChildCategoryList::make('Child Category Include')
                                         ->label('Child Category Includes')
                                         ->items(function(Forms\Get $get){
@@ -65,7 +66,40 @@ class PageResource extends Resource
                                             }
                                             return MainCategory::where('parent_id', $parent_id)->get()->pluck('name','id')->toArray();
 
-                                        })
+                                        }),
+                                    Components\Select::make('card_style')
+                                        ->options(array_flip(config('helper.card_style')))
+                                        ->requiredWith('main_category_id')
+                                        ->visible(function (Forms\Get $get){
+                                            if(is_null($get('main_category_id'))){
+                                                return false;
+                                            }else{
+                                                $cat = MainCategory::find($get('main_category_id'));
+                                                if(count($cat->children) > 0){
+                                                    return true;
+                                                }else{
+                                                    return true;
+                                                }
+                                            }
+                                        }),
+
+                                    Components\Select::make('card_image_style')
+                                        ->options(array_flip(config('helper.card_image')))
+                                        ->requiredWith('main_category_id')
+                                        ->visible(function (Forms\Get $get){
+                                            if(is_null($get('main_category_id'))){
+                                                return false;
+                                            }else{
+                                                $cat = MainCategory::find($get('main_category_id'));
+                                                if(count($cat->children) > 0){
+                                                    return true;
+                                                }else{
+                                                    return true;
+                                                }
+                                            }
+                                        }),
+
+
                                 ]),
                             Wizard\Step::make('Delivery')
                                 ->schema([
