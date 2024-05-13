@@ -15,14 +15,7 @@ return [
     '0' => 'external'
     ],
     'extra_nav' => [
-       'project_reference' => [
-           'label' => [
-               'en' =>'project-reference',
-               'mm' =>'project-reference',
-           ],
-           'slug' =>'project-reference',
-           'children' => null
-       ],
+       
         'support' => [
             'label' => [
                 'en' =>'Support',

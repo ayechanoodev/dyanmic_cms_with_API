@@ -129,6 +129,7 @@ class FrontEndController extends Controller
             {
                 $ret[$category->slug] = [
                     'slug' => $category->slug,
+                    'type_id' => $category->type_id,
                     'label' => [
                         'en' => $category->nav_en_title,
                         'mm' => $category->nav_mm_title,
