@@ -1,9 +1,10 @@
 <?php
 
+use App\Http\Controllers\Api\FrontEndController;
+use App\Http\Controllers\Api\GoodToKnowController;
+use App\Http\Controllers\Api\ProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\FrontEndController;
-use App\Http\Controllers\Api\ProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,7 +21,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-
 // get Type
 
 Route::get('/types', [FrontEndController::class, 'getTypes']);
@@ -30,23 +30,18 @@ Route::get('/types', [FrontEndController::class, 'getTypes']);
 Route::get('/main-categories', [FrontEndController::class, 'getMaincategories']);
 Route::get('/sub-categories', [FrontEndController::class, 'getSubCategories']);
 
-Route::get('/category-by-slug', [FrontEndController::class , 'getCategoryBySlug']);
-
+Route::get('/category-by-slug', [FrontEndController::class, 'getCategoryBySlug']);
 
 Route::get('/page', [\App\Http\Controllers\Api\PageController::class, 'getPage']);
 
-
 //product list
 
-Route::get('products_by_category_id',[ProductController::class,'productsByCategoryId']);
+Route::get('products_by_category_id', [ProductController::class, 'productsByCategoryId']);
 
+Route::get('product/{id}', [ProductController::class, 'detail']);
 
-Route::get('product/{id}',[ProductController::class,'detail']);
+Route::get('nav-list', [FrontEndController::class, 'getNavlist']);
 
-Route::get('nav-list',[FrontEndController::class, 'getNavlist']);
+//good to know list
 
-
-
-
-
-
+Route::apiResource('good-to-knows', GoodToKnowController::class);
