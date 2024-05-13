@@ -28,6 +28,7 @@ class PageResource extends JsonResource
                 ],
             'card_type' => array_flip(config('helper.card_style'))[$this->card_style],
             'card_image_type' => array_flip(config('helper.card_image'))[$this->card_image_style],
+            'card_link_to_product' => $this->direct_products,
                 "created_at"=> $this->created_at,
                 "updated_at"=> $this->updated_at,
         ];

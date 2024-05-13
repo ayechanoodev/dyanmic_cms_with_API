@@ -99,6 +99,21 @@ class PageResource extends Resource
                                             }
                                         }),
 
+                                    Components\Checkbox::make('direct_products')
+                                        ->label('Show Product list')
+                                        ->visible(function (Forms\Get $get){
+                                            if(is_null($get('main_category_id'))){
+                                                return false;
+                                            }else{
+                                                $cat = MainCategory::find($get('main_category_id'));
+                                                if(count($cat->children) > 0){
+                                                    return true;
+                                                }else{
+                                                    return true;
+                                                }
+                                            }
+                                        }),
+
 
                                 ]),
                             Wizard\Step::make('Delivery')

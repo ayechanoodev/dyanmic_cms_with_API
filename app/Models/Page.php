@@ -10,7 +10,7 @@ class Page extends Model
 {
     use HasFactory;
     protected $fillable = ['code', 'type_id','main_category_id', 'title_en', 'title_mm', 'desc_en', 'desc_mm', 'description',
-        'page_slug', 'card_style', 'card_image_style'];
+        'page_slug', 'card_style', 'card_image_style', 'direct_products'];
 
     public  function type()
     {
