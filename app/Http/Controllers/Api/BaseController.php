@@ -40,7 +40,6 @@ class BaseController extends Controller
 
         $results = $query->paginate($limit);
         $data = $resource::collection($results);
-
         if (! $results->total()) {
             return $this->response_with_error(204, 'No GoodToKnow Record Found in Database ');
         }
@@ -49,6 +48,11 @@ class BaseController extends Controller
             'total' => $results->total(),
             'can_load_more' => $results->total() == 0 || $page >= $results->total() ? false : true,
             'data' => $data,
+            'total' => $results->total(),
+            'count' => $results->count(),
+            'per_page' => $results->perPage(),
+            'current_page' => $results->currentPage(),
+            'total_pages' => $results->lastPage(),
         ], 200);
     }
 }
