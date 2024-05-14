@@ -16,19 +16,18 @@ class PracticalResource extends JsonResource
     {
 
         return [
-            "id"=> 1,
+            'id' => 1,
             'title' => [
-                "en"=> $this->en_title,
-                "mm"=> $this->mm_title
-            ]
-            ,
-            'desc' => [
-                "en"=> $this->en_desc,
-                "mm"=> $this->mm_desc,
+                'en' => $this->en_title,
+                'mm' => $this->mm_title,
             ],
-            "cover_img"=> url('storage/'.$this->cover_img),
-            "created_at"=> $this->created_at,
-            "updated_at"=> $this->updated_at
+            'desc' => [
+                'en' => $this->en_desc,
+                'mm' => $this->mm_desc,
+            ],
+            'cover_img' => url('storage/'.$this->cover_img),
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
     }
 }

@@ -9,16 +9,15 @@ use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
-    public  function getPage(Request $request)
+    public function getPage(Request $request)
     {
-
 
         $opts = $request->all();
 
         $page = Page::where('main_category_id', $opts['category_id'])->first();
 
-        if(!$page){
-            return response()->json(['data' => null,'status' => false]);
+        if (! $page) {
+            return response()->json(['data' => null, 'status' => false]);
         }
 
         return response()->json(['data' => new PageResource($page), 'status' => true]);

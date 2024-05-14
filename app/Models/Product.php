@@ -10,16 +10,16 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = ['name', 'application', 'overview', 'specification', 'feature', 'image',
-        'main_category_id', 'segmentation','cover_img','cover_title_en', 'cover_title_mm', 'cover_desc_en', 'is_popular','brouchure_pdf'];
+        'main_category_id', 'segmentation', 'cover_img', 'cover_title_en', 'cover_title_mm', 'cover_desc_en', 'is_popular', 'brouchure_pdf'];
 
     protected $casts = [
         'application' => 'array',
-        'segmentation' => 'array'
+        'segmentation' => 'array',
     ];
 
     public function category()
     {
-        return $this->belongsTo(MainCategory::class,'main_category_id','id');
+        return $this->belongsTo(MainCategory::class, 'main_category_id', 'id');
     }
 
     public function fileds()
@@ -32,18 +32,13 @@ class Product extends Model
         return $this->hasMany(ProductDetail::class, 'product_id', 'id')->with('field');
     }
 
-
-    public  function applications()
+    public function applications()
     {
         return $this->hasMany(Application::class);
     }
 
-    public  function getApplicationAttribute()
+    public function getApplicationAttribute()
     {
         return $this->hasMany(Application::class)->pluck('main_category_id');
     }
-
-
-
-
 }

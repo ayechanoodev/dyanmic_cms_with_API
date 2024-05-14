@@ -2,28 +2,25 @@
 
 namespace App\Filament\Resources;
 
-use Filament\Forms;
-use Filament\Tables;
-use App\Models\Product;
-use Filament\Forms\Form;
-use Filament\Tables\Table;
-use App\Models\ProductDetail;
-use Filament\Resources\Resource;
-use Filament\Forms\Components\Select;
-use Filament\Tables\Filters\SelectFilter;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\ProductDetailResource\Pages;
-use Illuminate\Database\Eloquent\Factories\Relationship;
-use App\Filament\Resources\ProductDetailResource\RelationManagers;
 use App\Models\MainField;
+use App\Models\Product;
+use App\Models\ProductDetail;
+use Filament\Forms;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 
 class ProductDetailResource extends Resource
 {
     protected static ?string $navigationGroup = 'Product Settings';
+
     protected static ?string $model = ProductDetail::class;
+
     protected static ?int $navigationSort = 9;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
@@ -43,8 +40,8 @@ class ProductDetailResource extends Resource
                             ->options(MainField::all()->pluck('name', 'id'))
                             ->searchable(),
                         TextInput::make('value')
-                            ->label('Product Value')
-                    ])->columns(3)
+                            ->label('Product Value'),
+                    ])->columns(3),
             ]);
     }
 
@@ -53,10 +50,10 @@ class ProductDetailResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('product.name')
-                ->searchable(),
+                    ->searchable(),
                 TextColumn::make('mainField.name')
-                ->searchable(),
-                TextColumn::make('value')
+                    ->searchable(),
+                TextColumn::make('value'),
             ])
             ->filters([
                 //

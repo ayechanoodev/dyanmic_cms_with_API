@@ -3,7 +3,6 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\FieldResource\Pages;
-use App\Filament\Resources\FieldResource\RelationManagers;
 use App\Models\Field;
 use App\Models\MainCategory;
 use Filament\Forms;
@@ -11,13 +10,13 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class FieldResource extends Resource
 {
     protected static ?string $model = Field::class;
+
     protected static ?string $navigationGroup = 'Product Settings';
+
     protected static ?int $navigationSort = 9;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
@@ -30,7 +29,7 @@ class FieldResource extends Resource
                     ->label('Choose Category')
                     ->options(MainCategory::all()->pluck('name', 'id')),
                 Forms\Components\TextInput::make('name')
-                    ->label('Enter Field Name')
+                    ->label('Enter Field Name'),
             ]);
     }
 

@@ -9,5 +9,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class PageFooter extends Model
 {
     use HasFactory, SoftDeletes;
-    protected  $fillable = ['footer_id', 'page_id'];
+
+    protected $fillable = ['footer_id', 'page_id'];
 }

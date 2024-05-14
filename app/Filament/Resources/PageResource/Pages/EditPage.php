@@ -3,9 +3,7 @@
 namespace App\Filament\Resources\PageResource\Pages;
 
 use App\Filament\Resources\PageResource;
-use App\Models\Application;
 use App\Models\Bannerdetail;
-use App\Models\ProductDetail;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -23,33 +21,27 @@ class EditPage extends EditRecord
 
     protected function mutateFormDataBeforeFill(array $data): array
     {
-       $model = $this->record;
+        $model = $this->record;
 
+        $data['banners'] = [];
 
-       $data['banners'] = [];
+        foreach ($model->banners as $banner) {
+            $item = [
+                'title_en' => $banner->title_en,
+                'title_mm' => $banner->title_mm,
+                'desc_en' => $banner->desc_en,
+                'desc_mm' => $banner->desc_mm,
+                'image' => $banner->image,
+            ];
 
-       foreach($model->banners as $banner)
-       {
-           $item = [
-               'title_en' => $banner->title_en,
-               'title_mm' => $banner->title_mm,
-               'desc_en' => $banner->desc_en,
-               'desc_mm' => $banner->desc_mm,
-               'image' => $banner->image
-           ];
+            array_push($data['banners'], $item);
+        }
 
-               array_push($data['banners'], $item);
-       }
+        if ($model->footer) {
+            $data['footer_id'] = $model->footer->id;
+        }
 
-       if($model->footer){
-           $data['footer_id'] = $model->footer->id;
-       }
-
-
-
-
-      return $data;
-
+        return $data;
 
     }
 
@@ -72,12 +64,11 @@ class EditPage extends EditRecord
         $record->update($page);
         $record->refresh();
 
-
         $main_banner = $record->mainbanner;
 
         $record->banners()->delete();
 
-        foreach($data['banners'] as $banner){
+        foreach ($data['banners'] as $banner) {
             Bannerdetail::create([
                 'banner_id' => $main_banner->id,
                 'title_en' => $banner['title_en'],
@@ -88,23 +79,14 @@ class EditPage extends EditRecord
             ]);
         }
 
-
-        if(array_key_exists('footer_id', $data) && !is_null($data['footer_id'])){
+        if (array_key_exists('footer_id', $data) && ! is_null($data['footer_id'])) {
 
             $record->footer()->update([
-                'footer_id' => $data['footer_id']
+                'footer_id' => $data['footer_id'],
             ]);
 
         }
 
-
-
-
-
-
-
         return $record;
     }
-
-
 }

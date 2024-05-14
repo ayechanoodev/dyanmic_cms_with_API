@@ -12,20 +12,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('pages', function (Blueprint $table) {
-            if(Schema::hasColumn('pages','title')){
+            if (Schema::hasColumn('pages', 'title')) {
                 $table->renameColumn('title', 'title_en');
             }
-            if(Schema::hasColumn('pages','short_desc')){
+            if (Schema::hasColumn('pages', 'short_desc')) {
                 $table->renameColumn('short_desc', 'desc_en');
             }
-            if(!Schema::hasColumn('pages','title_mm')){
+            if (! Schema::hasColumn('pages', 'title_mm')) {
                 $table->text('title_mm');
             }
 
-            if(!Schema::hasColumn('pages','desc_mm')){
+            if (! Schema::hasColumn('pages', 'desc_mm')) {
                 $table->text('desc_mm');
             }
-
 
         });
     }

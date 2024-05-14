@@ -9,7 +9,7 @@ class MainField extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'product_id','main_category_id'];
+    protected $fillable = ['name', 'product_id', 'main_category_id'];
 
     public function product()
     {

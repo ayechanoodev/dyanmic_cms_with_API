@@ -17,10 +17,10 @@ return new class extends Migration
             $table->unsignedBigInteger('main_category_id')->nullable();
             $table->timestamps();
             $table->foreign('product_id')
-                    ->references('id')
-                    ->on('products')
-                    ->onDelete('cascade')
-                    ->onUpdate('cascade');
+                ->references('id')
+                ->on('products')
+                ->onDelete('cascade')
+                ->onUpdate('cascade');
 
             $table->foreign('main_category_id')
                 ->references('id')

@@ -3,28 +3,24 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\PracticalResource\Pages;
-use App\Filament\Resources\PracticalResource\RelationManagers;
 use App\Models\MainCategory;
 use App\Models\Practical;
-use App\Models\Type;
 use Filament\Forms;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Checkbox;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Grid;
-use Filament\Forms\Components\Section;
 
 class PracticalResource extends Resource
 {
     protected static ?string $navigationGroup = 'Pages';
+
     protected static ?string $model = Practical::class;
+
     protected static ?int $navigationSort = 1;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
@@ -47,21 +43,18 @@ class PracticalResource extends Resource
                 FileUpload::make('cover_img')->columnSpan(1)->required(),
 
                 Checkbox::make('link_exist')->label('add link?')->live(),
-                TextInput::make('link_en_name')->label('Text in EM')->visible(fn(Forms\Get $get) => $get('link_exist') )->required(fn(Forms\Get $get) => $get('link_exist')),
-                TextInput::make('link_mm_name')->label('Text in MM')->visible(fn(Forms\Get $get) => $get('link_exist') ),
+                TextInput::make('link_en_name')->label('Text in EM')->visible(fn (Forms\Get $get) => $get('link_exist'))->required(fn (Forms\Get $get) => $get('link_exist')),
+                TextInput::make('link_mm_name')->label('Text in MM')->visible(fn (Forms\Get $get) => $get('link_exist')),
 
                 Select::make('goto')
                     ->label('Choose Redirect Link')
                     ->options(MainCategory::all()->pluck('name', 'id'))
-                    ->visible(fn(Forms\Get $get) => $get('link_exist') )
-                    ->required(fn(Forms\Get $get) => $get('link_exist') ),
-
+                    ->visible(fn (Forms\Get $get) => $get('link_exist'))
+                    ->required(fn (Forms\Get $get) => $get('link_exist')),
 
                 Select::make('main_category_id')
                     ->options(MainCategory::all()->pluck('name', 'id'))
                     ->required(),
-
-
 
             ]);
     }

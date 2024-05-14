@@ -4,51 +4,50 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use function Symfony\Component\Translation\t;
 
 class MainCategory extends Model
 {
     use HasFactory;
-    protected $fillable = ['name','type_id',
-        'nav_en_title','cover_en_title','cover_en_desc','cover_img','cover_en_link_name',
-        'nav_mm_title','cover_mm_title','cover_mm_desc','cover_mm_link_name','slug','parent_id','published'];
+
+    protected $fillable = ['name', 'type_id',
+        'nav_en_title', 'cover_en_title', 'cover_en_desc', 'cover_img', 'cover_en_link_name',
+        'nav_mm_title', 'cover_mm_title', 'cover_mm_desc', 'cover_mm_link_name', 'slug', 'parent_id', 'published'];
 
     protected $casts = [
         'is_child' => 'boolean',
     ];
-    public  function parent()
+
+    public function parent()
     {
-        return $this->hasOne(MainCategory::class,'id','parent_id');
+        return $this->hasOne(MainCategory::class, 'id', 'parent_id');
     }
 
-    public  function setisChildAttribute()
+    public function setisChildAttribute()
     {
-        if(is_null($this->parent_id)){
+        if (is_null($this->parent_id)) {
             return false;
-        }else{
+        } else {
             return true;
         }
     }
 
-    public  function  children()
+    public function children()
     {
-        return $this->hasMany(MainCategory::class, 'parent_id','id');
+        return $this->hasMany(MainCategory::class, 'parent_id', 'id');
     }
 
-
-    public  function products()
+    public function products()
     {
         return $this->hasMany(Product::class);
     }
 
-    public  function popularProducts()
+    public function popularProducts()
     {
         return $this->hasMany(Product::class)->where('is_popular', true);
     }
 
-    public  function practicals()
+    public function practicals()
     {
         return $this->hasMany(Practical::class);
     }
-
 }

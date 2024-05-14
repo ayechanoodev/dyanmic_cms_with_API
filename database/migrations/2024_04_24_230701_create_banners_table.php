@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('page_id');
             $table->foreign('page_id')
-                    ->references('id')
-                    ->on('pages')
-                    ->onDelete('cascade');
+                ->references('id')
+                ->on('pages')
+                ->onDelete('cascade');
             $table->timestamps();
             $table->softDeletes();
         });

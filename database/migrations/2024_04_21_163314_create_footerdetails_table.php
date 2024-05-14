@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
 
-
         Schema::create('footerdetails', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('footer_id');
@@ -26,14 +25,13 @@ return new class extends Migration
             $table->text('action_link')->nullable();
 
             $table->foreign('footer_id')
-                    ->references('id')
-                    ->on('footers')
-                    ->onDelete('cascade');
+                ->references('id')
+                ->on('footers')
+                ->onDelete('cascade');
 
             $table->softDeletes();
             $table->timestamps();
         });
-
 
     }
 

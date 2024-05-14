@@ -12,23 +12,20 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('pages', function (Blueprint $table) {
-            if(!Schema::hasColumn('pages','card_style')){
+            if (! Schema::hasColumn('pages', 'card_style')) {
                 $table->integer('card_style')->nullable();
             }
 
-            if(!Schema::hasColumn('pages','card_image_style')) {
+            if (! Schema::hasColumn('pages', 'card_image_style')) {
                 $table->integer('card_image_style')->nullable();
             }
 
-            if(!Schema::hasColumn('pages','direct_products')) {
+            if (! Schema::hasColumn('pages', 'direct_products')) {
                 $table->integer('direct_products')->nullable();
             }
 
-
-
         });
     }
-
 
     /**
      * Reverse the migrations.

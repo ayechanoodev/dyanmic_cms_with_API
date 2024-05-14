@@ -2,42 +2,32 @@
 
 namespace App\Filament\Resources;
 
-use App\Models\Field;
-use Filament\Forms;
-use Filament\Tables;
-use App\Models\Product;
-use Filament\Forms\Form;
-use Filament\Tables\Table;
-use App\Models\MainCategory;
-use Filament\Resources\Resource;
-use Filament\Forms\Components\Select;
-use Illuminate\Mail\Mailables\Content;
-use Filament\Forms\Components\KeyValue;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Forms\Components\TagsInput;
-use Filament\Forms\Components\TextInput;
-use Filament\Tables\Columns\ImageColumn;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\RichEditor;
-use Illuminate\Database\Eloquent\Builder;
-use Filament\Forms\Components\MarkdownEditor;
 use App\Filament\Resources\ProductResource\Pages;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use App\Filament\Resources\ProductResource\RelationManagers;
-use Filament\Forms\Components\Section;
-use Filament\Forms\Components\Tabs;
+use App\Models\Field;
+use App\Models\MainCategory;
+use App\Models\Product;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Tabs;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Form;
 use Filament\Forms\Get;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 use FilamentTiptapEditor\TiptapEditor;
-
 use Illuminate\Database\Eloquent\Model;
-
-
 
 class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
+
     protected static ?int $navigationSort = 9;
 
     protected static ?string $navigationGroup = 'Product Settings';
@@ -55,59 +45,59 @@ class ProductResource extends Resource
         return $form
             ->schema([
                 Section::make()
-                ->schema([
-                    TextInput::make('name'),
+                    ->schema([
+                        TextInput::make('name'),
 
-                    Select::make('application')
-                        ->multiple()
-                        ->options( MainCategory::doesnthave('children')->get()->pluck('name','id')),
+                        Select::make('application')
+                            ->multiple()
+                            ->options(MainCategory::doesnthave('children')->get()->pluck('name', 'id')),
 
+                        Select::make('main_category_id')->label('Choose Category')
+                            ->options(
+                                fn ($record) => (MainCategory::doesntHave('children')->with('parent')->get()->groupBy('parent.name')->map->pluck('name', 'id'))
+                            )
+                            ->getOptionLabelFromRecordUsing(fn (Model $record) => dd($record))
+                            ->searchable()
+                            ->required()
+                            ->live()
+                            ->afterStateUpdated(fn (Select $component) => $component->getContainer()->getComponent('dynamicProductFields')->getChildComponentContainer()->fill()),
 
-                    Select::make('main_category_id')->label('Choose Category')
-                        ->options(
-                            fn($record) => (MainCategory::doesntHave('children')->with('parent')->get()->groupBy('parent.name')->map->pluck('name','id'))
-                        )
-                        ->getOptionLabelFromRecordUsing(fn (Model $record) => dd($record))
-                        ->searchable()
-                        ->required()
-                        ->live()
-                        ->afterStateUpdated(fn(Select $component) => $component->getContainer()->getComponent('dynamicProductFields')->getChildComponentContainer()->fill()),
+                        Grid::make(2)
+                            ->label('i am here')
+                            ->schema(function (Get $get): array {
 
-                    Grid::make(2)
-                        ->label('i am here')
-                        ->schema(function (Get $get) :array {
+                                $parent_cat = MainCategory::where('id', $get('main_category_id'))->first();
 
-                            $parent_cat =  MainCategory::where('id',$get('main_category_id'))->first();
+                                if ($parent_cat) {
+                                    $fields = Field::with('category')->where('main_category_id', $parent_cat->parent_id)
+                                        ->get();
 
-                            if($parent_cat){
-                                $fields = Field::with('category')->where('main_category_id',$parent_cat->parent_id)
-                                    ->get();
+                                    $list[$parent_cat->name] = [];
+                                    $list['default'] = [];
 
-                                $list[$parent_cat->name] = [];
-                                $list['default'] = [];
+                                    foreach ($fields as $field) {
+                                        $item =
+                                            TextInput::make("field.{$field->id}")
+                                                ->label($field->name);
+                                        array_push($list[$parent_cat->name], $item);
+                                    }
 
-                                foreach($fields as $field){
-                                    $item =
-                                        TextInput::make("field.{$field->id}")
-                                            ->label($field->name);
-                                    array_push($list[$parent_cat->name],$item);
+                                    return $list[$parent_cat->name];
+
+                                } else {
+                                    return [];
                                 }
-                                return $list[$parent_cat->name];
 
-                            }else{
-                                return [];
-                            }
+                            })->key('dynamicProductFields'),
 
-                        })->key('dynamicProductFields'),
-
-                ])->columnSpan(2),
+                    ])->columnSpan(2),
 
                 Section::make()
                     ->schema([
                         FileUpload::make('image')->label('Upload Image'),
                         FileUpload::make('brouchure_pdf')->label('Upload Brouchure')
                             ->directory('brouchures')->downloadable(),
-//                        Textarea::make('cover_desc')->rows(3)
+                        //                        Textarea::make('cover_desc')->rows(3)
                     ])->columnSpan(1),
 
                 Grid::make()
@@ -130,7 +120,7 @@ class ProductResource extends Resource
                                                 'strike',
                                                 'underline',
                                                 'undo',
-                                            ])
+                                            ]),
                                     ]),
                                 Tabs\Tab::make('Cover Information')
                                     ->schema([
@@ -148,9 +138,9 @@ class ProductResource extends Resource
                                             ->cols(10),
                                         Textarea::make('cover_desc_mm')->label('Cover Description in MM')->rows(5)
                                             ->cols(10),
-                                        FileUpload::make('cover_img')
+                                        FileUpload::make('cover_img'),
 
-                                    ])->columns(2)
+                                    ])->columns(2),
 
                                 /*Tabs\Tab::make('Specifications')
                                     ->schema([
@@ -181,7 +171,7 @@ class ProductResource extends Resource
                                         ])
                                     ]),*/
 
-                            ])
+                            ]),
                     ])->columns(1),
 
             ])->columns(3);
@@ -192,24 +182,23 @@ class ProductResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('name')
-                ->searchable(),
+                    ->searchable(),
                 Tables\Columns\CheckboxColumn::make('is_popular'),
                 TextColumn::make('category.name'),
                 ImageColumn::make('image'),
                 TextColumn::make('applications')
-                    ->getStateUsing( function (Model $record){
+                    ->getStateUsing(function (Model $record) {
 
+                        foreach ($record->applications as $k => $app) {
+                            $string = $app->maincategory->name;
+                            if ($k != count($record->applications) - 1) {
+                                $string .= ',';
+                            }
 
-                       foreach($record->applications as $k=>$app){
-                           $string =$app->maincategory->name;
-                           if($k != count($record->applications)-1){
-                               $string .= ',';
-                           }
+                        }
 
-                       }
-
-                       return $string;
-                    })
+                        return $string;
+                    }),
 
             ])
             ->filters([
@@ -243,4 +232,3 @@ class ProductResource extends Resource
         ];
     }
 }
-

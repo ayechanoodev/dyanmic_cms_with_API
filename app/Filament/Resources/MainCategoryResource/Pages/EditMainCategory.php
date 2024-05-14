@@ -4,8 +4,6 @@ namespace App\Filament\Resources\MainCategoryResource\Pages;
 
 use App\Filament\Resources\MainCategoryResource;
 use Filament\Actions;
-use Filament\Forms\Components\Checkbox;
-use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditMainCategory extends EditRecord
@@ -18,13 +16,13 @@ class EditMainCategory extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+
     protected function mutateFormDataBeforeFill(array $data): array
     {
-            if($data['parent_id']){
-                $data['is_child'] = true;
-            }
+        if ($data['parent_id']) {
+            $data['is_child'] = true;
+        }
+
         return $data;
     }
-
-
 }

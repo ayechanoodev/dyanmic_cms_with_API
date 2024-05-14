@@ -9,10 +9,10 @@ class Application extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['product_id','main_category_id'];
+    protected $fillable = ['product_id', 'main_category_id'];
 
     public function maincategory()
     {
-        return $this->belongsTo(MainCategory::class,  'main_category_id', 'id');
+        return $this->belongsTo(MainCategory::class, 'main_category_id', 'id');
     }
 }

@@ -7,7 +7,6 @@ use App\Models\Application;
 use App\Models\ProductDetail;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use function Illuminate\Events\queueable;
 use Illuminate\Database\Eloquent\Model;
 
 class EditProduct extends EditRecord
@@ -25,13 +24,10 @@ class EditProduct extends EditRecord
     {
 
         $model = $this->record;
-       $data['application'] = $model->application;
+        $data['application'] = $model->application;
 
-       $data['field'] = $model->productDetails->pluck('value','field_id');
-       $data['brouchure_pdf_old'] = url('storage/'.$model->brouchure_pdf);
-
-
-
+        $data['field'] = $model->productDetails->pluck('value', 'field_id');
+        $data['brouchure_pdf_old'] = url('storage/'.$model->brouchure_pdf);
 
         $data['features'] = $this->record->feature;
 
@@ -44,8 +40,8 @@ class EditProduct extends EditRecord
         $product = [
             'name' => $data['name'],
             'overview' => $data['overview'],
-//            'specification' => $data['specification'],
-//            'feature' => $data['features'],
+            //            'specification' => $data['specification'],
+            //            'feature' => $data['features'],
             'image' => $data['image'],
             'brouchure_pdf' => $data['brouchure_pdf'],
             'main_category_id' => $data['main_category_id'],
@@ -59,29 +55,28 @@ class EditProduct extends EditRecord
         $record->update($product);
         $record->refresh();
 
-//       application editing
+        //       application editing
 
         $record->applications()->delete();
 
-        foreach ($data['application'] as $app){
+        foreach ($data['application'] as $app) {
             Application::create([
                 'product_id' => $record->id,
-                'main_category_id' => $app
+                'main_category_id' => $app,
             ]);
         }
 
-//        editing product and spec
+        //        editing product and spec
         $record->productDetails()->delete();
 
-        foreach($data['field'] as $field_id => $value){
+        foreach ($data['field'] as $field_id => $value) {
             ProductDetail::create([
                 'product_id' => $record->id,
                 'field_id' => $field_id,
-                'value' => $value
+                'value' => $value,
             ]);
 
         }
-
 
         return $record;
     }

@@ -17,16 +17,16 @@ class FooterResource extends JsonResource
         return [
             'id' => $this->id,
             'type' => config('helper.footer_type.'.$this->type),
-            "title"=>[
+            'title' => [
                 'en' => $this->title_en,
                 'mm' => $this->title_mm,
             ],
-            "desc"=>[
+            'desc' => [
                 'en' => $this->desc_en,
                 'mm' => $this->desc_mm,
             ],
 
-            'details' => FooterDetailResource::collection($this->details)
+            'details' => FooterDetailResource::collection($this->details),
         ];
     }
 }

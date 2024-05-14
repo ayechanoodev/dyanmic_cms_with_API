@@ -35,20 +35,11 @@ class BaseController extends Controller
 
     public function response_with_paganated($query, $request, $resource)
     {
-        if (! $request->page) {
-            $page = 1;
-        } else {
-            $page = $request->page;
-        }
+        $page = $request->page ?? 1;
+        $limit = $request->limit ?? 10;
 
-        if (! $request->limit) {
-            $limit = 1;
-        } else {
-            $limit = $request->limit;
-        }
-
-        $results = $query->paginate($request->limit);
-        $totalPages = ceil($results->total() / $limit);
+        $results = $query->paginate($limit);
+        $data = $resource::collection($results);
 
         if (! $results->total()) {
             return $this->response_with_error(204, 'No GoodToKnow Record Found in Database ');
@@ -56,8 +47,8 @@ class BaseController extends Controller
 
         return response()->json([
             'total' => $results->total(),
-            'can_load_more' => $results->total() == 0 || $page >= $totalPages ? false : true,
-            'data' => $resource::collection($results),
+            'can_load_more' => $results->total() == 0 || $page >= $results->total() ? false : true,
+            'data' => $data,
         ], 200);
     }
 }

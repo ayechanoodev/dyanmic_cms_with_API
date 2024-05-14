@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class ApplicationProduct extends Model
 {
     use HasFactory;
-    protected  $fillable = ['application_id', 'product_id'];
+
+    protected $fillable = ['application_id', 'product_id'];
 }

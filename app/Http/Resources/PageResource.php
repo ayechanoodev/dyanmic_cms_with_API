@@ -15,40 +15,40 @@ class PageResource extends JsonResource
     public function toArray(Request $request): array
     {
 
-        $data =  ["id"=> $this->id,
-                "type"=> $this->type_id,
-                "main_category_id"=> $this->main_category_id,
-                "title"=>[
-                    'en' => $this->title_en,
-                    'mm' => $this->title_mm,
-                ],
-                "desc"=>[
-                    'en' => $this->desc_en,
-                    'mm' => $this->desc_mm,
-                ],
+        $data = ['id' => $this->id,
+            'type' => $this->type_id,
+            'main_category_id' => $this->main_category_id,
+            'title' => [
+                'en' => $this->title_en,
+                'mm' => $this->title_mm,
+            ],
+            'desc' => [
+                'en' => $this->desc_en,
+                'mm' => $this->desc_mm,
+            ],
             'card_type' => array_flip(config('helper.card_style'))[$this->card_style],
             'card_image_type' => array_flip(config('helper.card_image'))[$this->card_image_style],
             'card_link_to_product' => $this->direct_products,
-                "created_at"=> $this->created_at,
-                "updated_at"=> $this->updated_at,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
         $maincategory = $this->maincategory;
         $children = $maincategory->children;
-        if(count($children) > 0){
-          $data['list'] = MainCategoryresource::collection($children);
-            $data ['products'] = null;
+        if (count($children) > 0) {
+            $data['list'] = MainCategoryresource::collection($children);
+            $data['products'] = null;
 
-        }else{
+        } else {
             $data['list'] = null;
-            $data ['products'] = ProductResource::collection($this->maincategory->popularProducts);
+            $data['products'] = ProductResource::collection($this->maincategory->popularProducts);
         }
 
         $data['paracticals'] = PracticalResource::collection($this->maincategory->practicals);
 
-
-        $data['banners'] = BannerDetailResource::collection($this->banners->filter(fn($item) => !is_null($item->image)));
-        $data['footer'] = is_null($this->footer) ? null :  new FooterResource($this->footer);
+        $data['banners'] = BannerDetailResource::collection($this->banners->filter(fn ($item) => ! is_null($item->image)));
+        $data['footer'] = is_null($this->footer) ? null : new FooterResource($this->footer);
         $data['main_category'] = new MainCategoryresource($this->mainCategory);
+
         return $data;
     }
 }

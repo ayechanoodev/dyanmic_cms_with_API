@@ -22,9 +22,9 @@ return new class extends Migration
             $table->string('page_slug')->nullable();
 
             $table->foreign('type_id')
-                    ->references('id')
-                    ->on('types')
-                    ->onDelete('cascade');
+                ->references('id')
+                ->on('types')
+                ->onDelete('cascade');
             $table->foreign('main_category_id')
                 ->references('id')
                 ->on('main_categories')
@@ -33,7 +33,6 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
         });
-
 
     }
 

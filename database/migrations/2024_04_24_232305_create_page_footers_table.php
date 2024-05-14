@@ -17,8 +17,8 @@ return new class extends Migration
             $table->unsignedBigInteger('page_id');
             $table->foreign('footer_id')
                 ->references('id')
-                    ->on('footers')
-                    ->onDelete('cascade');
+                ->on('footers')
+                ->onDelete('cascade');
             $table->foreign('page_id')
                 ->references('id')
                 ->on('pages')

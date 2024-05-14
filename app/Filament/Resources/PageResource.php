@@ -3,29 +3,21 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\PageResource\Pages;
-use App\Filament\Resources\PageResource\RelationManagers;
 use App\Forms\Components\ChildCategoryList;
 use App\Forms\Components\FooterVerticalCard;
-use App\Forms\Components\ProductPageFormComponent;
 use App\Models\Footer;
 use App\Models\Footerdetail;
 use App\Models\MainCategory;
 use App\Models\Page;
 use App\Models\Type;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Forms\Components;
-use Filament\Infolists\Components\RepeatableEntry;
-use Filament\Infolists\Components\TextEntry;
+use Filament\Forms\Components\Wizard;
+use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Forms\Components\Wizard;
 use FilamentTiptapEditor\TiptapEditor;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Illuminate\Support\HtmlString;
 
 class PageResource extends Resource
 {
@@ -40,7 +32,7 @@ class PageResource extends Resource
             Components\Select::make('type_id')
                 ->options(Type::all()->pluck('name', 'id'))->live(),
             Components\Section::make('Fill the information')
-            ->schema(function(){
+                ->schema(function () {
 
                     return [
                         Wizard::make([
@@ -48,36 +40,38 @@ class PageResource extends Resource
                                 ->schema([
                                     Components\TextInput::make('title_en')->label('Title in EN'),
                                     Components\TextInput::make('title_mm')->label('Title in MM'),
-                                   TiptapEditor::make('desc_en')->label('Description in EN'),
-                                   TiptapEditor::make('desc_mm')->label('Description in MM'),
+                                    TiptapEditor::make('desc_en')->label('Description in EN'),
+                                    TiptapEditor::make('desc_mm')->label('Description in MM'),
                                     Components\Select::make('main_category_id')
                                         ->label('Category')
-                                        ->options(function(Forms\Get $get) {
+                                        ->options(function (Forms\Get $get) {
                                             $type = $get('type_id');
+
                                             return MainCategory::where('type_id', $type)->get()->pluck('name', 'id');
                                         })->live(),
 
                                     ChildCategoryList::make('Child Category Include')
                                         ->label('Child Category Includes')
-                                        ->items(function(Forms\Get $get){
+                                        ->items(function (Forms\Get $get) {
                                             $parent_id = $get('main_category_id');
-                                            if(is_null($parent_id)){
+                                            if (is_null($parent_id)) {
                                                 return [];
                                             }
-                                            return MainCategory::where('parent_id', $parent_id)->get()->pluck('name','id')->toArray();
+
+                                            return MainCategory::where('parent_id', $parent_id)->get()->pluck('name', 'id')->toArray();
 
                                         }),
                                     Components\Select::make('card_style')
                                         ->options(array_flip(config('helper.card_style')))
                                         ->requiredWith('main_category_id')
-                                        ->visible(function (Forms\Get $get){
-                                            if(is_null($get('main_category_id'))){
+                                        ->visible(function (Forms\Get $get) {
+                                            if (is_null($get('main_category_id'))) {
                                                 return false;
-                                            }else{
+                                            } else {
                                                 $cat = MainCategory::find($get('main_category_id'));
-                                                if(count($cat->children) > 0){
+                                                if (count($cat->children) > 0) {
                                                     return true;
-                                                }else{
+                                                } else {
                                                     return true;
                                                 }
                                             }
@@ -86,14 +80,14 @@ class PageResource extends Resource
                                     Components\Select::make('card_image_style')
                                         ->options(array_flip(config('helper.card_image')))
                                         ->requiredWith('main_category_id')
-                                        ->visible(function (Forms\Get $get){
-                                            if(is_null($get('main_category_id'))){
+                                        ->visible(function (Forms\Get $get) {
+                                            if (is_null($get('main_category_id'))) {
                                                 return false;
-                                            }else{
+                                            } else {
                                                 $cat = MainCategory::find($get('main_category_id'));
-                                                if(count($cat->children) > 0){
+                                                if (count($cat->children) > 0) {
                                                     return true;
-                                                }else{
+                                                } else {
                                                     return true;
                                                 }
                                             }
@@ -101,60 +95,61 @@ class PageResource extends Resource
 
                                     Components\Checkbox::make('direct_products')
                                         ->label('Show Product list')
-                                        ->visible(function (Forms\Get $get){
-                                            if(is_null($get('main_category_id'))){
+                                        ->visible(function (Forms\Get $get) {
+                                            if (is_null($get('main_category_id'))) {
                                                 return false;
-                                            }else{
+                                            } else {
                                                 $cat = MainCategory::find($get('main_category_id'));
-                                                if(count($cat->children) > 0){
+                                                if (count($cat->children) > 0) {
                                                     return true;
-                                                }else{
+                                                } else {
                                                     return true;
                                                 }
                                             }
                                         }),
 
-
                                 ]),
                             Wizard\Step::make('Delivery')
                                 ->schema([
 
-                                    Components\Section::make('')
-                                        ->schema(function(){
+                                        Components\Section::make('')
+                                        ->schema(function () {
                                             $i = 1;
                                             $menu = [];
-                                            while ($i != 5){
+                                            while ($i != 5) {
                                                 $item = Components\Section::make('Banner No'.$i)
                                                     ->schema([
                                                         Components\TextInput::make("banners.{$i}.title_en"),
                                                         Components\TextInput::make("banners.{$i}.title_mm"),
                                                         Components\TextInput::make("banners.{$i}.desc_en"),
                                                         Components\TextInput::make("banners.{$i}.desc_mm"),
-                                                        Components\FileUpload::make("banners.{$i}.image")
+                                                        Components\FileUpload::make("banners.{$i}.image"),
                                                     ])
                                                     ->columns(2);
-                                                array_push($menu,$item);
+                                                array_push($menu, $item);
                                                 $i++;
                                             }
+
                                             return $menu;
-                                        })
+                                        }),
                                     ]),
                             Wizard\Step::make('Billing')
                                 ->schema([
-                                    Components\Section::make('')
+                                        Components\Section::make('')
                                         ->schema([
                                             Components\Select::make('footer_id')
                                                 ->options(Footer::get()->pluck('title', 'id'))
                                                 ->live()->columnSpanFull(),
 
                                             FooterVerticalCard::make('')
-                                                ->items(function(Forms\Get $get){
+                                                ->items(function (Forms\Get $get) {
                                                     $footer_id = $get('footer_id');
 
-                                                    if(is_null($footer_id)){
+                                                    if (is_null($footer_id)) {
                                                         return null;
                                                     }
-                                                    return  Footerdetail::where('footer_id', $footer_id)->get()->map(function($record){
+
+                                                    return Footerdetail::where('footer_id', $footer_id)->get()->map(function ($record) {
                                                         return [
                                                             'title' => $record->title,
                                                             'image' => $record->image,
@@ -166,18 +161,14 @@ class PageResource extends Resource
 
                                                     });
 
-
-                                                })->columnSpanFull()
-                                        ])->columns(3)
-                                ]),
-                        ])
+                                                })->columnSpanFull(),
+                                        ])->columns(3),
+                                    ]),
+                        ]),
                     ];
 
-
-
-            })
+                }),
         ]);
-
 
     }
 

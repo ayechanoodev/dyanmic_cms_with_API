@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('cover_mm_title')->nullable();
             $table->text('cover_en_desc')->nullable();
             $table->text('cover_mm_desc')->nullable();
-            $table->string('cover_img')->nullable();;
+            $table->string('cover_img')->nullable();
             $table->string('cover_en_link_name')->nullable();
             $table->string('cover_mm_link_name')->nullable();
             $table->string('slug');
@@ -29,10 +29,10 @@ return new class extends Migration
             $table->boolean('published')->default(true);
             $table->timestamps();
             $table->foreign('type_id')
-                    ->references('id')
-                    ->on('types')
-                    ->onDelete('cascade')
-                    ->onUpdate('cascade');
+                ->references('id')
+                ->on('types')
+                ->onDelete('cascade')
+                ->onUpdate('cascade');
         });
     }
 

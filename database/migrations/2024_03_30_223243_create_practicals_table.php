@@ -25,16 +25,12 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('main_category_id')
-                    ->references('id')
-                    ->on('main_categories')
-                    ->onDelete('cascade')
-                    ->onUpdate('cascade');
+                ->references('id')
+                ->on('main_categories')
+                ->onDelete('cascade')
+                ->onUpdate('cascade');
         });
     }
-
-
-
-
 
     /**
      * Reverse the migrations.

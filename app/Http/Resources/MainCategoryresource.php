@@ -16,33 +16,33 @@ class MainCategoryresource extends JsonResource
     {
 
         return [
-            "id"=> $this->id,
-        "name"=> $this->name,
-        "type_id"=> $this->type_id,
-        "nav_title" => [
-            "en"=> $this->nav_en_title,
-            "mm"=>  $this->nav_mm_title,
-        ],
-        "cover_title" => [
-            "en"=> $this->cover_en_title,
-            "mm"=>  $this->cover_mm_title,
-        ],
-        "cover_desc" => [
-            "en"=> $this->cover_en_desc,
-            "mm"=>  $this->cover_mm_desc,
-        ],
-
-        "cover_img"=>url('storage/'.$this->cover_img) ,
-            'cover_link'=> [
-                "en"=> $this->cover_en_link_name,
-                "mm"=> $this->cover_mm_link_name,
+            'id' => $this->id,
+            'name' => $this->name,
+            'type_id' => $this->type_id,
+            'nav_title' => [
+                'en' => $this->nav_en_title,
+                'mm' => $this->nav_mm_title,
+            ],
+            'cover_title' => [
+                'en' => $this->cover_en_title,
+                'mm' => $this->cover_mm_title,
+            ],
+            'cover_desc' => [
+                'en' => $this->cover_en_desc,
+                'mm' => $this->cover_mm_desc,
             ],
 
-        "slug"=> $this->slug,
-        "parent_id"=> $this->parent_id,
-        "published"=> $this->published,
-        "is_child"=> $this->is_child,
-            'list ' => $this->children
+            'cover_img' => url('storage/'.$this->cover_img),
+            'cover_link' => [
+                'en' => $this->cover_en_link_name,
+                'mm' => $this->cover_mm_link_name,
+            ],
+
+            'slug' => $this->slug,
+            'parent_id' => $this->parent_id,
+            'published' => $this->published,
+            'is_child' => $this->is_child,
+            'list ' => $this->children,
         ];
     }
 }

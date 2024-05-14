@@ -11,7 +11,8 @@ class Field extends Model
 
     protected $fillable = ['name', 'main_category_id'];
 
-    public  function category(){
+    public function category()
+    {
 
         return $this->belongsTo(MainCategory::class, 'main_category_id', 'id');
     }

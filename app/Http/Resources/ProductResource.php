@@ -16,23 +16,23 @@ class ProductResource extends JsonResource
     {
 
         return [
-        "id"=> $this->id,
-            "name" => [
+            'id' => $this->id,
+            'name' => [
                 'en' => $this->name,
                 'mm' => $this->name,
             ],
-            "overview"=>[
+            'overview' => [
                 'en' => $this->overview,
                 'mm' => $this->overview,
-            ] ,
-//            "specification" =>[
-//                'en' => $this->specification,
-//                'mm' => $this->specification,
-//            ] ,
-//            "feature"=>[
-//                'en' => $this->feature,
-//                'mm' => $this->feature,
-//            ],
+            ],
+            //            "specification" =>[
+            //                'en' => $this->specification,
+            //                'mm' => $this->specification,
+            //            ] ,
+            //            "feature"=>[
+            //                'en' => $this->feature,
+            //                'mm' => $this->feature,
+            //            ],
             'cover_title' => [
                 'en' => $this->cover_title_en,
                 'mm' => $this->cover_title_mm,
@@ -42,10 +42,10 @@ class ProductResource extends JsonResource
                 'mm' => $this->cover_desc_mm,
             ],
             'cover_img' => url('storage/'.$this->cover_img),
-            "image"=> url('storage/'.$this->image),
-            "main_category_id"=> $this->main_category_id,
-            "created_at"=> $this->created_at,
-            "updated_at"=> $this->updated_at
+            'image' => url('storage/'.$this->image),
+            'main_category_id' => $this->main_category_id,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
     }
 }

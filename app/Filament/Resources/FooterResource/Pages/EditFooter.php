@@ -3,10 +3,8 @@
 namespace App\Filament\Resources\FooterResource\Pages;
 
 use App\Filament\Resources\FooterResource;
-use App\Models\Application;
 use App\Models\Footerdetail;
 use App\Models\MainCategory;
-use App\Models\ProductDetail;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -28,15 +26,15 @@ class EditFooter extends EditRecord
 
         $data['detail'] = [];
 
-        foreach($model->details as $index => $item){
+        foreach ($model->details as $index => $item) {
 
             $i = $index + 1;
             $menu = [];
             $data['detail']["f{$i}"] = null;
 
-            if($item->action_link_type == 1){
+            if ($item->action_link_type == 1) {
                 $slug = MainCategory::where('slug', 'like', "%{$item->action_link}%")->first()->id;
-            }else{
+            } else {
                 $slug = $item->action_link;
             }
 
@@ -47,7 +45,7 @@ class EditFooter extends EditRecord
                 'action_link_exist' => $item->action_link_exist,
                 'link' => $slug,
             ];
-            $data['detail']["f{$i}"]  = $menu;
+            $data['detail']["f{$i}"] = $menu;
         }
 
         return $data;
@@ -56,39 +54,37 @@ class EditFooter extends EditRecord
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
 
-            if($data['type'] == 2){
+        if ($data['type'] == 2) {
 
-                $record->title_en = $data['title_en'];
-                $record->title_mm = $data['title_mm'];
-                $record->desc_en = $data['desc_en'];
-                $record->desc_mm = $data['desc_mm'];
-            }
+            $record->title_en = $data['title_en'];
+            $record->title_mm = $data['title_mm'];
+            $record->desc_en = $data['desc_en'];
+            $record->desc_mm = $data['desc_mm'];
+        }
         $record->type = $data['type'];
         $record->save();
 
         $record->details()->delete();
 
-        foreach($data['detail'] as $detail){
+        foreach ($data['detail'] as $detail) {
 
-            if(is_null($detail['title_en'])){
+            if (is_null($detail['title_en'])) {
                 continue;
             }
 
-            if(array_key_exists('action_link_exist', $data) && !is_null($data['action_link_exist'])){
-                if($detail['action_link_exist'] == 1){
+            if (array_key_exists('action_link_exist', $data) && ! is_null($data['action_link_exist'])) {
+                if ($detail['action_link_exist'] == 1) {
                     $category = MainCategory::find($detail['link']);
                     $slug = $category->slug;
-                }else{
+                } else {
                     $slug = $detail['link'];
                 }
                 $link_type = $detail['action_link_exist'];
-            }else{
+            } else {
                 $category = MainCategory::find($detail['link']);
                 $slug = $category->slug;
                 $link_type = 1;
             }
-
-
 
             Footerdetail::create([
                 'footer_id' => $record->id,
@@ -99,15 +95,12 @@ class EditFooter extends EditRecord
                 'desc_mm' => $detail['desc_mm'],
                 'action_link_exist' => 1,
                 'action_link_type' => $link_type,
-                'action_link' => $slug
+                'action_link' => $slug,
 
             ]);
         }
 
         return $record;
 
-
     }
-
-
 }

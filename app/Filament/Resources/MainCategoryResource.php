@@ -3,31 +3,26 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\MainCategoryResource\Pages;
-use App\Filament\Resources\MainCategoryResource\RelationManagers;
 use App\Models\MainCategory;
-use Filament\Forms;
+use App\Models\Type;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Select;
-use App\Models\Type;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Checkbox;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
-use Filament\Forms\Get;
-use Filament\Forms\Components\RichEditor;
-
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 
 class MainCategoryResource extends Resource
 {
     protected static ?string $navigationGroup = 'Site Settings';
+
     protected static ?int $navigationSort = 10;
 
     protected static ?string $model = MainCategory::class;
@@ -44,7 +39,7 @@ class MainCategoryResource extends Resource
 
                 TextInput::make('name'),
 
-                Select::make('type_id')->label('Choose Type')->required()->options(Type::all()->pluck('name','id')),
+                Select::make('type_id')->label('Choose Type')->required()->options(Type::all()->pluck('name', 'id')),
                 TextInput::make('nav_en_title')->label('Main Nav text_in En')->required(),
                 TextInput::make('nav_mm_title')->label('Main Nav text_in MM'),
                 RichEditor::make('cover_en_title')->toolbarButtons([
@@ -76,11 +71,8 @@ class MainCategoryResource extends Resource
                 Checkbox::make('is_child')
                     ->live(),
                 Select::make('parent_id')
-                    ->options(MainCategory::all()->pluck('name','id'))
-                    ->visible(fn(GET $get) => $get('is_child') == true  )
-
-
-
+                    ->options(MainCategory::all()->pluck('name', 'id'))
+                    ->visible(fn (GET $get) => $get('is_child') == true),
 
             ]);
     }

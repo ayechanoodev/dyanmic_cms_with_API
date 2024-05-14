@@ -6,7 +6,6 @@ use App\Filament\Resources\PageResource;
 use App\Models\Banner;
 use App\Models\Bannerdetail;
 use App\Models\PageFooter;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 
@@ -14,13 +13,10 @@ class CreatePage extends CreateRecord
 {
     protected static string $resource = PageResource::class;
 
-
     protected function handleRecordCreation(array $data): Model
     {
 
-
-
-//        protected $fillable = ['code', 'type_id','main_category_id', 'title', 'short_desc', 'description', 'page_slug'];
+        //        protected $fillable = ['code', 'type_id','main_category_id', 'title', 'short_desc', 'description', 'page_slug'];
         $page = static::getModel()::create([
             'code' => 'product',
             'type_id' => $data['type_id'],
@@ -33,40 +29,36 @@ class CreatePage extends CreateRecord
             'card_image_style' => $data['card_image_style'],
             'direct_products' => $data['direct_products'],
 
-
-
-
         ]);
 
-//        create banner
-            $main_banner = Banner::create([
-                'page_id' => $page->id
+        //        create banner
+        $main_banner = Banner::create([
+            'page_id' => $page->id,
+        ]);
+
+        foreach ($data['banners'] as $banner) {
+            Bannerdetail::create([
+                'banner_id' => $main_banner->id,
+                'title_en' => $banner['title_en'],
+                'title_mm' => $banner['title_mm'],
+                'desc_en' => $banner['desc_en'],
+                'desc_mm' => $banner['desc_mm'],
+                'image' => $banner['image'],
             ]);
+        }
 
-            foreach($data['banners'] as $banner){
-                Bannerdetail::create([
-                    'banner_id' => $main_banner->id,
-                    'title_en' => $banner['title_en'],
-                    'title_mm' => $banner['title_mm'],
-                    'desc_en' => $banner['desc_en'],
-                    'desc_mm' => $banner['desc_mm'],
-                    'image' => $banner['image'],
-                ]);
-            }
+        //page_footer create
 
-            //page_footer create
-
-        if(array_key_exists('footer_id', $data) && !is_null($data['footer_id'])){
+        if (array_key_exists('footer_id', $data) && ! is_null($data['footer_id'])) {
 
             PageFooter::create([
                 'page_id' => $page->id,
-                'footer_id' => $data['footer_id']
+                'footer_id' => $data['footer_id'],
             ]);
 
         }
 
-
-            return $page;
+        return $page;
 
     }
 }

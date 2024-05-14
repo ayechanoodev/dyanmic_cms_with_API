@@ -9,5 +9,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Bannerdetail extends Model
 {
     use HasFactory, SoftDeletes;
-    protected  $fillable = ['title_en', 'title_mm', 'desc_en', 'desc_mm', 'image', 'action_exist', 'slug', 'main_category_id', 'banner_id'];
+
+    protected $fillable = ['title_en', 'title_mm', 'desc_en', 'desc_mm', 'image', 'action_exist', 'slug', 'main_category_id', 'banner_id'];
 }
