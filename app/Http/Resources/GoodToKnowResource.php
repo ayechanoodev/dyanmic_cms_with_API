@@ -18,7 +18,7 @@ class GoodToKnowResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
-            'image' => url('storage/'.$this->image),
+            'image' => $this->image ? url('storage/'.$this->image) : null,
             'description' => $this->description,
             'is_active' => $this->is_active,
         ];

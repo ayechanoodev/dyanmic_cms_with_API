@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\GoodToKnow>
@@ -14,14 +15,14 @@ class GoodToKnowFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    // public function definition(): array
-    // {
-    //     return [
-    //         'name' => $name = $this->fake()->name,
-    //         'slug' => Str::slug($name),
-    //         'image' => null,
-    //         'description' => $this->faker->realText(),
-    //         'is_active' => ,
-    //     ];
-    // }
+    public function definition(): array
+    {
+        return [
+            'name' => $name = fake()->name,
+            'slug' => Str::slug($name),
+            'image' => null,
+            'description' => fake()->realText(),
+            'is_active' => fake()->boolean(),
+        ];
+    }
 }

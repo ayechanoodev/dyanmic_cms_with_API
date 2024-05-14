@@ -56,7 +56,7 @@ class BaseController extends Controller
 
         return response()->json([
             'total' => $results->total(),
-            'can_load_more' => $results->total() == 0 || $page >= $totalPages ? true : false,
+            'can_load_more' => $results->total() == 0 || $page >= $totalPages ? false : true,
             'data' => $resource::collection($results),
         ], 200);
     }
