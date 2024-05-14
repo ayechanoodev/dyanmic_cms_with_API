@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\GoodToKnowResource\Pages;
 use App\Models\GoodToKnow;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Forms\Set;
 use Filament\Resources\Resource;
@@ -24,22 +25,48 @@ class GoodToKnowResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->live(onBlur: true)
-                    ->maxLength(255)
-                    ->afterStateUpdated(fn (string $operation, $state, Set $set) => $operation === 'create' ? $set('slug', Str::slug($state)) : null),
+                Section::make('Cover Title')->schema([
+                    Forms\Components\TextInput::make('cover_title_en')
+                        ->required()
+                        ->live(onBlur: true)
+                        ->maxLength(255)
+                        ->afterStateUpdated(fn (string $operation, $state, Set $set) => $operation === 'create' ? $set('slug', Str::slug($state)) : null),
+                    Forms\Components\TextInput::make('cover_title_mm')
+                        ->maxLength(255)
+                        ->default(null),
+                    Forms\Components\TextInput::make('main_title_en')
+                        ->required()
+                        ->maxLength(255),
+                    Forms\Components\TextInput::make('main_title_mm')
+                        ->maxLength(255)
+                        ->default(null),
+                    Forms\Components\TextInput::make('slug')
+                        ->dehydrated()
+                        ->required()
+                        ->maxLength(255)
+                        ->unique(GoodToKnow::class, 'slug', ignoreRecord: true),
 
-                Forms\Components\TextInput::make('slug')
-                    ->dehydrated()
-                    ->required()
-                    ->maxLength(255)
-                    ->unique(GoodToKnow::class, 'slug', ignoreRecord: true),
-                Forms\Components\FileUpload::make('image')
-                    ->image(),
-                Forms\Components\RichEditor::make('description')
-                    ->columnSpanFull(),
-                Forms\Components\Toggle::make('is_active'),
+                ])->columns(3),
+
+                Section::make('Image and public status')->schema([
+                    Forms\Components\FileUpload::make('image')
+                        ->image(),
+                    Forms\Components\Toggle::make('is_active')->label('Active Status'),
+                ]),
+                Section::make('Description')->schema([
+                    Forms\Components\RichEditor::make('cover_desc_en')
+                        ->required()
+                        ->columnSpanFull(),
+                    Forms\Components\RichEditor::make('cover_desc_mm')
+                        ->columnSpanFull(),
+
+                    Forms\Components\RichEditor::make('main_desc_en')
+                        ->required()
+                        ->columnSpanFull(),
+                    Forms\Components\RichEditor::make('main_desc_mm')
+                        ->columnSpanFull(),
+                ]),
+
             ]);
     }
 
@@ -47,8 +74,20 @@ class GoodToKnowResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')
-                    ->searchable(),
+                Tables\Columns\TextColumn::make('cover_title_en')
+                    ->searchable()
+                    ->limit(20),
+                Tables\Columns\TextColumn::make('cover_title_mm')
+                    ->searchable()
+                    ->limit(20)
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('main_title_en')
+                    ->searchable()
+                    ->limit(20),
+                Tables\Columns\TextColumn::make('main_title_mm')
+                    ->searchable()
+                    ->limit(20)
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('slug')
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('image'),
