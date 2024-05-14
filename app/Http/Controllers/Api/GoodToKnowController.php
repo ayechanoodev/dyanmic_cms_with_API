@@ -30,11 +30,10 @@ class GoodToKnowController extends BaseController
                     ->orWhere('slug', 'like', "%{$searchQuery}%");
             });
         }
-
         $query->when(
             isset($request->sort_by) && isset($request->sort_type),
             fn ($q) => $q->orderBy($request->sort_by, $request->sort_type),
-            fn ($q) => $q->latest()
+            fn ($q) => $q->latest('created_at')
         );
 
         return $this->response_with_paganated($query, $request, 'App\Http\Resources\GoodToKnowResource');
