@@ -17,12 +17,22 @@ class GoodToKnowFactory extends Factory
      */
     public function definition(): array
     {
+        $titleEn = $this->faker->unique()->words(3, true);
+
         return [
-            'name' => $name = fake()->name,
-            'slug' => Str::slug($name),
-            'image' => null,
-            'description' => fake()->realText(),
-            'is_active' => fake()->boolean(),
+            'cover_title_en' => $titleEn,
+            'cover_title_mm' => $this->faker->optional()->words(3, true),
+            'cover_desc_en' => $this->faker->realText(),
+            'cover_desc_mm' => $this->faker->optional()->realText(),
+
+            'main_title_en' => $titleEn,
+            'main_title_mm' => $this->faker->optional()->words(3, true),
+            'main_desc_en' => $this->faker->realText(),
+            'main_desc_mm' => $this->faker->optional()->realText(),
+
+            'slug' => Str::slug($titleEn),
+            'image' => $this->faker->optional()->imageUrl(),
+            'is_active' => $this->faker->boolean(),
         ];
     }
 }

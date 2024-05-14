@@ -44,4 +44,7 @@ Route::get('nav-list', [FrontEndController::class, 'getNavlist']);
 
 //good to know list
 
-Route::apiResource('good-to-knows', GoodToKnowController::class);
+Route::apiResource('good-to-knows', GoodToKnowController::class)->only(['index', 'show']);
+// ->parameters([
+//     'good-to-knows' => 'good_to_know:slug',
+// ]);

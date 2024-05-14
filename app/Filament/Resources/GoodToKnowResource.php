@@ -16,6 +16,8 @@ class GoodToKnowResource extends Resource
 {
     protected static ?string $model = GoodToKnow::class;
 
+    protected static ?string $navigationGroup = 'Blog Management';
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form
@@ -29,7 +31,7 @@ class GoodToKnowResource extends Resource
                     ->afterStateUpdated(fn (string $operation, $state, Set $set) => $operation === 'create' ? $set('slug', Str::slug($state)) : null),
 
                 Forms\Components\TextInput::make('slug')
-                    ->disabled()
+                    // ->disabled()
                     ->dehydrated()
                     ->required()
                     ->maxLength(255)

@@ -13,10 +13,18 @@ return new class extends Migration
     {
         Schema::create('good_to_knows', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('slug');
+            $table->string('cover_title_en');
+            $table->string('cover_title_mm')->nullable();
+            $table->text('cover_desc_en');
+            $table->text('cover_desc_mm')->nullable();
+
+            $table->string('main_title_en');
+            $table->string('main_title_mm')->nullable();
+            $table->longText('main_desc_en');
+            $table->longText('main_desc_mm')->nullable();
+
+            $table->string('slug')->uniqid();
             $table->string('image')->nullable();
-            $table->longText('description')->nullable();
             $table->boolean('is_active')->nullable()->default(true);
             $table->timestamps();
         });

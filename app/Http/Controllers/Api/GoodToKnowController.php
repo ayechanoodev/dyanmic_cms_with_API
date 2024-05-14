@@ -16,11 +16,26 @@ class GoodToKnowController extends BaseController
     {
         $query = GoodToKnow::query();
 
-        if (isset($request->sort_by) && isset($request->sort_type)) {
-            $query = $query->orderBy($request->sort_by, $request->sort_type);
-        } else {
-            $query = $query->latest();
+        if ($request->filled('search_query')) {
+            $searchQuery = $request->search_query;
+            $query->where(function ($q) use ($searchQuery) {
+                $q->where('cover_title_en', 'like', "%{$searchQuery}%")
+                    ->orWhere('cover_title_mm', 'like', "%{$searchQuery}%")
+                    ->orWhere('cover_desc_en', 'like', "%{$searchQuery}%")
+                    ->orWhere('cover_desc_mm', 'like', "%{$searchQuery}%")
+                    ->orWhere('main_title_en', 'like', "%{$searchQuery}%")
+                    ->orWhere('main_title_mm', 'like', "%{$searchQuery}%")
+                    ->orWhere('main_desc_en', 'like', "%{$searchQuery}%")
+                    ->orWhere('main_desc_mm', 'like', "%{$searchQuery}%")
+                    ->orWhere('slug', 'like', "%{$searchQuery}%");
+            });
         }
+
+        $query->when(
+            isset($request->sort_by) && isset($request->sort_type),
+            fn ($q) => $q->orderBy($request->sort_by, $request->sort_type),
+            fn ($q) => $q->latest()
+        );
 
         return $this->response_with_paganated($query, $request, 'App\Http\Resources\GoodToKnowResource');
     }

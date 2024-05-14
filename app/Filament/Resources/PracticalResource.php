@@ -17,7 +17,7 @@ use Filament\Tables\Table;
 
 class PracticalResource extends Resource
 {
-    protected static ?string $navigationGroup = 'Pages';
+    protected static ?string $navigationGroup = 'Product Settings';
 
     protected static ?string $model = Practical::class;
 

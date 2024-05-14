@@ -16,11 +16,26 @@ class GoodToKnowResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'name' => $this->name,
             'slug' => $this->slug,
+            'cover_title' => [
+                'en' => $this->cover_title_en,
+                'mm' => $this->cover_title_mm ?? null,
+            ],
+            'cover_desc_en' => [
+                'en' => $this->cover_desc_en,
+                'mm' => $this->cover_desc_mm ?? null,
+            ],
+            'main_title' => [
+                'en' => $this->main_title_en,
+                'mm' => $this->main_title_mm ?? null,
+            ],
+            'main_desc' => [
+                'en' => $this->main_desc_en,
+                'mm' => $this->main_desc_mm ?? null,
+            ],
             'image' => $this->image ? url('storage/'.$this->image) : null,
-            'description' => $this->description,
             'is_active' => $this->is_active,
+            'created_at' => $this->created_at,
         ];
     }
 }

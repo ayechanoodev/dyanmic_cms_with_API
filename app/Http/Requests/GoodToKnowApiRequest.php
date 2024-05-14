@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Schema;
 
 class GoodToKnowApiRequest extends FormRequest
 {
@@ -21,12 +22,14 @@ class GoodToKnowApiRequest extends FormRequest
      */
     public function rules(): array
     {
+        $get_attributes = Schema::getColumnListing('good_to_knows');
+
         return [
             'page' => 'numeric',
             'limit' => 'numeric',
             'search_query' => 'string',
             'sort_type' => 'in:desc,asc',
-            'sort_by' => 'in:id,name,updated_at',
+            'sort_by' => 'in:'.implode(',', $get_attributes).'|nullable',
         ];
     }
 }

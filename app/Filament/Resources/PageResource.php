@@ -112,7 +112,7 @@ class PageResource extends Resource
                             Wizard\Step::make('Delivery')
                                 ->schema([
 
-                                        Components\Section::make('')
+                                    Components\Section::make('')
                                         ->schema(function () {
                                             $i = 1;
                                             $menu = [];
@@ -132,10 +132,10 @@ class PageResource extends Resource
 
                                             return $menu;
                                         }),
-                                    ]),
+                                ]),
                             Wizard\Step::make('Billing')
                                 ->schema([
-                                        Components\Section::make('')
+                                    Components\Section::make('')
                                         ->schema([
                                             Components\Select::make('footer_id')
                                                 ->options(Footer::get()->pluck('title', 'id'))
@@ -163,7 +163,7 @@ class PageResource extends Resource
 
                                                 })->columnSpanFull(),
                                         ])->columns(3),
-                                    ]),
+                                ]),
                         ]),
                     ];
 
