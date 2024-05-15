@@ -55,6 +55,11 @@ class ContactResource extends Resource
                 Forms\Components\FileUpload::make('image')
                     ->image()
                     ->columnSpanFull(),
+                Forms\Components\Select::make('footer_id')
+                    ->relationship('footer', 'title_en')
+                    ->searchable()
+                    ->required(),
+
             ]);
     }
 
@@ -91,6 +96,10 @@ class ContactResource extends Resource
                     ->searchable()
                     ->limit(10),
                 Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\TextColumn::make('footer.title_en')->limit(12)
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

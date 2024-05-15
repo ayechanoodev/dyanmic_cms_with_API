@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('opening_time');
             $table->string('link')->nullable()->comment('Google Map Link');
             $table->string('image')->nullable();
+            $table->unsignedBigInteger('footer_id')->nullable();
             $table->timestamps();
         });
     }

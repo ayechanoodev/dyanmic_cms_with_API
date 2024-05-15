@@ -36,7 +36,7 @@ class GoodToKnowController extends BaseController
             fn ($q) => $q->latest('created_at')
         );
 
-        return $this->response_with_paganated($query, $request, 'App\Http\Resources\GoodToKnowResource');
+        return $this->response_with_paganated($query, $request, 'App\Http\Resources\GoodToKnowListResource');
     }
 
     /**

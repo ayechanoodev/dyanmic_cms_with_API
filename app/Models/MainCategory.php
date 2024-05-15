@@ -10,8 +10,8 @@ class MainCategory extends Model
     use HasFactory;
 
     protected $fillable = ['name', 'type_id',
-        'nav_en_title', 'cover_en_title', 'cover_en_desc', 'cover_img', 'cover_en_link_name',
-        'nav_mm_title', 'cover_mm_title', 'cover_mm_desc', 'cover_mm_link_name', 'slug', 'parent_id', 'published'];
+        'nav_en_title', 'cover_en_title', 'cover_en_desc', 'cover_img', 'cover_en_link_name', 'sub_cover_en_title',
+        'nav_mm_title', 'cover_mm_title', 'cover_mm_desc', 'cover_mm_link_name', 'slug', 'parent_id', 'published', 'sub_cover_mm_title'];
 
     protected $casts = [
         'is_child' => 'boolean',

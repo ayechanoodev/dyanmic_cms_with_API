@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Str;
 
+use function PHPUnit\Framework\isEmpty;
+
 class BaseController extends Controller
 {
     protected function response_with_success(string $message, $data = null)
@@ -24,6 +26,7 @@ class BaseController extends Controller
     protected function response_with_error(int $status, string $message, $data = null)
     {
         $response = [
+            'status_code' => $status,
             'success' => false,
             'message' => $message,
         ];
@@ -31,7 +34,7 @@ class BaseController extends Controller
             $response['data'] = $data;
         }
 
-        return response()->json($response, $status);
+        return response()->json($response);
     }
 
     protected function response_with_paganated($query, $request, $resource)
@@ -41,19 +44,18 @@ class BaseController extends Controller
 
         $results = $query->paginate($limit);
         $data = $resource::collection($results);
-        if (! $results->total()) {
+        if (isEmpty($results)) {
             return $this->response_with_error(204, 'No GoodToKnow Record Found in Database ');
         }
 
         return response()->json([
             'total' => $results->total(),
-            'can_load_more' => $results->total() == 0 || $page >= $results->total() ? false : true,
-            'data' => $data,
-            'total' => $results->total(),
-            'count' => $results->count(),
             'per_page' => $results->perPage(),
             'current_page' => $results->currentPage(),
             'total_pages' => $results->lastPage(),
+            'can_load_more' => $results->total() == 0 || $page >= $results->total() ? false : true,
+            'data' => $data,
+
         ], 200);
     }
 

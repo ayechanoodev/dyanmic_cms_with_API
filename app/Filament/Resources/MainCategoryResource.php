@@ -42,6 +42,7 @@ class MainCategoryResource extends Resource
                 Select::make('type_id')->label('Choose Type')->required()->options(Type::all()->pluck('name', 'id')),
                 TextInput::make('nav_en_title')->label('Main Nav text_in En')->required(),
                 TextInput::make('nav_mm_title')->label('Main Nav text_in MM'),
+
                 RichEditor::make('cover_en_title')->toolbarButtons([
 
                     'blockquote',
@@ -51,13 +52,25 @@ class MainCategoryResource extends Resource
                     'undo',
                 ])->label('Cover Title in En')->required(),
                 RichEditor::make('cover_mm_title')->toolbarButtons([
-
                     'blockquote',
                     'bold',
                     'h2',
                     'h3',
                     'undo',
                 ])->label('Cover Title in MM'),
+
+                RichEditor::make('sub_cover_en_title')->toolbarButtons([
+                    'blockquote',
+                    'bold',
+                    'h3',
+                    'undo',
+                ])->label('Sub Cover Title in En')->required(),
+                RichEditor::make('sub_cover_mm_title')->toolbarButtons([
+                    'blockquote',
+                    'bold',
+                    'h3',
+                    'undo',
+                ])->label('Sub Cover Title in MM'),
 
                 Textarea::make('cover_en_desc')->label('Cover Description in En')->rows(5)
                     ->cols(10)->required(),

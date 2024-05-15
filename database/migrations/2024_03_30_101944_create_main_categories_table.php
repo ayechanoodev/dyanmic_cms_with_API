@@ -17,8 +17,13 @@ return new class extends Migration
             $table->unsignedBigInteger('type_id');
             $table->string('nav_en_title')->nullable();
             $table->string('nav_mm_title')->nullable();
+
             $table->string('cover_en_title')->nullable();
             $table->string('cover_mm_title')->nullable();
+
+            $table->string('sub_cover_en_title')->nullable();
+            $table->string('sub_cover_mm_title')->nullable();
+
             $table->text('cover_en_desc')->nullable();
             $table->text('cover_mm_desc')->nullable();
             $table->string('cover_img')->nullable();
