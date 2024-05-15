@@ -35,14 +35,14 @@ class ContactResource extends Resource
                     ->maxLength(255),
                 Forms\Components\TextInput::make('phone')
                     ->tel()
+                    ->telRegex('/^(?:\+95|09)[-\s\.]?\d{1,3}[-\s\.]?\d{3}[-\s\.]?\d{4,6}$/')
                     ->required()
                     ->prefix('+95-')
-                    ->maxLength(20),
+                    ->maxLength(12),
                 Forms\Components\TextInput::make('email')
                     ->email()
                     ->required()
                     ->maxLength(255),
-
                 // Forms\Components\DateTimePicker::make('opening_time')
                 //     ->required(),
                 TextInput::make('opening_time')
@@ -83,7 +83,6 @@ class ContactResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('email')
                     ->sortable()
-
                     ->searchable(),
                 Tables\Columns\TextColumn::make('opening_time')
                     ->dateTime()
