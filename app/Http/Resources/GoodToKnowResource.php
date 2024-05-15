@@ -19,19 +19,19 @@ class GoodToKnowResource extends JsonResource
             'slug' => $this->slug,
             'cover_title' => [
                 'en' => $this->cover_title_en,
-                'mm' => $this->cover_title_mm ?? null,
+                'mm' => $this->cover_title_mm ?? $this->cover_title_en,
             ],
             'cover_desc_en' => [
                 'en' => $this->cover_desc_en,
-                'mm' => $this->cover_desc_mm ?? null,
+                'mm' => $this->cover_desc_mm ?? $this->cover_title_en,
             ],
             'main_title' => [
                 'en' => $this->main_title_en,
-                'mm' => $this->main_title_mm ?? null,
+                'mm' => $this->main_title_mm ?? $this->cover_title_en,
             ],
             'main_desc' => [
                 'en' => $this->main_desc_en,
-                'mm' => $this->main_desc_mm ?? null,
+                'mm' => $this->main_desc_mm ?? $this->cover_title_en,
             ],
             'image' => $this->image ? url('storage/'.$this->image) : null,
             'is_active' => $this->is_active,

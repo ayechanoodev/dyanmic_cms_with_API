@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\FrontEndController;
 use App\Http\Controllers\Api\GoodToKnowController;
 use App\Http\Controllers\Api\ProductController;
@@ -45,6 +46,8 @@ Route::get('nav-list', [FrontEndController::class, 'getNavlist']);
 //good to know list
 
 Route::apiResource('good-to-knows', GoodToKnowController::class)->only(['index', 'show']);
-// ->parameters([
-//     'good-to-knows' => 'good_to_know:slug',
-// ]);
+Route::apiResource('contacts', ContactController::class)->only(['index']);
+
+Route::fallback(function () {
+    return 'Hm, why did you land here somehow?';
+});

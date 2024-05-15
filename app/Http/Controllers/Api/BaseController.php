@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Str;
 
 class BaseController extends Controller
 {
-    public function response_with_success(string $message, $data = null)
+    protected function response_with_success(string $message, $data = null)
     {
         $response = [
             'success' => true,
@@ -20,7 +21,7 @@ class BaseController extends Controller
         return response()->json($response, 200);
     }
 
-    public function response_with_error(int $status, string $message, $data = null)
+    protected function response_with_error(int $status, string $message, $data = null)
     {
         $response = [
             'success' => false,
@@ -33,7 +34,7 @@ class BaseController extends Controller
         return response()->json($response, $status);
     }
 
-    public function response_with_paganated($query, $request, $resource)
+    protected function response_with_paganated($query, $request, $resource)
     {
         $page = $request->page ?? 1;
         $limit = $request->limit ?? 10;
@@ -54,5 +55,22 @@ class BaseController extends Controller
             'current_page' => $results->currentPage(),
             'total_pages' => $results->lastPage(),
         ], 200);
+    }
+
+    protected function toMmPhoneNo($englishPhoneNumber)
+    {
+        // Assuming English phone numbers are in format XXX-XXX-XXXX
+        $phoneNumberArray = explode('-', $englishPhoneNumber);
+        $myanmarPhoneNumber = '';
+
+        foreach ($phoneNumberArray as $segment) {
+            $myanmarSegment = '';
+            foreach (str_split($segment) as $digit) {
+                $myanmarSegment .= Str::replaceArray($digit, ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'], $digit);
+            }
+            $myanmarPhoneNumber .= $myanmarSegment.'-';
+        }
+
+        return rtrim($myanmarPhoneNumber, '-');
     }
 }
