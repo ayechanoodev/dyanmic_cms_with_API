@@ -28,17 +28,21 @@ class GoodToKnowResource extends Resource
                 Section::make('Cover Title')->schema([
                     Forms\Components\TextInput::make('cover_title_en')
                         ->required()
+                        ->label('Cover Title in EN')
                         ->live(onBlur: true)
                         ->maxLength(255)
                         ->afterStateUpdated(fn (string $operation, $state, Set $set) => $operation === 'create' ? $set('slug', Str::slug($state)) : null),
                     Forms\Components\TextInput::make('cover_title_mm')
                         ->maxLength(255)
+                        ->label('Cover Title in MM')
                         ->default(null),
                     Forms\Components\TextInput::make('main_title_en')
                         ->required()
+                        ->label('Sub Title in EN')
                         ->maxLength(255),
                     Forms\Components\TextInput::make('main_title_mm')
                         ->maxLength(255)
+                        ->label('Sub Title in MM')
                         ->default(null),
                     Forms\Components\TextInput::make('slug')
                         ->dehydrated()
@@ -47,7 +51,6 @@ class GoodToKnowResource extends Resource
                         ->unique(GoodToKnow::class, 'slug', ignoreRecord: true),
 
                 ])->columns(3),
-
                 Section::make('Image and public status')->schema([
                     Forms\Components\FileUpload::make('image')
                         ->image(),
@@ -56,14 +59,17 @@ class GoodToKnowResource extends Resource
                 Section::make('Description')->schema([
                     Forms\Components\RichEditor::make('cover_desc_en')
                         ->required()
+                        ->label('Cover Description in EN')
                         ->columnSpanFull(),
                     Forms\Components\RichEditor::make('cover_desc_mm')
+                        ->label('Cover Description in MM')
                         ->columnSpanFull(),
-
                     Forms\Components\RichEditor::make('main_desc_en')
                         ->required()
+                        ->label('Main Description in EN')
                         ->columnSpanFull(),
                     Forms\Components\RichEditor::make('main_desc_mm')
+                        ->label('Main Description in MM')
                         ->columnSpanFull(),
                 ]),
 

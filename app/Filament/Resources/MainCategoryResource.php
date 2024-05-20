@@ -7,7 +7,6 @@ use App\Models\MainCategory;
 use App\Models\Type;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -40,37 +39,14 @@ class MainCategoryResource extends Resource
                 TextInput::make('name'),
 
                 Select::make('type_id')->label('Choose Type')->required()->options(Type::all()->pluck('name', 'id')),
-                TextInput::make('nav_en_title')->label('Main Nav text_in En')->required(),
-                TextInput::make('nav_mm_title')->label('Main Nav text_in MM'),
+                TextInput::make('nav_en_title')->label('Main Nav Text In EN')->required(),
+                TextInput::make('nav_mm_title')->label('Main Nav Text In MM'),
 
-                RichEditor::make('cover_en_title')->toolbarButtons([
+                TextInput::make('cover_en_title')->label('Cover Title in En')->required(),
+                TextInput::make('cover_mm_title')->label('Cover Title in MM'),
 
-                    'blockquote',
-                    'bold',
-                    'h2',
-                    'h3',
-                    'undo',
-                ])->label('Cover Title in En')->required(),
-                RichEditor::make('cover_mm_title')->toolbarButtons([
-                    'blockquote',
-                    'bold',
-                    'h2',
-                    'h3',
-                    'undo',
-                ])->label('Cover Title in MM'),
-
-                RichEditor::make('sub_cover_en_title')->toolbarButtons([
-                    'blockquote',
-                    'bold',
-                    'h3',
-                    'undo',
-                ])->label('Sub Cover Title in En')->required(),
-                RichEditor::make('sub_cover_mm_title')->toolbarButtons([
-                    'blockquote',
-                    'bold',
-                    'h3',
-                    'undo',
-                ])->label('Sub Cover Title in MM'),
+                TextInput::make('sub_cover_en_title')->label('Sub Title in En')->required(),
+                TextInput::make('sub_cover_mm_title')->label('Sub Title in MM'),
 
                 Textarea::make('cover_en_desc')->label('Cover Description in En')->rows(5)
                     ->cols(10)->required(),

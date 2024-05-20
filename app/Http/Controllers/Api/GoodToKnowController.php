@@ -15,21 +15,27 @@ class GoodToKnowController extends BaseController
     public function index(GoodToKnowApiRequest $request)
     {
         $query = GoodToKnow::query();
-
-        if ($request->filled('search_query')) {
-            $searchQuery = $request->search_query;
-            $query->where(function ($q) use ($searchQuery) {
-                $q->where('cover_title_en', 'like', "%{$searchQuery}%")
-                    ->orWhere('cover_title_mm', 'like', "%{$searchQuery}%")
-                    ->orWhere('cover_desc_en', 'like', "%{$searchQuery}%")
-                    ->orWhere('cover_desc_mm', 'like', "%{$searchQuery}%")
-                    ->orWhere('main_title_en', 'like', "%{$searchQuery}%")
-                    ->orWhere('main_title_mm', 'like', "%{$searchQuery}%")
-                    ->orWhere('main_desc_en', 'like', "%{$searchQuery}%")
-                    ->orWhere('main_desc_mm', 'like', "%{$searchQuery}%")
-                    ->orWhere('slug', 'like', "%{$searchQuery}%");
-            });
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            foreach ($query->getModel()->getFillable() as $field) {
+                $query->orWhere($field, 'like', "%{$search}%");
+            }
         }
+        // if ($request->filled('search_query')) {
+        //     $searchQuery = $request->search_query;
+        //     $query->where(function ($q) use ($searchQuery) {
+        //         $q->where('cover_title_en', 'like', "%{$searchQuery}%")
+        //             ->orWhere('cover_title_mm', 'like', "%{$searchQuery}%")
+        //             ->orWhere('cover_desc_en', 'like', "%{$searchQuery}%")
+        //             ->orWhere('cover_desc_mm', 'like', "%{$searchQuery}%")
+        //             ->orWhere('main_title_en', 'like', "%{$searchQuery}%")
+        //             ->orWhere('main_title_mm', 'like', "%{$searchQuery}%")
+        //             ->orWhere('main_desc_en', 'like', "%{$searchQuery}%")
+        //             ->orWhere('main_desc_mm', 'like', "%{$searchQuery}%")
+        //             ->orWhere('slug', 'like', "%{$searchQuery}%");
+        //     });
+        // }
+
         $query->when(
             isset($request->sort_by) && isset($request->sort_type),
             fn ($q) => $q->orderBy($request->sort_by, $request->sort_type),

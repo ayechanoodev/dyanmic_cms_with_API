@@ -90,7 +90,7 @@ class ContactResource extends Resource
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('opening_time')
-                    ->dateTime()
+                    // ->dateTime()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('link')
                     ->searchable()
