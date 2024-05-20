@@ -90,9 +90,9 @@ class PracticalResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListPracticals::route('/'),
+            'index'  => Pages\ListPracticals::route('/'),
             'create' => Pages\CreatePractical::route('/create'),
-            'edit' => Pages\EditPractical::route('/{record}/edit'),
+            'edit'   => Pages\EditPractical::route('/{record}/edit'),
         ];
     }
 }

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('main_categories', function (Blueprint $table) {
+        Schema::table('main_categories', function (Blueprint $table): void {
             $table->string('sub_cover_en_title')->nullable();
             $table->string('sub_cover_mm_title')->nullable();
         });
@@ -22,7 +22,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('main_categories', function (Blueprint $table) {
+        Schema::table('main_categories', function (Blueprint $table): void {
             //
         });
     }

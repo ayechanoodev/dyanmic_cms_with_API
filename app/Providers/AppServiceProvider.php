@@ -21,7 +21,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-
         FilamentAsset::register([
             Css::make('my_custom_style', __DIR__.'/../../resources/css/tiptap/extension.css'),
         ]);

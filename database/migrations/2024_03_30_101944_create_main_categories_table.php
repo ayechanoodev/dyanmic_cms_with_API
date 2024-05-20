@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('main_categories', function (Blueprint $table) {
+        Schema::create('main_categories', function (Blueprint $table): void {
             $table->id();
             $table->string('name');
             $table->unsignedBigInteger('type_id');
@@ -20,7 +20,6 @@ return new class extends Migration
 
             $table->string('cover_en_title')->nullable();
             $table->string('cover_mm_title')->nullable();
-
 
             $table->text('cover_en_desc')->nullable();
             $table->text('cover_mm_desc')->nullable();

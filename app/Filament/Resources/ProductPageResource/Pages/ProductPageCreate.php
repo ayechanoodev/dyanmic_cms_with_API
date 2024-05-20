@@ -17,11 +17,11 @@ class ProductPageCreate extends Page implements HasForms
 {
     use InteractsWithForms;
 
+    public ?array $data = [];
+
     protected static string $resource = ProductPageResource::class;
 
     protected static string $view = 'filament.resources.product-page-resource.pages.product-page-create';
-
-    public ?array $data = [];
 
     public function mount(): void
     {
@@ -48,10 +48,14 @@ class ProductPageCreate extends Page implements HasForms
                             ->get()->pluck('name', 'id')->toArray();
 
                         return $data;
-
                     }),
             ])
             ->statePath('data');
+    }
+
+    public function create(): void
+    {
+        dd($this->data);
     }
 
     protected function getFormActions(): array
@@ -61,10 +65,5 @@ class ProductPageCreate extends Page implements HasForms
                 ->color('primary')
                 ->submit('Submit'),
         ];
-    }
-
-    public function create()
-    {
-        dd($this->data);
     }
 }

@@ -12,14 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         if (Schema::hasColumn('main_categories', 'is_child')) {
-            Schema::table('main_categories', function (Blueprint $table) {
-
+            Schema::table('main_categories', function (Blueprint $table): void {
                 $table->drop('is_child');
             });
-
         }
-        Schema::table('main_categories', function (Blueprint $table) {
-
+        Schema::table('main_categories', function (Blueprint $table): void {
             $table->boolean('is_child')->default(false);
         });
     }
@@ -29,7 +26,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('main_categories', function (Blueprint $table) {
+        Schema::table('main_categories', function (Blueprint $table): void {
             //            $table->boolean('is_child');
         });
     }

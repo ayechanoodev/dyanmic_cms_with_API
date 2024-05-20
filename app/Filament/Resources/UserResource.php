@@ -40,9 +40,7 @@ class UserResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('name'),
                 Tables\Columns\TextColumn::make('email'),
-                Tables\Columns\TextColumn::make('created_at')->dateTime('Y-m-d')->tooltip(function (Tables\Columns\TextColumn $column) {
-                    return 'Join Date';
-                }),
+                Tables\Columns\TextColumn::make('created_at')->dateTime('Y-m-d')->tooltip(fn (Tables\Columns\TextColumn $column) => 'Join Date'),
             ])
             ->filters([
 
@@ -67,9 +65,9 @@ class UserResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListUsers::route('/'),
+            'index'  => Pages\ListUsers::route('/'),
             'create' => Pages\CreateUser::route('/create'),
-            'edit' => Pages\EditUser::route('/{record}/edit'),
+            'edit'   => Pages\EditUser::route('/{record}/edit'),
         ];
     }
 }

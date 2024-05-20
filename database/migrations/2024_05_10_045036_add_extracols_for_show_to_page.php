@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('pages', function (Blueprint $table) {
+        Schema::table('pages', function (Blueprint $table): void {
             if (! Schema::hasColumn('pages', 'card_style')) {
                 $table->integer('card_style')->nullable();
             }
@@ -23,7 +23,6 @@ return new class extends Migration
             if (! Schema::hasColumn('pages', 'direct_products')) {
                 $table->integer('direct_products')->nullable();
             }
-
         });
     }
 
@@ -32,7 +31,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('pages', function (Blueprint $table) {
+        Schema::table('pages', function (Blueprint $table): void {
             //
         });
     }

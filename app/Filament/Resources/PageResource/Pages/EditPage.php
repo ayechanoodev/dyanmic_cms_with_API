@@ -29,12 +29,12 @@ class EditPage extends EditRecord
             $item = [
                 'title_en' => $banner->title_en,
                 'title_mm' => $banner->title_mm,
-                'desc_en' => $banner->desc_en,
-                'desc_mm' => $banner->desc_mm,
-                'image' => $banner->image,
+                'desc_en'  => $banner->desc_en,
+                'desc_mm'  => $banner->desc_mm,
+                'image'    => $banner->image,
             ];
 
-            array_push($data['banners'], $item);
+            $data['banners'][] = $item;
         }
 
         if ($model->footer) {
@@ -42,23 +42,22 @@ class EditPage extends EditRecord
         }
 
         return $data;
-
     }
 
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
         //create Product
         $page = [
-            'code' => 'product',
-            'type_id' => $data['type_id'],
+            'code'             => 'product',
+            'type_id'          => $data['type_id'],
             'main_category_id' => $data['main_category_id'],
-            'title_en' => $data['title_en'],
-            'desc_en' => $data['desc_en'],
-            'title_mm' => $data['title_mm'],
-            'desc_mm' => $data['desc_mm'],
-            'card_style' => $data['card_style'],
+            'title_en'         => $data['title_en'],
+            'desc_en'          => $data['desc_en'],
+            'title_mm'         => $data['title_mm'],
+            'desc_mm'          => $data['desc_mm'],
+            'card_style'       => $data['card_style'],
             'card_image_style' => $data['card_image_style'],
-            'direct_products' => $data['direct_products'],
+            'direct_products'  => $data['direct_products'],
         ];
 
         $record->update($page);
@@ -71,20 +70,18 @@ class EditPage extends EditRecord
         foreach ($data['banners'] as $banner) {
             Bannerdetail::create([
                 'banner_id' => $main_banner->id,
-                'title_en' => $banner['title_en'],
-                'title_mm' => $banner['title_mm'],
-                'desc_en' => $banner['desc_en'],
-                'desc_mm' => $banner['desc_mm'],
-                'image' => $banner['image'],
+                'title_en'  => $banner['title_en'],
+                'title_mm'  => $banner['title_mm'],
+                'desc_en'   => $banner['desc_en'],
+                'desc_mm'   => $banner['desc_mm'],
+                'image'     => $banner['image'],
             ]);
         }
 
         if (array_key_exists('footer_id', $data) && ! is_null($data['footer_id'])) {
-
             $record->footer()->update([
                 'footer_id' => $data['footer_id'],
             ]);
-
         }
 
         return $record;

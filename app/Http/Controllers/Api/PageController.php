@@ -11,7 +11,6 @@ class PageController extends Controller
 {
     public function getPage(Request $request)
     {
-
         $opts = $request->all();
 
         $page = Page::where('main_category_id', $opts['category_id'])->first();
@@ -21,6 +20,5 @@ class PageController extends Controller
         }
 
         return response()->json(['data' => new PageResource($page), 'status' => true]);
-
     }
 }

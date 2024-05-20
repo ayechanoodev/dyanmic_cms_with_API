@@ -13,7 +13,6 @@ class Field extends Model
 
     public function category()
     {
-
         return $this->belongsTo(MainCategory::class, 'main_category_id', 'id');
     }
 }

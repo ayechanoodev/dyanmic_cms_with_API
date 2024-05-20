@@ -61,7 +61,7 @@ class MainCategoryResource extends Resource
                     ->live(),
                 Select::make('parent_id')
                     ->options(MainCategory::all()->pluck('name', 'id'))
-                    ->visible(fn (GET $get) => $get('is_child') == true),
+                    ->visible(fn (GET $get) => $get('is_child') === true),
 
             ]);
     }
@@ -98,9 +98,9 @@ class MainCategoryResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListMainCategories::route('/'),
+            'index'  => Pages\ListMainCategories::route('/'),
             'create' => Pages\CreateMainCategory::route('/create'),
-            'edit' => Pages\EditMainCategory::route('/{record}/edit'),
+            'edit'   => Pages\EditMainCategory::route('/{record}/edit'),
         ];
     }
 }

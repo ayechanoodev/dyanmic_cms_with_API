@@ -11,7 +11,7 @@ class Login extends BaseLogin
         parent::mount();
         if (app()->environment('local')) {
             $this->form->fill([
-                'email' => 'admin@gmail.com',
+                'email'    => 'admin@gmail.com',
                 'password' => 'password',
                 'remember' => true,
             ]);

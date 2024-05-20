@@ -27,13 +27,11 @@ class PageResource extends Resource
 
     public static function form(Form $form): Form
     {
-
         return $form->schema([
             Components\Select::make('type_id')
                 ->options(Type::all()->pluck('name', 'id'))->live(),
             Components\Section::make('Fill the information')
                 ->schema(function () {
-
                     return [
                         Wizard::make([
                             Wizard\Step::make('Order')
@@ -59,7 +57,6 @@ class PageResource extends Resource
                                             }
 
                                             return MainCategory::where('parent_id', $parent_id)->get()->pluck('name', 'id')->toArray();
-
                                         }),
                                     Components\Select::make('card_style')
                                         ->options(array_flip(config('helper.card_style')))
@@ -116,7 +113,7 @@ class PageResource extends Resource
                                         ->schema(function () {
                                             $i = 1;
                                             $menu = [];
-                                            while ($i != 5) {
+                                            while ($i !== 5) {
                                                 $item = Components\Section::make('Banner No'.$i)
                                                     ->schema([
                                                         Components\TextInput::make("banners.{$i}.title_en"),
@@ -126,7 +123,7 @@ class PageResource extends Resource
                                                         Components\FileUpload::make("banners.{$i}.image"),
                                                     ])
                                                     ->columns(2);
-                                                array_push($menu, $item);
+                                                $menu[] = $item;
                                                 $i++;
                                             }
 
@@ -146,30 +143,26 @@ class PageResource extends Resource
                                                     $footer_id = $get('footer_id');
 
                                                     if (is_null($footer_id)) {
-                                                        return null;
+                                                        return;
                                                     }
 
                                                     return Footerdetail::where('footer_id', $footer_id)->get()->map(function ($record) {
                                                         return [
-                                                            'title' => $record->title,
-                                                            'image' => $record->image,
-                                                            'desc' => $record->desc,
+                                                            'title'             => $record->title,
+                                                            'image'             => $record->image,
+                                                            'desc'              => $record->desc,
                                                             'action_link_exist' => $record->action_link_exist,
-                                                            'acton_link_type' => $record->action_link_type,
-                                                            'slug' => $record->action_link,
+                                                            'acton_link_type'   => $record->action_link_type,
+                                                            'slug'              => $record->action_link,
                                                         ];
-
                                                     });
-
                                                 })->columnSpanFull(),
                                         ])->columns(3),
                                 ]),
                         ]),
                     ];
-
                 }),
         ]);
-
     }
 
     public static function table(Table $table): Table
@@ -203,9 +196,9 @@ class PageResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListPages::route('/'),
+            'index'  => Pages\ListPages::route('/'),
             'create' => Pages\CreatePage::route('/create'),
-            'edit' => Pages\EditPage::route('/{record}/edit'),
+            'edit'   => Pages\EditPage::route('/{record}/edit'),
         ];
     }
 }

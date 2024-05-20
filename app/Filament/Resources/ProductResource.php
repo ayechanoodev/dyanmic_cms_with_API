@@ -34,14 +34,10 @@ class ProductResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    public static function styles(): array
-    {
-
-    }
+    public static function styles(): void {}
 
     public static function form(Form $form): Form
     {
-
         return $form
             ->schema([
                 Section::make()
@@ -65,7 +61,6 @@ class ProductResource extends Resource
                         Grid::make(2)
                             ->label('i am here')
                             ->schema(function (Get $get): array {
-
                                 $parent_cat = MainCategory::where('id', $get('main_category_id'))->first();
 
                                 if ($parent_cat) {
@@ -79,15 +74,13 @@ class ProductResource extends Resource
                                         $item =
                                             TextInput::make("field.{$field->id}")
                                                 ->label($field->name);
-                                        array_push($list[$parent_cat->name], $item);
+                                        $list[$parent_cat->name][] = $item;
                                     }
 
                                     return $list[$parent_cat->name];
-
                                 } else {
                                     return [];
                                 }
-
                             })->key('dynamicProductFields'),
 
                     ])->columnSpan(2),
@@ -188,13 +181,11 @@ class ProductResource extends Resource
                 ImageColumn::make('image'),
                 TextColumn::make('applications')
                     ->getStateUsing(function (Model $record) {
-
                         foreach ($record->applications as $k => $app) {
                             $string = $app->maincategory->name;
-                            if ($k != count($record->applications) - 1) {
+                            if ($k !== count($record->applications) - 1) {
                                 $string .= ',';
                             }
-
                         }
 
                         return $string;
@@ -226,9 +217,9 @@ class ProductResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListProducts::route('/'),
+            'index'  => Pages\ListProducts::route('/'),
             'create' => Pages\CreateProduct::route('/create'),
-            'edit' => Pages\EditProduct::route('/{record}/edit'),
+            'edit'   => Pages\EditProduct::route('/{record}/edit'),
         ];
     }
 }

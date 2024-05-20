@@ -57,9 +57,9 @@ class TypeResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListTypes::route('/'),
+            'index'  => Pages\ListTypes::route('/'),
             'create' => Pages\CreateType::route('/create'),
-            'edit' => Pages\EditType::route('/{record}/edit'),
+            'edit'   => Pages\EditType::route('/{record}/edit'),
         ];
     }
 }

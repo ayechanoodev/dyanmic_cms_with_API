@@ -11,8 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-
-        Schema::create('footerdetails', function (Blueprint $table) {
+        Schema::create('footerdetails', function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('footer_id');
 
@@ -32,7 +31,6 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
         });
-
     }
 
     /**
