@@ -42,14 +42,14 @@ class MainCategoryResource extends Resource
                 TextInput::make('nav_en_title')->label('Main Nav Text In EN')->required(),
                 TextInput::make('nav_mm_title')->label('Main Nav Text In MM'),
 
-                TextInput::make('cover_en_title')->label('Cover Title in En')->required(),
+                TextInput::make('cover_en_title')->label('Cover Title in En'),
                 TextInput::make('cover_mm_title')->label('Cover Title in MM'),
 
-                TextInput::make('sub_cover_en_title')->label('Sub Title in En')->required(),
+                TextInput::make('sub_cover_en_title')->label('Sub Title in En'),
                 TextInput::make('sub_cover_mm_title')->label('Sub Title in MM'),
 
                 Textarea::make('cover_en_desc')->label('Cover Description in En')->rows(5)
-                    ->cols(10)->required(),
+                    ->cols(10),
                 Textarea::make('cover_mm_desc')->label('Cover Description in MM')->rows(5)
                     ->cols(10),
 
