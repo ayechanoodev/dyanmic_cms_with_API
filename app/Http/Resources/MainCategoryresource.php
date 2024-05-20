@@ -27,6 +27,11 @@ class MainCategoryresource extends JsonResource
                 'en' => $this->cover_en_title,
                 'mm' => $this->cover_mm_title,
             ],
+
+            'cover_sub_title' => [
+                'en' => $this->sub_cover_en_title ,
+                'mm' => $this->sub_cover_mm_title,
+            ],
             'cover_desc' => [
                 'en' => $this->cover_en_desc,
                 'mm' => $this->cover_mm_desc,
