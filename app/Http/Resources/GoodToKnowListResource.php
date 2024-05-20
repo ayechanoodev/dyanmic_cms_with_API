@@ -21,6 +21,10 @@ class GoodToKnowListResource extends JsonResource
                 'en' => $this->cover_title_en,
                 'mm' => $this->cover_title_mm ?? $this->cover_title_en,
             ],
+            'cover_description' => [
+                'en' => $this->cover_desc_en,
+                'mm' => $this->cover_desc_mm ?? $this->cover_desc_mm,
+            ],
             'image' => $this->image ? url('storage/'.$this->image) : null,
         ];
     }
