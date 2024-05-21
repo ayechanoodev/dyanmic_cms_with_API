@@ -19,9 +19,23 @@ class EnquiryController extends BaseController
     /**
      * Store a newly created resource in storage.
      */
-    public function store(EnquiryRequest $request): void
+    // public function store(EnquiryRequest $request): void
+    public function store(EnquiryRequest $request)
     {
-        dd($request);
+        $data = $request->validated();
+
+        if ($request->hasFile('attachment')) {
+            $path = $this->saveStorage($request);
+        }
+        $data['attachment'] = $path;
+        // dd($request->toArray());
+        $enquiry = Enquiry::create($data);
+
+        // Return a JSON response
+        return response()->json([
+            'message' => 'Enquiry successfully created.',
+            'data'    => $enquiry,
+        ], 201);
     }
 
     /**

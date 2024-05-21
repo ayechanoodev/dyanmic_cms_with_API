@@ -57,6 +57,23 @@ class BaseController extends Controller
         ], 200);
     }
 
+    protected function saveStorage($request)
+    {
+        $file = $request->file('attachment');
+        $extension = $file->getClientOriginalExtension();
+
+        if (in_array($extension, ['jpg', 'jpeg', 'png', 'svg'])) {
+            $directory = 'public/file/image';
+        } elseif (in_array($extension, ['pdf', 'xls', 'xlsx'])) {
+            $directory = 'public/file/pdf';
+        } else {
+            return response()->json(['message' => 'Unsupported file type'], 400);
+        }
+
+        // Store the file and get its path
+        return $file->storeAs($directory, time().'.'.$extension);
+    }
+
     protected function toMmPhoneNo($englishPhoneNumber)
     {
         $phoneNumberArray = explode('-', $englishPhoneNumber);
