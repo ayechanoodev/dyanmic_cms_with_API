@@ -30,6 +30,8 @@ class FooterResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+
+
     public static function form(Form $form): Form
     {
         return $form
@@ -40,19 +42,23 @@ class FooterResource extends Resource
                         2 => 'Category List',
                     ])
                     ->default(1)
-                    ->live(),
+                    ->live()
+                ,
                 Section::make('')->schema(function (Get $get) {
-                    if ($get('type') === 2) {
+                    \Log::info($get('type'));
+                    if ($get('type') == 2) {
                         return [
                             TextInput::make('title_en'),
                             TextInput::make('title_mm'),
                             Forms\Components\RichEditor::make('desc_en')->label('description in EN'),
                             Forms\Components\RichEditor::make('desc_mm')->label('description in MM'),
                         ];
+                    }else{
+                        return [];
                     }
 
-                    return [];
-                })->visible(fn (Get $get) => $get('type') === 2),
+
+                })->visible(fn (Get $get) => $get('type') == 2),
 
                 Grid::make(2)
                     ->label('i am here')
@@ -60,7 +66,7 @@ class FooterResource extends Resource
                         $list['1'] = [];
                         $list['2'] = [];
                         $list['default'] = [];
-                        if ($get('type') === 1) {
+                        if ($get('type') == 1) {
                             //                            $set('type',  1);
                             $item = Section::make('Image Section')
                                 ->schema([
