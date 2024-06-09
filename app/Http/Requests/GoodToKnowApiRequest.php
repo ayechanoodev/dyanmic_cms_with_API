@@ -27,11 +27,11 @@ class GoodToKnowApiRequest extends FormRequest
         $get_attributes = Schema::getColumnListing('good_to_knows');
 
         return [
-            'page' => 'numeric',
-            'limit' => 'numeric',
+            'page'         => 'numeric',
+            'limit'        => 'numeric',
             'search_query' => 'string',
-            'sort_type' => 'in:desc,asc',
-            'sort_by' => 'in:'.implode(',', $get_attributes).'|nullable',
+            'sort_type'    => 'in:desc,asc',
+            'sort_by'      => 'in:'.implode(',', $get_attributes).'|nullable',
         ];
     }
 
@@ -39,7 +39,7 @@ class GoodToKnowApiRequest extends FormRequest
     {
         return [
             'sort_type.in' => 'Sort Type can only be "asc" or "desc".',
-            'sort_by.in' => 'The selected sort_by value is invalid. It must be one of the table column names.',
+            'sort_by.in'   => 'The selected sort_by value is invalid. It must be one of the table column names.',
         ];
     }
 }

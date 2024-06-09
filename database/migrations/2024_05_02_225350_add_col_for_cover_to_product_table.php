@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->text('cover_img')->nullable();
             $table->text('cover_title_en')->nullable();
             $table->text('cover_title_mm')->nullable();
@@ -26,7 +26,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->dropColumn('cover_img');
             $table->dropColumn('cover_title_en');
             $table->dropColumn('cover_title_mm');

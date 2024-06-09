@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('page_footers', function (Blueprint $table) {
+        Schema::create('page_footers', function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('footer_id');
             $table->unsignedBigInteger('page_id');

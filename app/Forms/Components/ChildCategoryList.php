@@ -13,8 +13,7 @@ class ChildCategoryList extends Component
 
     public function __construct(
         protected string|\Closure $heading
-    ) {
-    }
+    ) {}
 
     public static function make(string|\Closure $heading): static
     {
@@ -23,7 +22,6 @@ class ChildCategoryList extends Component
 
     public function items(array|Closure|null $items): static
     {
-
         $this->items = $items;
 
         return $this;

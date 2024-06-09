@@ -19,7 +19,7 @@ class GoodToKnowResource extends Resource
 
     protected static ?string $navigationGroup = 'Blog Management';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-academic-cap';
 
     public static function form(Form $form): Form
     {
@@ -131,9 +131,9 @@ class GoodToKnowResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListGoodToKnows::route('/'),
+            'index'  => Pages\ListGoodToKnows::route('/'),
             'create' => Pages\CreateGoodToKnow::route('/create'),
-            'edit' => Pages\EditGoodToKnow::route('/{record}/edit'),
+            'edit'   => Pages\EditGoodToKnow::route('/{record}/edit'),
         ];
     }
 }

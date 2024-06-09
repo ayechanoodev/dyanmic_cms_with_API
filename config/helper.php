@@ -21,7 +21,7 @@ return [
                 'en' => 'Support',
                 'mm' => 'Support',
             ],
-            'slug' => 'support',
+            'slug'     => 'support',
             'children' => [
                 'request_quote' => [
                     'label' => [
@@ -36,7 +36,7 @@ return [
                         'en' => 'Good to Know',
                         'mm' => 'Good to Know',
                     ],
-                    'slug' => 'good-to-know',
+                    'slug'     => 'good-to-know',
                     'children' => null,
                 ],
             ],
@@ -46,7 +46,7 @@ return [
                 'en' => 'About Us',
                 'mm' => 'About Us',
             ],
-            'slug' => 'about-us',
+            'slug'     => 'about-us',
             'children' => null,
         ],
         'contact' => [
@@ -54,7 +54,7 @@ return [
                 'en' => 'Contact Us',
                 'mm' => 'Contact Us',
             ],
-            'slug' => 'contact-us',
+            'slug'     => 'contact-us',
             'children' => null,
         ],
     ],
@@ -63,7 +63,7 @@ return [
         'square' => 2,
     ],
     'card_style' => [
-        'vertical' => 1,
+        'vertical'   => 1,
         'horizontal' => 2,
     ],
 ];

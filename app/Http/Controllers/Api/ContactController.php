@@ -14,7 +14,6 @@ class ContactController extends BaseController
      */
     public function index(ContactApiRequest $request)
     {
-
         dd(Contact::with('footer')->get());
         $query = Contact::query();
 
@@ -30,7 +29,7 @@ class ContactController extends BaseController
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): void
     {
         //
     }
@@ -38,7 +37,7 @@ class ContactController extends BaseController
     /**
      * Display the specified resource.
      */
-    public function show(Contact $contact)
+    public function show(Contact $contact): void
     {
         // if (! $contact) {
         //     return $this->response_with_error(204, 'No Data Found');
@@ -50,7 +49,7 @@ class ContactController extends BaseController
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Contact $contact)
+    public function update(Request $request, Contact $contact): void
     {
         //
     }
@@ -58,7 +57,7 @@ class ContactController extends BaseController
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Contact $contact)
+    public function destroy(Contact $contact): void
     {
         //
     }

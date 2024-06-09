@@ -50,4 +50,9 @@ class MainCategory extends Model
     {
         return $this->hasMany(Practical::class);
     }
+
+    public function enquiries()
+    {
+        return $this->hasMany(Enquiry::class, 'main_categorie_id');
+    }
 }

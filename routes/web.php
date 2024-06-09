@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Enquiry;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 //
-Route::get('/', function () {
-    return redirect()->route('filament.admin.pages.dashboard');
+Route::get('/', fn () => redirect()->route('filament.admin.pages.dashboard'));
+
+Route::get('/test', function (): void {
+    $data = Enquiry::with(['interest', 'required', 'mainCategory', 'position'])->get();
+    dd($data->toArray());
 });

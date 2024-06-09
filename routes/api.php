@@ -1,9 +1,13 @@
 <?php
 
 use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\EnquiryController;
 use App\Http\Controllers\Api\FrontEndController;
 use App\Http\Controllers\Api\GoodToKnowController;
+use App\Http\Controllers\Api\InterestController;
+use App\Http\Controllers\Api\PositionController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\RequiredController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,9 +22,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+Route::middleware('auth:sanctum')->get('/user', fn (Request $request) => $request->user());
 
 // get Type
 
@@ -47,7 +49,9 @@ Route::get('nav-list', [FrontEndController::class, 'getNavlist']);
 
 Route::apiResource('good-to-knows', GoodToKnowController::class)->only(['index', 'show']);
 Route::apiResource('contacts', ContactController::class)->only(['index']);
+Route::apiResource('interests', InterestController::class)->only(['index']);
+Route::apiResource('requireds', RequiredController::class)->only(['index']);
+Route::apiResource('positions', PositionController::class)->only(['index']);
+Route::apiResource('enquiries', EnquiryController::class)->only(['store']);
 
-Route::fallback(function () {
-    return 'Hm, why did you land here somehow?';
-});
+Route::fallback(fn () => 'Hm, why did you land here somehow?');

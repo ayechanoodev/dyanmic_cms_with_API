@@ -12,16 +12,14 @@ class FooterVerticalCard extends Component
 
     public static function make(): static
     {
-        return new static();
+        return new static;
     }
 
     public function items(array|\Closure|null $items): static
     {
-
         $this->items = $items;
 
         return $this;
-
     }
 
     public function getItems()

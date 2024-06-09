@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('bannerdetails', function (Blueprint $table) {
+        Schema::create('bannerdetails', function (Blueprint $table): void {
             $table->id();
             $table->text('title_en')->nullable();
             $table->text('title_mm')->nullable();

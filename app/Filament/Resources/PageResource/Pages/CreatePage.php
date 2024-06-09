@@ -15,19 +15,18 @@ class CreatePage extends CreateRecord
 
     protected function handleRecordCreation(array $data): Model
     {
-
         //        protected $fillable = ['code', 'type_id','main_category_id', 'title', 'short_desc', 'description', 'page_slug'];
         $page = static::getModel()::create([
-            'code' => 'product',
-            'type_id' => $data['type_id'],
+            'code'             => 'product',
+            'type_id'          => $data['type_id'],
             'main_category_id' => $data['main_category_id'],
-            'title_en' => $data['title_en'],
-            'desc_en' => $data['desc_en'],
-            'title_mm' => $data['title_mm'],
-            'desc_mm' => $data['desc_mm'],
-            'card_style' => $data['card_style'],
+            'title_en'         => $data['title_en'],
+            'desc_en'          => $data['desc_en'],
+            'title_mm'         => $data['title_mm'],
+            'desc_mm'          => $data['desc_mm'],
+            'card_style'       => $data['card_style'],
             'card_image_style' => $data['card_image_style'],
-            'direct_products' => $data['direct_products'],
+            'direct_products'  => $data['direct_products'],
 
         ]);
 
@@ -39,26 +38,23 @@ class CreatePage extends CreateRecord
         foreach ($data['banners'] as $banner) {
             Bannerdetail::create([
                 'banner_id' => $main_banner->id,
-                'title_en' => $banner['title_en'],
-                'title_mm' => $banner['title_mm'],
-                'desc_en' => $banner['desc_en'],
-                'desc_mm' => $banner['desc_mm'],
-                'image' => $banner['image'],
+                'title_en'  => $banner['title_en'],
+                'title_mm'  => $banner['title_mm'],
+                'desc_en'   => $banner['desc_en'],
+                'desc_mm'   => $banner['desc_mm'],
+                'image'     => $banner['image'],
             ]);
         }
 
         //page_footer create
 
         if (array_key_exists('footer_id', $data) && ! is_null($data['footer_id'])) {
-
             PageFooter::create([
-                'page_id' => $page->id,
+                'page_id'   => $page->id,
                 'footer_id' => $data['footer_id'],
             ]);
-
         }
 
         return $page;
-
     }
 }

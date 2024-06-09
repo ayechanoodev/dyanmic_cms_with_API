@@ -14,9 +14,8 @@ class PracticalResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-
         return [
-            'id' => 1,
+            'id'    => 1,
             'title' => [
                 'en' => $this->en_title,
                 'mm' => $this->mm_title,
@@ -25,7 +24,7 @@ class PracticalResource extends JsonResource
                 'en' => $this->en_desc,
                 'mm' => $this->mm_desc,
             ],
-            'cover_img' => url('storage/'.$this->cover_img),
+            'cover_img'  => url('storage/'.$this->cover_img),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('practicals', function (Blueprint $table) {
+        Schema::create('practicals', function (Blueprint $table): void {
             $table->id();
             $table->text('en_title')->nullable();
             $table->text('mm_title')->nullable();

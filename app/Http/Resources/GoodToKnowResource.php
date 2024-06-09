@@ -15,8 +15,8 @@ class GoodToKnowResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
-            'slug' => $this->slug,
+            'id'          => $this->id,
+            'slug'        => $this->slug,
             'cover_title' => [
                 'en' => $this->cover_title_en,
                 'mm' => $this->cover_title_mm ?? $this->cover_title_en,
@@ -33,8 +33,8 @@ class GoodToKnowResource extends JsonResource
                 'en' => $this->main_desc_en,
                 'mm' => $this->main_desc_mm ?? $this->cover_title_en,
             ],
-            'image' => $this->image ? url('storage/'.$this->image) : null,
-            'is_active' => $this->is_active,
+            'image'      => $this->image ? url('storage/'.$this->image) : null,
+            'is_active'  => $this->is_active,
             'created_at' => $this->created_at,
         ];
     }

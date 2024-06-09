@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Str;
 
-use function PHPUnit\Framework\isEmpty;
-
 class BaseController extends Controller
 {
     protected function response_with_success(string $message, $data = null)
@@ -27,8 +25,8 @@ class BaseController extends Controller
     {
         $response = [
             'status_code' => $status,
-            'success' => false,
-            'message' => $message,
+            'success'     => false,
+            'message'     => $message,
         ];
         if (! empty($data)) {
             $response['data'] = $data;
@@ -44,24 +42,40 @@ class BaseController extends Controller
 
         $results = $query->paginate($limit);
         $data = $resource::collection($results);
-        if (isEmpty($results)) {
-            return $this->response_with_error(204, 'No GoodToKnow Record Found in Database ');
+        if (! $results) {
+            return $this->response_with_error(204, 'No Record Found in Database ');
         }
 
         return response()->json([
-            'total' => $results->total(),
-            'per_page' => $results->perPage(),
-            'current_page' => $results->currentPage(),
-            'total_pages' => $results->lastPage(),
-            'can_load_more' => $results->total() == 0 || $page >= $results->total() ? false : true,
-            'data' => $data,
+            'total'         => $results->total(),
+            'per_page'      => $results->perPage(),
+            'current_page'  => $results->currentPage(),
+            'total_pages'   => $results->lastPage(),
+            'can_load_more' => $results->total() === 0 || $page >= $results->total() ? false : true,
+            'data'          => $data,
 
         ], 200);
     }
 
+    protected function saveStorage($request)
+    {
+        $file = $request->file('attachment');
+        $extension = $file->getClientOriginalExtension();
+
+        if (in_array($extension, ['jpg', 'jpeg', 'png', 'svg'])) {
+            $directory = 'public/file/image';
+        } elseif (in_array($extension, ['pdf', 'xls', 'xlsx'])) {
+            $directory = 'public/file/pdf';
+        } else {
+            return response()->json(['message' => 'Unsupported file type'], 400);
+        }
+
+        // Store the file and get its path
+        return $file->storeAs($directory, time().'.'.$extension);
+    }
+
     protected function toMmPhoneNo($englishPhoneNumber)
     {
-        // Assuming English phone numbers are in format XXX-XXX-XXXX
         $phoneNumberArray = explode('-', $englishPhoneNumber);
         $myanmarPhoneNumber = '';
 

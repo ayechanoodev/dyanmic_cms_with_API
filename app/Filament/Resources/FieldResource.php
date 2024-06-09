@@ -63,9 +63,9 @@ class FieldResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListFields::route('/'),
+            'index'  => Pages\ListFields::route('/'),
             'create' => Pages\CreateField::route('/create'),
-            'edit' => Pages\EditField::route('/{record}/edit'),
+            'edit'   => Pages\EditField::route('/{record}/edit'),
         ];
     }
 }

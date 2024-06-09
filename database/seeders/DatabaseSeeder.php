@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
         \App\Models\GoodToKnow::factory(100)->create();
         \App\Models\Contact::factory(5)->create();
         \App\Models\User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'admin@gmail.com',
+            'name'     => 'Test User',
+            'email'    => 'admin@gmail.com',
             'password' => Hash::make('password'),
         ]);
     }

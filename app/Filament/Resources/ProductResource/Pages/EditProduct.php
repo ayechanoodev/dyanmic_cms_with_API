@@ -22,7 +22,6 @@ class EditProduct extends EditRecord
 
     protected function mutateFormDataBeforeFill(array $data): array
     {
-
         $model = $this->record;
         $data['application'] = $model->application;
 
@@ -38,18 +37,18 @@ class EditProduct extends EditRecord
     {
         //create Product
         $product = [
-            'name' => $data['name'],
+            'name'     => $data['name'],
             'overview' => $data['overview'],
             //            'specification' => $data['specification'],
             //            'feature' => $data['features'],
-            'image' => $data['image'],
-            'brouchure_pdf' => $data['brouchure_pdf'],
+            'image'            => $data['image'],
+            'brouchure_pdf'    => $data['brouchure_pdf'],
             'main_category_id' => $data['main_category_id'],
-            'cover_title_en' => $data['cover_title_en'],
-            'cover_title_mm' => $data['cover_title_mm'],
-            'cover_desc_en' => $data['cover_desc_en'],
-            'cover_desc_mm' => $data['cover_desc_mm'],
-            'cover_img' => $data['cover_img'],
+            'cover_title_en'   => $data['cover_title_en'],
+            'cover_title_mm'   => $data['cover_title_mm'],
+            'cover_desc_en'    => $data['cover_desc_en'],
+            'cover_desc_mm'    => $data['cover_desc_mm'],
+            'cover_img'        => $data['cover_img'],
         ];
 
         $record->update($product);
@@ -61,7 +60,7 @@ class EditProduct extends EditRecord
 
         foreach ($data['application'] as $app) {
             Application::create([
-                'product_id' => $record->id,
+                'product_id'       => $record->id,
                 'main_category_id' => $app,
             ]);
         }
@@ -72,10 +71,9 @@ class EditProduct extends EditRecord
         foreach ($data['field'] as $field_id => $value) {
             ProductDetail::create([
                 'product_id' => $record->id,
-                'field_id' => $field_id,
-                'value' => $value,
+                'field_id'   => $field_id,
+                'value'      => $value,
             ]);
-
         }
 
         return $record;

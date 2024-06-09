@@ -42,13 +42,15 @@ class GoodToKnowController extends BaseController
             fn ($q) => $q->latest('created_at')
         );
 
+        $query->where('is_active', true);
+
         return $this->response_with_paganated($query, $request, 'App\Http\Resources\GoodToKnowListResource');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): void
     {
         //
     }
@@ -68,7 +70,7 @@ class GoodToKnowController extends BaseController
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id): void
     {
         //
     }
@@ -76,7 +78,7 @@ class GoodToKnowController extends BaseController
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $id): void
     {
         //
     }

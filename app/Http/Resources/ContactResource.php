@@ -15,7 +15,7 @@ class ContactResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
+            'id'    => $this->id,
             'title' => [
                 'en' => $this->title_en,
                 'mm' => $this->title_mm ?? $this->title_en,
@@ -28,11 +28,11 @@ class ContactResource extends JsonResource
                 'en' => $this->phone,
                 'mm' => $this->phone,
             ],
-            'email' => $this->email,
+            'email'        => $this->email,
             'opening_time' => $this->opening_time,
-            'link' => $this->link,
-            'image' => $this->image ? url('storage/'.$this->image) : null,
-            'created_at' => $this->created_at,
+            'link'         => $this->link,
+            'image'        => $this->image ? url('storage/'.$this->image) : null,
+            'created_at'   => $this->created_at,
         ];
     }
 }

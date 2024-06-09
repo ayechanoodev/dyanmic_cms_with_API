@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('footers', function (Blueprint $table) {
+        Schema::create('footers', function (Blueprint $table): void {
             $table->id();
 
             $table->string('title')->nullable();

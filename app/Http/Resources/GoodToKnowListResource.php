@@ -15,11 +15,15 @@ class GoodToKnowListResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
-            'slug' => $this->slug,
+            'id'          => $this->id,
+            'slug'        => $this->slug,
             'cover_title' => [
                 'en' => $this->cover_title_en,
                 'mm' => $this->cover_title_mm ?? $this->cover_title_en,
+            ],
+            'cover_description' => [
+                'en' => $this->cover_desc_en,
+                'mm' => $this->cover_desc_mm ?? $this->cover_desc_mm,
             ],
             'image' => $this->image ? url('storage/'.$this->image) : null,
         ];

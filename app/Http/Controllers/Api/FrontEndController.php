@@ -33,10 +33,9 @@ class FrontEndController extends Controller
             ->first();
 
         return response()->json([
-            'data' => new MainCategoryresource($cat),
+            'data'   => new MainCategoryresource($cat),
             'status' => true,
         ]);
-
     }
 
     public function getSubCategories(Request $request)
@@ -45,17 +44,16 @@ class FrontEndController extends Controller
         $list = MainCategory::where('parent_id', $opts['category_id'])->get();
 
         return response()->json([
-            'data' => $list,
+            'data'   => $list,
             'status' => true,
         ]);
     }
 
     public function getCategoryBySlug(Request $request)
     {
-
         $request->validate([
             'parent_slug' => 'string',
-            'slug' => 'string|required',
+            'slug'        => 'string|required',
         ]);
 
         $opts = $request->all();
@@ -64,16 +62,14 @@ class FrontEndController extends Controller
             $query->where('slug', '=', "{$opts['slug']}");
         }
         if (array_key_exists('parent_slug', $opts) && ! is_null($opts['parent_slug'])) {
-            $query->whereHas('parent', function ($q) use ($opts) {
-                return $q->where('slug', '=', "{$opts['parent_slug']}");
-            });
+            $query->whereHas('parent', fn ($q) => $q->where('slug', '=', "{$opts['parent_slug']}"));
         }
         $data = $query->first();
         if ($data) {
             return response()->json(
                 [
                     'data' => [
-                        'id' => $data->id,
+                        'id'   => $data->id,
                         'slug' => $data->slug,
                     ],
                     'status' => true,
@@ -81,11 +77,10 @@ class FrontEndController extends Controller
             );
         } else {
             return [
-                'data' => null,
+                'data'   => null,
                 'status' => false,
             ];
         }
-
     }
 
     public function checkSubCategoryExist($model)
@@ -95,9 +90,7 @@ class FrontEndController extends Controller
 
     public function getNavlist(Request $request)
     {
-
         try {
-
             $data = DB::select('
   select main_categories.*,
   (select count(distinct c1.id)
@@ -109,27 +102,24 @@ class FrontEndController extends Controller
             $final_data = [...$data, ...config('helper.extra_nav')];
 
             return response()->json([
-                'data' => $final_data,
-                'msg' => 'success',
+                'data'   => $final_data,
+                'msg'    => 'success',
                 'status' => true,
             ]);
-
         } catch (\Exception $e) {
             return response()->json(['error' => 'something went worng'], 500);
         }
-
     }
 
     public function recurse($categories, $parent = null, $level = 0)
     {
         $ret = [];
         foreach ($categories as $index => $category) {
-
-            if ($category->parent_id == $parent) {
+            if ($category->parent_id === $parent) {
                 $ret[$category->slug] = [
-                    'slug' => $category->slug,
+                    'slug'    => $category->slug,
                     'type_id' => $category->type_id,
-                    'label' => [
+                    'label'   => [
                         'en' => $category->nav_en_title,
                         'mm' => $category->nav_mm_title,
                     ],
@@ -139,7 +129,6 @@ class FrontEndController extends Controller
                 } else {
                     $ret[$category->slug]['children'] = null;
                 }
-
             }
         }
 

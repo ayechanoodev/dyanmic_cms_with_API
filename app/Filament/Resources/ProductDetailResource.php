@@ -79,9 +79,9 @@ class ProductDetailResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListProductDetails::route('/'),
+            'index'  => Pages\ListProductDetails::route('/'),
             'create' => Pages\CreateProductDetail::route('/create'),
-            'edit' => Pages\EditProductDetail::route('/{record}/edit'),
+            'edit'   => Pages\EditProductDetail::route('/{record}/edit'),
         ];
     }
 }

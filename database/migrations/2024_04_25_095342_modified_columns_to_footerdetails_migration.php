@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('footerdetails', function (Blueprint $table) {
+        Schema::table('footerdetails', function (Blueprint $table): void {
             if (Schema::hasColumn('footerdetails', 'title')) {
                 $table->renameColumn('title', 'title_en')->nullable();
             }
@@ -34,7 +34,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('footerdetails', function (Blueprint $table) {
+        Schema::table('footerdetails', function (Blueprint $table): void {
             //
         });
     }

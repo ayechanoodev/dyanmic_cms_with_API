@@ -11,7 +11,6 @@ class ProductController extends Controller
 {
     public function productsByCategoryId(Request $request)
     {
-
         $opts = $request->all();
         $query = Product::query();
 
@@ -20,7 +19,7 @@ class ProductController extends Controller
         }
 
         return response()->json([
-            'data' => ProductDetailResource::collection($query->get()),
+            'data'   => ProductDetailResource::collection($query->get()),
             'status' => true,
         ]);
     }
@@ -30,9 +29,8 @@ class ProductController extends Controller
         $product = Product::find($id);
 
         return response()->json([
-            'data' => new ProductDetailResource($product),
+            'data'   => new ProductDetailResource($product),
             'status' => true,
         ]);
-
     }
 }
