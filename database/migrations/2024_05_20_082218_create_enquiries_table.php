@@ -17,6 +17,7 @@ return new class extends Migration
             $table->text('interest_desc');
             $table->unsignedBigInteger('required_id')->nullable();
             $table->unsignedBigInteger('main_categorie_id')->nullable();
+            $table->string('other')->nullable()->default(null);
             $table->text('detail');
             $table->text('name');
             $table->unsignedBigInteger('position_id')->nullable();

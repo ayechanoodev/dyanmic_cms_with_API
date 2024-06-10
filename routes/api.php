@@ -47,6 +47,9 @@ Route::get('nav-list', [FrontEndController::class, 'getNavlist']);
 
 //good to know list
 
+
+Route::get('/enquiries-categories', [FrontEndController::class, 'getEnquirieCategory']);
+
 Route::apiResource('good-to-knows', GoodToKnowController::class)->only(['index', 'show']);
 Route::apiResource('contacts', ContactController::class)->only(['index']);
 Route::apiResource('interests', InterestController::class)->only(['index']);
