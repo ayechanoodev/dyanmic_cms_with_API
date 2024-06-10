@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\DownloadCategoryController;
 use App\Http\Controllers\Api\EnquiryController;
 use App\Http\Controllers\Api\FrontEndController;
 use App\Http\Controllers\Api\GoodToKnowController;
@@ -55,5 +56,6 @@ Route::apiResource('interests', InterestController::class)->only(['index']);
 Route::apiResource('requireds', RequiredController::class)->only(['index']);
 Route::apiResource('positions', PositionController::class)->only(['index']);
 Route::apiResource('enquiries', EnquiryController::class)->only(['store']);
+Route::apiResource('download-categories',DownloadCategoryController::class)->only(['index']);
 
 Route::fallback(fn () => 'Hm, why did you land here somehow?');

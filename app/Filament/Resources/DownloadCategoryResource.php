@@ -63,7 +63,8 @@ class DownloadCategoryResource extends Resource
                                     ->directory('download_category')
                                     ->openable()
                                     ->downloadable()
-                                    ->acceptedFileTypes(['application/pdf']),
+                                    // ->acceptedF  ileTypes(['application/pdf'])
+                                    ->required(),
                             ]),
                         Forms\Components\Section::make('Meta Data')
                             ->schema([
