@@ -43,7 +43,7 @@ class DownloadCategoryResource extends Resource
                             ->label('Title In Mm')
                             ->default(null),
                         Forms\Components\Textarea::make('desc_en')
-                            ->required()
+                            
                             ->label('Description In En')
                             ->columnSpanFull(),
                         Forms\Components\Textarea::make('desc_mm')
@@ -61,10 +61,8 @@ class DownloadCategoryResource extends Resource
                                     ->image(),
                                 Forms\Components\FileUpload::make('download_file')
                                     ->directory('download_category')
-                                    ->openable()
-                                    ->downloadable()
                                     // ->acceptedF  ileTypes(['application/pdf'])
-                                    ->required(),
+                                    ,
                             ]),
                         Forms\Components\Section::make('Meta Data')
                             ->schema([
