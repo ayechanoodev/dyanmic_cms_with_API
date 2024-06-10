@@ -56,6 +56,7 @@ Route::apiResource('interests', InterestController::class)->only(['index']);
 Route::apiResource('requireds', RequiredController::class)->only(['index']);
 Route::apiResource('positions', PositionController::class)->only(['index']);
 Route::apiResource('enquiries', EnquiryController::class)->only(['store']);
-Route::apiResource('download-categories',DownloadCategoryController::class)->only(['index']);
+Route::post('download-categories',[DownloadCategoryController::class,'index']);
+//  ->only(['index']);
 
 Route::fallback(fn () => 'Hm, why did you land here somehow?');

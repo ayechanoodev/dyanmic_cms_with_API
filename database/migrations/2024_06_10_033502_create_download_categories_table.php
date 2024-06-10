@@ -16,9 +16,9 @@ return new class extends Migration
                 $table->id();
                 $table->string('slug')->unique();
                 $table->string('title_en');
-                $table->string('title_mm')->nullable();
-                $table->text('desc_en');
-                $table->text('desc_mm')->nullable();
+                $table->string('title_mm')->nullable()->default(null);
+                $table->text('desc_en')->nullable()->default(null);
+                $table->text('desc_mm')->nullable()->default(null);
                 $table->string('image')->nullable()->default(null);
                 $table->string('download_file')->nullable()->default(null);
                 $table->foreignId('parent_id')->nullable()->constrained('download_categories')->cascadeOnDelete();

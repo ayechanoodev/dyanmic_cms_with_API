@@ -27,8 +27,7 @@ class EnquiryController extends BaseController
         if ($request->hasFile('attachment')) {
             $path = $this->saveStorage($request);
         }
-        $data['attachment'] = $path;
-        // dd($request->toArray());
+        $data['attachment'] = $path ?? 'null';
         $enquiry = Enquiry::create($data);
 
         // Return a JSON response
