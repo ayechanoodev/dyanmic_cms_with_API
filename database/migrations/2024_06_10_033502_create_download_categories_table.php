@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if(!Schema::hasTable('download_categories')){
+        if (! Schema::hasTable('download_categories')) {
             Schema::create('download_categories', function (Blueprint $table): void {
                 $table->id();
                 $table->string('slug')->unique();

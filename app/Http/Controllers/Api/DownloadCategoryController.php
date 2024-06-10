@@ -20,7 +20,7 @@ class DownloadCategoryController extends BaseController
                 $query->orWhere($field, 'like', "%{$search}%");
             }
         }
-        
+
         $query->when(
             isset($request->sort_by) && isset($request->sort_type),
             fn ($q) => $q->orderBy($request->sort_by, $request->sort_type),
@@ -33,7 +33,7 @@ class DownloadCategoryController extends BaseController
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): void
     {
         //
     }
@@ -41,7 +41,7 @@ class DownloadCategoryController extends BaseController
     /**
      * Display the specified resource.
      */
-    public function show(DownloadCategory $downloadCategory)
+    public function show(DownloadCategory $downloadCategory): void
     {
         //
     }
@@ -49,7 +49,7 @@ class DownloadCategoryController extends BaseController
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, DownloadCategory $downloadCategory)
+    public function update(Request $request, DownloadCategory $downloadCategory): void
     {
         //
     }
@@ -57,7 +57,7 @@ class DownloadCategoryController extends BaseController
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(DownloadCategory $downloadCategory)
+    public function destroy(DownloadCategory $downloadCategory): void
     {
         //
     }

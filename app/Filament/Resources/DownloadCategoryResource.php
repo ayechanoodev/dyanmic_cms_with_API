@@ -60,7 +60,10 @@ class DownloadCategoryResource extends Resource
                                 Forms\Components\FileUpload::make('image')
                                     ->image(),
                                 Forms\Components\FileUpload::make('download_file')
-                                    ->default(null),
+                                    ->directory('download_category')
+                                    ->openable()
+                                    ->downloadable()
+                                    ->acceptedFileTypes(['application/pdf']),
                             ]),
                         Forms\Components\Section::make('Meta Data')
                             ->schema([

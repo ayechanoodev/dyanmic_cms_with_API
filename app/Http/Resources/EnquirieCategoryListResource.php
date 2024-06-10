@@ -17,7 +17,7 @@ class EnquirieCategoryListResource extends JsonResource
         // return parent::toArray($request)
         return [
             'id'    => $this->id,
-            'title'     => [
+            'title' => [
                 'en' => $this->nav_en_title,
                 'mm' => $this->nav_mm_title,
             ],

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\EnquirieCategoryApiRequest;
 use App\Http\Resources\MainCategoryresource;
 use App\Models\MainCategory;
@@ -136,7 +135,8 @@ class FrontEndController extends BaseController
         return $ret;
     }
 
-    public function getEnquirieCategory(EnquirieCategoryApiRequest $request){
+    public function getEnquirieCategory(EnquirieCategoryApiRequest $request)
+    {
         $query = MainCategory::query()->wherehas('products');
         if ($request->filled('search')) {
             $search = $request->get('search');
@@ -151,7 +151,5 @@ class FrontEndController extends BaseController
         );
 
         return $this->response_with_paganated($query, $request, 'App\Http\Resources\EnquirieCategoryListResource');
-
     }
-
 }
