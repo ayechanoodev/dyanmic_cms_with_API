@@ -43,15 +43,18 @@ class DownloadCategoryController extends BaseController
     /**
      * Display the specified resource.
      */
-    public function show(DownloadCategory $downloadCategory)
+    public function show($downloadCategory)
     {
-        $downloadCategory = $downloadCategory->with('brochures')->get();
-        // dd($data->get()->toArray());
-        if (! $downloadCategory) {
-            return $this->response_with_error(204, 'No Data Found');
+        $data = DownloadCategory::where('id', $downloadCategory)
+            ->orWhere('slug', $downloadCategory)
+            ->with('brochures')
+            ->first();
+
+        if (! $data) {
+            return $this->response_with_error(204,'No Data Found');
         }
 
-        return $this->response_with_success('success', new DownloadCategoryResource($downloadCategory));
+        return $this->response_with_success('success', new DownloadCategoryResource($data));
     }
 
     /**

@@ -20,7 +20,7 @@ use Filament\Tables\Table;
 
 class MainCategoryResource extends Resource
 {
-    protected static ?string $navigationGroup = 'Site Settings';
+    protected static ?string $navigationGroup = 'Settings';
 
     protected static ?int $navigationSort = 10;
 
