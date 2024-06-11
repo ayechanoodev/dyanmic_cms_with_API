@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\DownloadCategoryApiRequest;
+use App\Http\Resources\DownloadCategoryListResource;
+use App\Http\Resources\DownloadCategoryResource;
 use App\Models\DownloadCategory;
 use Illuminate\Http\Request;
 
@@ -13,7 +15,7 @@ class DownloadCategoryController extends BaseController
      */
     public function index(DownloadCategoryApiRequest $request)
     {
-        $query = DownloadCategory::query()->with(['parent']);
+        $query = DownloadCategory::query()->with(['children']);
         if ($request->filled('search')) {
             $search = $request->get('search');
             foreach ($query->getModel()->getFillable() as $field) {
@@ -41,9 +43,15 @@ class DownloadCategoryController extends BaseController
     /**
      * Display the specified resource.
      */
-    public function show(DownloadCategory $downloadCategory): void
+    public function show(DownloadCategory $downloadCategory)
     {
-        //
+        $downloadCategory = $downloadCategory->with('brochures')->get();
+        // dd($data->get()->toArray());
+        if (! $downloadCategory) {
+            return $this->response_with_error(204, 'No Data Found');
+        }
+
+        return $this->response_with_success('success', new DownloadCategoryResource($downloadCategory));
     }
 
     /**

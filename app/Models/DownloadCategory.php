@@ -38,4 +38,9 @@ class DownloadCategory extends Model
     {
         return $this->belongsTo(DownloadCategory::class, 'parent_id');
     }
+
+    public function brochures(): HasMany
+    {
+        return $this->hasMany(DownloadBrochure::class, 'download_category_id');
+    }
 }

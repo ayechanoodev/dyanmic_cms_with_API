@@ -20,7 +20,7 @@ return new class extends Migration
                 $table->text('desc_en')->nullable()->default(null);
                 $table->text('desc_mm')->nullable()->default(null);
                 $table->string('image')->nullable()->default(null);
-                $table->string('download_file')->nullable()->default(null);
+
                 $table->foreignId('parent_id')->nullable()->constrained('download_categories')->cascadeOnDelete();
                 $table->timestamps();
             });

@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\DownloadCategoryResource\Pages;
 use App\Models\DownloadCategory;
 use Filament\Forms;
+use Filament\Forms\Components\Component;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -26,12 +27,7 @@ class DownloadCategoryResource extends Resource
             ->schema([
                 Forms\Components\Group::make()
                     ->schema([
-                        Forms\Components\TextInput::make('slug')
-                            ->disabled()
-                            ->dehydrated()
-                            ->required()
-                            ->maxLength(255)
-                            ->unique(DownloadCategory::class, 'slug', ignoreRecord: true),
+
                         Forms\Components\TextInput::make('title_en')
                             ->required()
                             ->label('Title In En')
@@ -43,26 +39,54 @@ class DownloadCategoryResource extends Resource
                             ->label('Title In Mm')
                             ->default(null),
                         Forms\Components\Textarea::make('desc_en')
-                            
                             ->label('Description In En')
                             ->columnSpanFull(),
                         Forms\Components\Textarea::make('desc_mm')
                             ->label('Description In Mm')
                             ->columnSpanFull(),
-                    ])->columnSpan(2),
-                Forms\Components\Group::make()
-                    ->schema([
-                        Forms\Components\Section::make('Associations')
+                        Forms\Components\Repeater::make('brochures')
                             ->schema([
-                                Forms\Components\Select::make('parent_id')
-                                    ->relationship('parent', 'title_en')
-                                    ->default(null),
+                                Forms\Components\TextInput::make('title_en')
+                                    ->required()
+                                    ->maxLength(255),
+                                Forms\Components\TextInput::make('title_mm')
+                                    ->maxLength(255),
                                 Forms\Components\FileUpload::make('image')
                                     ->image(),
                                 Forms\Components\FileUpload::make('download_file')
                                     ->directory('download_category')
-                                    // ->acceptedF  ileTypes(['application/pdf'])
-                                    ,
+                                // ->acceptedF  ileTypes(['application/pdf'])
+                                ,
+                                Forms\Components\Select::make('download_category_id')
+                                    // ->relationship(name: 'category', titleAttribute: 'title_en'),
+                            ])
+                          
+                            ->hidden(fn (Forms\Get $get) => $get('parent_id') === null)
+                            ->columns(2)
+                            ->columnSpanFull(),
+
+                    ])
+                    ->columns(2)
+                    ->columnSpan(2),
+                Forms\Components\Group::make()
+                    ->schema([
+                        Forms\Components\Section::make('Associations')
+                            ->schema([
+                                Forms\Components\TextInput::make('slug')
+                                    ->disabled()
+                                    ->dehydrated()
+                                    ->required()
+                                    ->maxLength(255)
+                                    ->unique(DownloadCategory::class, 'slug', ignoreRecord: true),
+                                Forms\Components\Select::make('parent_id')
+                                    ->relationship('parent', 'title_en')
+                                    ->reactive()
+                                    ->afterStateUpdated(fn ($state, Forms\Set $set) => $set('image_hidden', $state === null))
+                                    ->default(null),
+                                Forms\Components\FileUpload::make('image')
+                                    ->hidden(fn (Forms\Get $get) => $get('parent_id') === null)
+                                    ->image(),
+
                             ]),
                         Forms\Components\Section::make('Meta Data')
                             ->schema([
@@ -84,21 +108,21 @@ class DownloadCategoryResource extends Resource
             ->columns([
 
                 Tables\Columns\TextColumn::make('title_en')
-                    ->searchable(),
+                    ->searchable()
+                    ->limit(20),
                 Tables\Columns\TextColumn::make('title_mm')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\ImageColumn::make('image'),
-                Tables\Columns\TextColumn::make('download_file')
-                    ->searchable(),
                 Tables\Columns\TextColumn::make('parent.title_en')
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
+                    ->date()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->date()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
