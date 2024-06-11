@@ -67,7 +67,8 @@ class BaseController extends Controller
         } elseif (in_array($extension, ['pdf', 'xls', 'xlsx'])) {
             $directory = 'public/file/pdf';
         } else {
-            return response()->json(['message' => 'Unsupported file type'], 400);
+            $directory = 'public/file/';
+            // return response()->json(['message' => 'Unsupported file type'], 400);
         }
 
         // Store the file and get its path
