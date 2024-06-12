@@ -21,7 +21,7 @@ class CreateDownloadCategory extends CreateRecord
     //     $data = $this->handleBrochures($category, $brochuresData);
     //     dd($data);
     //     return $category;
-       
+
     // }
 
     // protected function handleBrochures(DownloadCategory $category, array $brochures): void

@@ -5,7 +5,6 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\DownloadCategoryResource\Pages;
 use App\Models\DownloadCategory;
 use Filament\Forms;
-use Filament\Forms\Components\Component;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -57,10 +56,10 @@ class DownloadCategoryResource extends Resource
                                     ->directory('download_category')
                                 // ->acceptedF  ileTypes(['application/pdf'])
                                 ,
-                                Forms\Components\Select::make('download_category_id')
-                                    // ->relationship(name: 'category', titleAttribute: 'title_en'),
+                                Forms\Components\Select::make('download_category_id'),
+                                // ->relationship(name: 'category', titleAttribute: 'title_en'),
                             ])
-                          
+
                             ->hidden(fn (Forms\Get $get) => $get('parent_id') === null)
                             ->columns(2)
                             ->columnSpanFull(),

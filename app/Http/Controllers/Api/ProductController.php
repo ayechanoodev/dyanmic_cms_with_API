@@ -8,7 +8,7 @@ use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
-class ProductController extends Controller
+class ProductController extends BaseController
 {
     public function productsByCategoryId(Request $request)
     {
@@ -39,7 +39,7 @@ class ProductController extends Controller
     {
         // Validate the request data
         $validated = $request->validate([
-            'search_key' => 'required|string|max:255',
+            'search_key'  => 'string|max:255',
             'category_id' => 'integer|exists:main_categories,id',
         ]);
 
@@ -54,12 +54,11 @@ class ProductController extends Controller
         // Apply search logic if search_key is provided
         if ($request->filled('search_key')) {
             $searchKey = $request->search_key;
-            $query->where(function ($q) use ($searchKey) {
+            $query->where(function ($q) use ($searchKey): void {
                 $q->where('name', 'LIKE', "%{$searchKey}%")
                     ->orWhere('cover_title_en', 'LIKE', "%{$searchKey}%")
                     ->orWhere('cover_title_mm', 'LIKE', "%{$searchKey}%")
-                    ->orWhere('overview', 'LIKE', "%{$searchKey}%")
-                ;
+                    ->orWhere('overview', 'LIKE', "%{$searchKey}%");
             });
         }
 
@@ -69,14 +68,10 @@ class ProductController extends Controller
         if ($products->isEmpty()) {
             return response()->json([
                 'success' => false,
-                'message' => "No products matched your search criteria."
+                'message' => 'No products matched your search criteria.',
             ], 404);
         }
 
-        // Return the results using the resource collection
-        return response()->json([
-            'success' => true,
-            'data' => ProductResource::collection($products)
-        ]);
+        return $this->response_with_paganated($query, $request, 'App\Http\Resources\ProductResource');
     }
 }

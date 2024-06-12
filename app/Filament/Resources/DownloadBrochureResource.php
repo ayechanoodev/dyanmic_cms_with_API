@@ -4,7 +4,6 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\DownloadBrochureResource\Pages;
 use App\Models\DownloadBrochure;
-use Doctrine\DBAL\Query\Limit;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -54,8 +53,8 @@ class DownloadBrochureResource extends Resource
                 Tables\Columns\TextColumn::make('download_file')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('category.title_en')
-                    ->limit(20)    
-                ->sortable(),
+                    ->limit(20)
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->date()
                     ->sortable()

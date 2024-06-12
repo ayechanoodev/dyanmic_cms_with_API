@@ -3,15 +3,10 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\EnquiryResource\Pages;
-use App\Filament\Resources\EnquiryResource\RelationManagers;
 use App\Models\Enquiry;
-use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Storage;
 
 class EnquiryResource extends Resource
@@ -45,11 +40,11 @@ class EnquiryResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('attachment')
                     ->label('Download')
-                    // ->url(fn ($record) => 
+                    // ->url(fn ($record) =>
                     //     Storage::url($record->attachment), true
                     // )
-                    ->formatStateUsing(fn ($state, $record) => 
-                        '<a href="' . Storage::url($record->attachment) . '" download>Download File</a>'
+                    ->formatStateUsing(
+                        fn ($state, $record) => '<a href="'.Storage::url($record->attachment).'" download>Download File</a>'
                     )
                     ->html(),
                 Tables\Columns\TextColumn::make('created_at')
@@ -65,7 +60,7 @@ class EnquiryResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\DeleteAction::make()
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

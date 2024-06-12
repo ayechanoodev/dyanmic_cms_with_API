@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\DownloadCategoryApiRequest;
-use App\Http\Resources\DownloadCategoryListResource;
 use App\Http\Resources\DownloadCategoryResource;
 use App\Models\DownloadCategory;
 use Illuminate\Http\Request;
@@ -51,7 +50,7 @@ class DownloadCategoryController extends BaseController
             ->first();
 
         if (! $data) {
-            return $this->response_with_error(204,'No Data Found');
+            return $this->response_with_error(204, 'No Data Found');
         }
 
         return $this->response_with_success('success', new DownloadCategoryResource($data));

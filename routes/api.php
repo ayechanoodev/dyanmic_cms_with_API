@@ -9,9 +9,11 @@ use App\Http\Controllers\Api\InterestController;
 use App\Http\Controllers\Api\PositionController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\RequiredController;
+use App\Http\Controllers\Api\SiteSettingController;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +46,7 @@ Route::get('/page', [\App\Http\Controllers\Api\PageController::class, 'getPage']
 Route::get('products_by_category_id', [ProductController::class, 'productsByCategoryId']);
 
 Route::get('product/{id}', [ProductController::class, 'detail']);
-Route::post('product',[ProductController::class,'productSearch']);
+Route::post('product', [ProductController::class, 'productSearch']);
 
 Route::get('nav-list', [FrontEndController::class, 'getNavlist']);
 
@@ -58,29 +60,15 @@ Route::apiResource('interests', InterestController::class)->only(['index']);
 Route::apiResource('requireds', RequiredController::class)->only(['index']);
 Route::apiResource('positions', PositionController::class)->only(['index']);
 Route::apiResource('enquiries', EnquiryController::class)->only(['store']);
+
 Route::post('download-categories', [DownloadCategoryController::class, 'index']);
 Route::get('download-categories/{downloadCategory}', [DownloadCategoryController::class, 'show']);
 // Route::post('download-brochures', [DownloadCategoryController::class, 'index']);
 //  ->only(['index']);
 
-Route::get('site-meta',function(){
-    $siteSetting = SiteSetting::first();
 
-    if ($siteSetting) {
-        // Remove unwanted keys and merge privacy_policy_en and privacy_policy_mm into privacy_policy
-        $siteSettingData = $siteSetting->toArray();
-        $privacyPolicy = [
-            'privacy_policy_en' => $siteSettingData['privacy_policy_en'],
-            'privacy_policy_mm' => $siteSettingData['privacy_policy_mm'],
-        ];
-        unset($siteSettingData['created_at'], $siteSettingData['updated_at'], $siteSettingData['id'], $siteSettingData['privacy_policy_en'], $siteSettingData['privacy_policy_mm']);
-        $siteSettingData['privacy_policy'] = $privacyPolicy;
-
-        return response()->json($siteSettingData);
-    } else {
-        return response()->json([], 404); // SiteSetting not found
-    }
-
-});
+Route::get('site-meta', [SiteSettingController::class, 'siteMeta']);
+Route::get('support', [SiteSettingController::class, 'getSupport']);
+// Route::get('support', [SiteSettingController::class, 'siteMeta']);
 
 Route::fallback(fn () => 'Hm, why did you land here somehow?');
