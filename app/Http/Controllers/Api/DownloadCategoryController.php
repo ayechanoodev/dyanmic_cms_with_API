@@ -14,7 +14,10 @@ class DownloadCategoryController extends BaseController
      */
     public function index(DownloadCategoryApiRequest $request)
     {
-        $query = DownloadCategory::query()->with(['children']);
+        $query = DownloadCategory::query()
+            ->has('children')
+            ->with(['children']);
+
         if ($request->filled('search')) {
             $search = $request->get('search');
             foreach ($query->getModel()->getFillable() as $field) {
