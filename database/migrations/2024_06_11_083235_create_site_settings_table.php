@@ -21,6 +21,9 @@ return new class extends Migration
             $table->string('youtube')->nullable()->default('');
             $table->string('email')->nullable()->default('');
 
+
+            // contact,contact_footer_id,
+            // support [ banner, ]
             $table->timestamps();
         });
 

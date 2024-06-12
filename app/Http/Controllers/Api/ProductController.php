@@ -40,7 +40,7 @@ class ProductController extends Controller
         // Validate the request data
         $validated = $request->validate([
             'search_key' => 'required|string|max:255',
-            'category_id' => 'required|integer|exists:main_categories,id',
+            'category_id' => 'integer|exists:main_categories,id',
         ]);
 
         // Perform the query
