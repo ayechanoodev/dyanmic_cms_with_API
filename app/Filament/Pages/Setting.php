@@ -27,6 +27,8 @@ class Setting extends Page implements HasForms
 
     protected static string $view = 'filament.pages.setting';
 
+    protected static bool $shouldRegisterNavigation = false;
+
     public function mount(): void
     {
         $siteSetting = SiteSetting::first();
@@ -223,4 +225,5 @@ class Setting extends Page implements HasForms
                 ->submit('save'),
         ];
     }
+    
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ProductSearchApiRequest;
 use App\Http\Resources\ProductDetailResource;
 use App\Http\Resources\ProductResource;
 use App\Models\Product;
@@ -35,23 +36,14 @@ class ProductController extends BaseController
         ]);
     }
 
-    public function productSearch(Request $request)
+    public function productSearch(ProductSearchApiRequest $request)
     {
-        // Validate the request data
-        $validated = $request->validate([
-            'search_key'  => 'string|max:255',
-            'category_id' => 'integer|exists:main_categories,id',
-        ]);
-
-        // Perform the query
         $query = Product::query();
 
-        // Filter by category_id
         if ($request->filled('category_id')) {
             $query->where('main_category_id', $request->category_id);
         }
 
-        // Apply search logic if search_key is provided
         if ($request->filled('search_key')) {
             $searchKey = $request->search_key;
             $query->where(function ($q) use ($searchKey): void {
@@ -64,7 +56,6 @@ class ProductController extends BaseController
 
         $products = $query->get();
 
-        // Check if products were found
         if ($products->isEmpty()) {
             return response()->json([
                 'success' => false,
@@ -72,6 +63,6 @@ class ProductController extends BaseController
             ], 404);
         }
 
-        return $this->response_with_paganated($query, $request, 'App\Http\Resources\ProductResource');
+        return $this->response_with_paganated($query, $request, 'App\Http\Resources\ProductDetailResource');
     }
 }

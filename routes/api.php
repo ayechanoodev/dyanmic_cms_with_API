@@ -69,6 +69,7 @@ Route::get('download-categories/{downloadCategory}', [DownloadCategoryController
 
 Route::get('site-meta', [SiteSettingController::class, 'siteMeta']);
 Route::get('support', [SiteSettingController::class, 'getSupport']);
+Route::get('about', [SiteSettingController::class, 'getAbout']);
 // Route::get('support', [SiteSettingController::class, 'siteMeta']);
 
 Route::fallback(fn () => 'Hm, why did you land here somehow?');

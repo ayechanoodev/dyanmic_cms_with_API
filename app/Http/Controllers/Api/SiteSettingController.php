@@ -27,7 +27,7 @@ class SiteSettingController extends Controller
 
             return response()->json($siteSettingData);
         } else {
-            return response()->json([], 404); // SiteSetting not found
+            return response()->json([], 404);
         }
     }
 
@@ -35,7 +35,6 @@ class SiteSettingController extends Controller
         $siteSetting = SiteSetting::first();
 
         if ($siteSetting) {
-            // Remove unwanted keys and merge privacy_policy_en and privacy_policy_mm into privacy_policy
             $siteSettingData = $siteSetting->toArray();
             $groupedData = [
                 'banner' => [
@@ -81,9 +80,18 @@ class SiteSettingController extends Controller
 
             return response()->json($groupedData);
         } else {
-            return response()->json([], 404); // SiteSetting not found
+            return response()->json([], 404);
         }
     }
 
+    public function  getAbout() {
+        $siteSetting = SiteSetting::first();
+        if(!$siteSetting){
+            return response()->json([], 404);
+        }
+        $siteSettingData = $siteSetting->toArray();
+        dd($siteSetting);
+
+    }
     
 }
