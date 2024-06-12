@@ -76,7 +76,7 @@ Route::get('site-meta',function(){
         unset($siteSettingData['created_at'], $siteSettingData['updated_at'], $siteSettingData['id'], $siteSettingData['privacy_policy_en'], $siteSettingData['privacy_policy_mm']);
         $siteSettingData['privacy_policy'] = $privacyPolicy;
 
-        return response()->json([$siteSettingData]);
+        return response()->json($siteSettingData);
     } else {
         return response()->json([], 404); // SiteSetting not found
     }
