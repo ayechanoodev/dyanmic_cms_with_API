@@ -23,7 +23,7 @@ class ProductSearchApiRequest extends FormRequest
     {
         return [
             'search_key'  => 'nullable|string|max:255',
-            'category_id' => 'nullable|integer|exists:main_categories,id',
+            'category_id' => 'integer|exists:main_categories,id|nullable',
         ];
     }
 

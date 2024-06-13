@@ -80,6 +80,18 @@ class SiteSettingController extends Controller
                     'action' => $siteSettingData['goodToKnow_action'],
                     'image' => $siteSettingData['goodToKnow_image'],
                 ],
+                'footer' => [
+                    'title' => [
+                        'en' => $siteSettingData['footer_title_en'],
+                        'mm' => $siteSettingData['footer_title_mm'] ?? $siteSettingData['footer_title_en'],
+                    ],
+                    'desc' => [
+                        'en' => $siteSettingData['footer_desc_en'],
+                        'mm' => $siteSettingData['footer_desc_mm'] ?? $siteSettingData['footer_desc_en'],
+                    ],
+                    'action' => $siteSettingData['footer_action'],
+                    'image' => $siteSettingData['footer_image'],
+                ],
             ];
 
             return response()->json($groupedData);
@@ -147,6 +159,19 @@ class SiteSettingController extends Controller
                     'mm' => $siteSettingData['us_second_contact_desc_mm'] ?? $siteSettingData['us_second_contact_desc_en'],
                 ],
                 'image' => $siteSettingData['us_second_contact_image'],
+            ],
+
+            'footer' => [
+                'title' => [
+                    'en' => $siteSettingData['us_footer_title_en'],
+                    'mm' => $siteSettingData['us_footer_title_mm'] ?? $siteSettingData['us_footer_title_en'],
+                ],
+                'desc' => [
+                    'en' => $siteSettingData['us_footer_desc_en'],
+                    'mm' => $siteSettingData['us_footer_desc_mm'] ?? $siteSettingData['us_footer_desc_en'],
+                ],
+                'action' => $siteSettingData['us_footer_action'],
+                'image' => $siteSettingData['us_footer_image'],
             ],
 
         ];

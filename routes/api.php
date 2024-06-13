@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\PositionController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\RequiredController;
 use App\Http\Controllers\Api\SiteSettingController;
+use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -67,6 +68,11 @@ Route::get('download-categories/{downloadCategory}', [DownloadCategoryController
 Route::get('site-meta', [SiteSettingController::class, 'siteMeta']);
 Route::get('support', [SiteSettingController::class, 'getSupport']);
 Route::get('about', [SiteSettingController::class, 'getAbout']);
+
+Route::get('site-setting',function () {
+    dd(SiteSetting::get()->toArray()[0]);
+});
+
 // Route::get('support', [SiteSettingController::class, 'siteMeta']);
 
 Route::fallback(fn () => 'Hm, why did you land here somehow?');

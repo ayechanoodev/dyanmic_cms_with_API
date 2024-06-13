@@ -15,8 +15,3 @@ use Illuminate\Support\Facades\Route;
 */
 //
 Route::get('/', fn () => redirect()->route('filament.admin.pages.dashboard'));
-
-Route::get('/test', function (): void {
-    $data = Enquiry::with(['interest', 'required', 'mainCategory', 'position'])->get();
-    dd($data->toArray());
-});
