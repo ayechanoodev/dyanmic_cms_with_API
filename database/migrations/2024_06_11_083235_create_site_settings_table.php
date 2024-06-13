@@ -45,6 +45,29 @@ return new class extends Migration
             $table->string('goodToKnow_action')->nullable()->default('');
             $table->string('goodToKnow_image')->nullable()->default('');
 
+            $table->string('us_banner_image')->nullable()->default('');
+            $table->string('us_title_en')->nullable()->default('');
+            $table->string('us_title_mm')->nullable()->default('');
+            $table->longText('us_desc_en')->nullable()->default('');
+            $table->longText('us_desc_mm')->nullable()->default('');
+            $table->json('us_mvv')->nullable();
+
+            $table->string('us_first_contact_title_en')->nullable()->default('');
+            $table->string('us_first_contact_title_mm')->nullable()->default('');
+            $table->string('us_first_contact_note_en')->nullable()->default('');
+            $table->string('us_first_contact_note_mm')->nullable()->default('');
+            $table->string('us_first_contact_desc_en')->nullable()->default('');
+            $table->string('us_first_contact_desc_mm')->nullable()->default('');
+            $table->string('us_first_contact_image')->nullable()->default(null);
+
+            $table->string('us_second_contact_title_en')->nullable()->default('');
+            $table->string('us_second_contact_title_mm')->nullable()->default('');
+            $table->string('us_second_contact_note_en')->nullable()->default('');
+            $table->string('us_second_contact_note_mm')->nullable()->default('');
+            $table->string('us_second_contact_desc_en')->nullable()->default('');
+            $table->string('us_second_contact_desc_mm')->nullable()->default('');
+            $table->string('us_second_contact_image')->nullable()->default(null);
+
             $table->timestamps();
         });
 

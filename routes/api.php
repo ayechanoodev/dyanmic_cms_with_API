@@ -10,10 +10,8 @@ use App\Http\Controllers\Api\PositionController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\RequiredController;
 use App\Http\Controllers\Api\SiteSettingController;
-use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -65,7 +63,6 @@ Route::post('download-categories', [DownloadCategoryController::class, 'index'])
 Route::get('download-categories/{downloadCategory}', [DownloadCategoryController::class, 'show']);
 // Route::post('download-brochures', [DownloadCategoryController::class, 'index']);
 //  ->only(['index']);
-
 
 Route::get('site-meta', [SiteSettingController::class, 'siteMeta']);
 Route::get('support', [SiteSettingController::class, 'getSupport']);

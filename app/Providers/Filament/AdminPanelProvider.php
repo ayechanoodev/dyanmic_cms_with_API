@@ -45,9 +45,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->userMenuItems([
                 MenuItem::make()
-                ->label(fn () => 'Setting')
-                ->icon('heroicon-o-cog-6-tooth')
-                ->url(fn () => url(Setting::getUrl()))
+                    ->label(fn () => 'Setting')
+                    ->icon('heroicon-o-cog-6-tooth')
+                    ->url(fn () => url(Setting::getUrl())),
             ])
             ->middleware([
                 EncryptCookies::class,

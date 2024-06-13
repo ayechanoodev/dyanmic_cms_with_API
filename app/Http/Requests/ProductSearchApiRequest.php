@@ -22,18 +22,17 @@ class ProductSearchApiRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'search_key' => 'nullable|string|max:255',
-            'category_id' => 'integer|exists:main_categories,id',
+            'search_key'  => 'nullable|string|max:255',
+            'category_id' => 'nullable|integer|exists:main_categories,id',
         ];
     }
-
 
     public function messages(): array
     {
         return [
-            'search_key.string' => 'The search key must be a string.',
+            'search_key.string'   => 'The search key must be a string.',
             'category_id.integer' => 'The category ID must be an integer.',
-            'category_id.exists' => 'The selected category ID is invalid.',
+            'category_id.exists'  => 'The selected category ID is invalid.',
         ];
     }
 }
