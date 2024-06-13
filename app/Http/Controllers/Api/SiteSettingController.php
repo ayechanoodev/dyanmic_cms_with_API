@@ -15,7 +15,6 @@ class SiteSettingController extends Controller
         $siteSetting = SiteSetting::select('phone', 'facebook', 'youtube', 'email', 'privacy_policy_en', 'privacy_policy_mm')->first();
 
         if ($siteSetting) {
-            // Remove unwanted keys and merge privacy_policy_en and privacy_policy_mm into privacy_policy
             $siteSettingData = $siteSetting->toArray();
             $privacyPolicy = [
                 'privacy_policy_en' => $siteSettingData['privacy_policy_en'],
@@ -46,10 +45,7 @@ class SiteSettingController extends Controller
                         'en' => $siteSettingData['banner_desc_en'],
                         'mm' => $siteSettingData['banner_desc_mm'] ?? $siteSettingData['banner_desc_en'],
                     ],
-                    'action' => [
-                        'en' => $siteSettingData['banner_action'],
-                        'mm' => $siteSettingData['banner_action'],
-                    ],
+                    'action' => $siteSettingData['banner_action'],
                 ],
                 'quote' => [
                     'title' => [
@@ -64,14 +60,8 @@ class SiteSettingController extends Controller
                         'en' => $siteSettingData['quote_desc_en'],
                         'mm' => $siteSettingData['quote_desc_mm'] ?? $siteSettingData['quote_desc_en'],
                     ],
-                    'action' => [
-                        'en' => $siteSettingData['quote_action'],
-                        'mm' => $siteSettingData['quote_action'],
-                    ],
-                    'image' => [
-                        'en' => $siteSettingData['quote_image'],
-                        'mm' => $siteSettingData['quote_image'],
-                    ],
+                    'action' => $siteSettingData['quote_action'],
+                    'image' => $siteSettingData['quote_image'],
                 ],
                 'goodToKnow' => [
                     'title' => [
@@ -86,14 +76,8 @@ class SiteSettingController extends Controller
                         'en' => $siteSettingData['goodToKnow_desc_en'],
                         'mm' => $siteSettingData['goodToKnow_desc_mm'] ?? $siteSettingData['goodToKnow_desc_en'],
                     ],
-                    'action' => [
-                        'en' => $siteSettingData['goodToKnow_action'],
-                        'mm' => $siteSettingData['goodToKnow_action'],
-                    ],
-                    'image' => [
-                        'en' => $siteSettingData['goodToKnow_image'],
-                        'mm' => $siteSettingData['goodToKnow_image'],
-                    ],
+                    'action' => $siteSettingData['goodToKnow_action'],
+                    'image' => $siteSettingData['goodToKnow_image'],
                 ],
             ];
 
@@ -121,10 +105,7 @@ class SiteSettingController extends Controller
                     'en' => $siteSettingData['us_desc_en'],
                     'mm' => $siteSettingData['us_desc_mm'] ?? $siteSettingData['us_desc_en'],
                 ],
-                'banner_image' => [
-                    'en' => $siteSettingData['us_banner_image'],
-                    'mm' => $siteSettingData['us_banner_image'],
-                ],
+                'banner_image' => $siteSettingData['us_banner_image'],
                 'mvv'           => $siteSettingData['us_mvv'],
                 'first_contact' => [
                     'title' => [
@@ -139,10 +120,7 @@ class SiteSettingController extends Controller
                         'en' => $siteSettingData['us_first_contact_desc_en'],
                         'mm' => $siteSettingData['us_first_contact_desc_mm'] ?? $siteSettingData['us_first_contact_desc_en'],
                     ],
-                    'image' => [
-                        'en' => $siteSettingData['us_first_contact_image'],
-                        'mm' => $siteSettingData['us_first_contact_image'],
-                    ],
+                    'image' => $siteSettingData['us_first_contact_image'],
                 ],
                 'second_contact' => [
                     'title' => [
@@ -157,10 +135,7 @@ class SiteSettingController extends Controller
                         'en' => $siteSettingData['us_second_contact_desc_en'],
                         'mm' => $siteSettingData['us_second_contact_desc_mm'] ?? $siteSettingData['us_second_contact_desc_en'],
                     ],
-                    'image' => [
-                        'en' => $siteSettingData['us_second_contact_image'],
-                        'mm' => $siteSettingData['us_second_contact_image'],
-                    ],
+                    'image' => $siteSettingData['us_second_contact_image'],
                 ],
             ],
 
