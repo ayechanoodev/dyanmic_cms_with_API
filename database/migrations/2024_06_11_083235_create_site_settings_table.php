@@ -28,6 +28,13 @@ return new class extends Migration
             $table->string('banner_action')->nullable()->default('');
             $table->string('banner_image')->nullable()->default('');
 
+            $table->string('footer_title_en')->nullable()->default('');
+            $table->string('footer_title_mm')->nullable()->default('');
+            $table->text('footer_desc_en')->nullable();
+            $table->text('footer_desc_mm')->nullable();
+            $table->string('footer_action')->nullable()->default('');
+            $table->string('footer_image')->nullable()->default('');
+
             // 'us_footer_title_en', 'us_footer_title_mm', 'us_footer_desc_en', 'us_footer_desc_mm', 'us_footer_image','us_footer_action',
 
             $table->string('quote_title_en')->nullable()->default('');
@@ -54,6 +61,13 @@ return new class extends Migration
             $table->longText('us_banner_desc_mm')->nullable()->default('');
             $table->string('us_banner_action')->nullable()->default('');
             $table->string('us_banner_image')->nullable()->default(false);
+
+            $table->string('us_footer_title_en')->nullable()->default('');
+            $table->string('us_footer_title_mm')->nullable()->default('');
+            $table->longText('us_footer_desc_en')->nullable()->default('');
+            $table->longText('us_footer_desc_mm')->nullable()->default('');
+            $table->string('us_footer_action')->nullable()->default('');
+            $table->string('us_footer_image')->nullable()->default(false);
 
             $table->string('us_title_en')->nullable()->default('');
             $table->string('us_title_mm')->nullable()->default('');
