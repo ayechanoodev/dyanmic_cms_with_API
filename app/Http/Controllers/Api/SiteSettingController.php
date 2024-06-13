@@ -46,6 +46,7 @@ class SiteSettingController extends Controller
                         'mm' => $siteSettingData['banner_desc_mm'] ?? $siteSettingData['banner_desc_en'],
                     ],
                     'action' => $siteSettingData['banner_action'],
+                    'image' => $siteSettingData['banner_image']
                 ],
                 'quote' => [
                     'title' => [
@@ -96,18 +97,28 @@ class SiteSettingController extends Controller
         $siteSettingData = $siteSetting->toArray();
 
         $aboutData = [
-            'about_us' => [
-                'title' => [
-                    'en' => $siteSettingData['us_title_en'],
-                    'mm' => $siteSettingData['us_title_mm'] ?? $siteSettingData['us_title_en'],
+            'title' => [
+                'en' => $siteSettingData['us_title_en'],
+                'mm' => $siteSettingData['us_title_mm'] ?? $siteSettingData['us_title_en'],
+            ],
+            'desc' => [
+                'en' => $siteSettingData['us_desc_en'],
+                'mm' => $siteSettingData['us_desc_mm'] ?? $siteSettingData['us_desc_en'],
+            ],
+            'mvv'=> $siteSettingData['us_mvv'],
+            'banner' => [
+                    'title' => [
+                        'en' => $siteSettingData['banner_title_en'],
+                        'mm' => $siteSettingData['banner_title_mm'] ?? $siteSettingData['banner_title_en'],
+                    ],
+                    'desc' => [
+                        'en' => $siteSettingData['banner_desc_en'],
+                        'mm' => $siteSettingData['banner_desc_mm'] ?? $siteSettingData['banner_desc_en'],
+                    ],
+                    'action' => $siteSettingData['banner_action'],
+                    'image' => $siteSettingData['us_banner_image']
                 ],
-                'desc' => [
-                    'en' => $siteSettingData['us_desc_en'],
-                    'mm' => $siteSettingData['us_desc_mm'] ?? $siteSettingData['us_desc_en'],
-                ],
-                'banner_image' => $siteSettingData['us_banner_image'],
-                'mvv'           => $siteSettingData['us_mvv'],
-                'first_contact' => [
+            'first_contact' => [
                     'title' => [
                         'en' => $siteSettingData['us_first_contact_title_en'],
                         'mm' => $siteSettingData['us_first_contact_title_mm'] ?? $siteSettingData['us_first_contact_title_en'],
@@ -122,21 +133,20 @@ class SiteSettingController extends Controller
                     ],
                     'image' => $siteSettingData['us_first_contact_image'],
                 ],
-                'second_contact' => [
-                    'title' => [
-                        'en' => $siteSettingData['us_second_contact_title_en'],
-                        'mm' => $siteSettingData['us_second_contact_title_mm'] ?? $siteSettingData['us_second_contact_title_en'],
-                    ],
-                    'note' => [
-                        'en' => $siteSettingData['us_second_contact_note_en'],
-                        'mm' => $siteSettingData['us_second_contact_note_mm'] ?? $siteSettingData['us_second_contact_note_en'],
-                    ],
-                    'desc' => [
-                        'en' => $siteSettingData['us_second_contact_desc_en'],
-                        'mm' => $siteSettingData['us_second_contact_desc_mm'] ?? $siteSettingData['us_second_contact_desc_en'],
-                    ],
-                    'image' => $siteSettingData['us_second_contact_image'],
+            'second_contact' => [
+                'title' => [
+                    'en' => $siteSettingData['us_second_contact_title_en'],
+                    'mm' => $siteSettingData['us_second_contact_title_mm'] ?? $siteSettingData['us_second_contact_title_en'],
                 ],
+                'note' => [
+                    'en' => $siteSettingData['us_second_contact_note_en'],
+                    'mm' => $siteSettingData['us_second_contact_note_mm'] ?? $siteSettingData['us_second_contact_note_en'],
+                ],
+                'desc' => [
+                    'en' => $siteSettingData['us_second_contact_desc_en'],
+                    'mm' => $siteSettingData['us_second_contact_desc_mm'] ?? $siteSettingData['us_second_contact_desc_en'],
+                ],
+                'image' => $siteSettingData['us_second_contact_image'],
             ],
 
         ];

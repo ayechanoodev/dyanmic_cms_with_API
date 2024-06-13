@@ -53,7 +53,6 @@ class BaseController extends Controller
             'total_pages'   => $results->lastPage(),
             'can_load_more' => $results->total() === 0 || $page >= $results->total() ? false : true,
             'data'          => $data,
-
         ], 200);
     }
 

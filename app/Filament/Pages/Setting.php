@@ -47,6 +47,8 @@ class Setting extends Page implements HasForms
                 'banner_desc_en'  => $siteSetting['banner_desc_en'],
                 'banner_desc_mm'  => $siteSetting['banner_desc_mm'],
                 'banner_action'   => $siteSetting['banner_action'],
+                'banner_image'    => $siteSetting['banner_image'],
+
 
                 'quote_title_en'      => $siteSetting['quote_title_en'],
                 'quote_title_mm'      => $siteSetting['quote_title_mm'],
@@ -147,6 +149,7 @@ class Setting extends Page implements HasForms
                                 Section::make('Call to Actions')
                                     ->schema([
                                         TextInput::make('banner_action'),
+                                        FileUpload::make('banner_image'),
                                         FileUpload::make('quote_image'),
                                         FileUpload::make('goodToKnow_image'),
                                     ])->columnSpan(1),
@@ -271,6 +274,8 @@ class Setting extends Page implements HasForms
                 'banner_desc_en'  => $data['banner_desc_en'],
                 'banner_desc_mm'  => $data['banner_desc_mm'],
                 'banner_action'   => $data['banner_action'],
+                'banner_image'    => $data['banner_image'],
+
 
                 'quote_title_en'      => $data['quote_title_en'],
                 'quote_title_mm'      => $data['quote_title_mm'],
