@@ -12,7 +12,7 @@ use Filament\Tables\Table;
 
 class TypeResource extends Resource
 {
-    protected static ?string $navigationGroup = 'Site Settings';
+    protected static ?string $navigationGroup = 'Settings';
 
     protected static ?string $model = Type::class;
 

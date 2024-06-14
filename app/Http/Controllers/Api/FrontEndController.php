@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
+use App\Http\Requests\EnquirieCategoryApiRequest;
 use App\Http\Resources\MainCategoryresource;
 use App\Models\MainCategory;
 use App\Models\Type;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class FrontEndController extends Controller
+class FrontEndController extends BaseController
 {
     /**
      * Display a listing of types.
@@ -92,10 +92,10 @@ class FrontEndController extends Controller
     {
         try {
             $data = DB::select('
-  select main_categories.*,
-  (select count(distinct c1.id)
-   from main_categories as c1 where c1.parent_id = main_categories.id )
-   as ChildCount from main_categories');
+                select main_categories.*,
+                (select count(distinct c1.id)
+                from main_categories as c1 where c1.parent_id = main_categories.id )
+                as ChildCount from main_categories');
 
             $data = $this->recurse($data);
 
@@ -133,5 +133,23 @@ class FrontEndController extends Controller
         }
 
         return $ret;
+    }
+
+    public function getEnquirieCategory(EnquirieCategoryApiRequest $request)
+    {
+        $query = MainCategory::query()->wherehas('products');
+        if ($request->filled('search')) {
+            $search = $request->get('search');
+            foreach ($query->getModel()->getFillable() as $field) {
+                $query->orWhere($field, 'like', "%{$search}%");
+            }
+        }
+        $query->when(
+            isset($request->sort_by) && isset($request->sort_type),
+            fn ($q) => $q->orderBy($request->sort_by, $request->sort_type),
+            fn ($q) => $q->latest('created_at')
+        );
+
+        return $this->response_with_paganated($query, $request, 'App\Http\Resources\EnquirieCategoryListResource');
     }
 }

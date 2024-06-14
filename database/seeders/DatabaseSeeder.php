@@ -21,5 +21,8 @@ class DatabaseSeeder extends Seeder
             'email'    => 'admin@gmail.com',
             'password' => Hash::make('password'),
         ]);
+        \App\Models\SiteSetting::create([
+
+        ]);
     }
 }

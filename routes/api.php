@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\DownloadCategoryController;
 use App\Http\Controllers\Api\EnquiryController;
 use App\Http\Controllers\Api\FrontEndController;
 use App\Http\Controllers\Api\GoodToKnowController;
@@ -8,6 +9,8 @@ use App\Http\Controllers\Api\InterestController;
 use App\Http\Controllers\Api\PositionController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\RequiredController;
+use App\Http\Controllers\Api\SiteSettingController;
+use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -42,10 +45,13 @@ Route::get('/page', [\App\Http\Controllers\Api\PageController::class, 'getPage']
 Route::get('products_by_category_id', [ProductController::class, 'productsByCategoryId']);
 
 Route::get('product/{id}', [ProductController::class, 'detail']);
+Route::post('product', [ProductController::class, 'productSearch']);
 
 Route::get('nav-list', [FrontEndController::class, 'getNavlist']);
 
 //good to know list
+
+Route::get('/enquiries-categories', [FrontEndController::class, 'getEnquirieCategory']);
 
 Route::apiResource('good-to-knows', GoodToKnowController::class)->only(['index', 'show']);
 Route::apiResource('contacts', ContactController::class)->only(['index']);
@@ -53,5 +59,20 @@ Route::apiResource('interests', InterestController::class)->only(['index']);
 Route::apiResource('requireds', RequiredController::class)->only(['index']);
 Route::apiResource('positions', PositionController::class)->only(['index']);
 Route::apiResource('enquiries', EnquiryController::class)->only(['store']);
+
+Route::post('download-categories', [DownloadCategoryController::class, 'index']);
+Route::get('download-categories/{downloadCategory}', [DownloadCategoryController::class, 'show']);
+// Route::post('download-brochures', [DownloadCategoryController::class, 'index']);
+//  ->only(['index']);
+
+Route::get('site-meta', [SiteSettingController::class, 'siteMeta']);
+Route::get('support', [SiteSettingController::class, 'getSupport']);
+Route::get('about', [SiteSettingController::class, 'getAbout']);
+
+Route::get('site-setting',function () {
+    dd(SiteSetting::get()->toArray()[0]);
+});
+
+// Route::get('support', [SiteSettingController::class, 'siteMeta']);
 
 Route::fallback(fn () => 'Hm, why did you land here somehow?');

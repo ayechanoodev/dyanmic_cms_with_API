@@ -14,13 +14,14 @@ return new class extends Migration
         Schema::create('enquiries', function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('interest_id')->nullable();
-            $table->text('interest_desc');
+            $table->text('interest_desc')->nullable()->default(null);
             $table->unsignedBigInteger('required_id')->nullable();
             $table->unsignedBigInteger('main_categorie_id')->nullable();
-            $table->text('detail');
+            $table->string('other')->nullable()->default(null);
+            $table->text('detail')->nullable()->default(null);
             $table->text('name');
             $table->unsignedBigInteger('position_id')->nullable();
-            $table->string('phone', 20);
+            $table->string('phone', 20)->nullable()->default(null);
             $table->string('email');
             $table->text('company_name');
             $table->string('attachment')->nullable();

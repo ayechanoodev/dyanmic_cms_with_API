@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\DownloadBrochureResource\Pages;
+use App\Models\DownloadBrochure;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+
+class DownloadBrochureResource extends Resource
+{
+    protected static ?string $model = DownloadBrochure::class;
+
+    protected static ?string $navigationGroup = 'Download Center';
+
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\TextInput::make('title_en')
+                    ->required()
+                    ->maxLength(255),
+                Forms\Components\TextInput::make('title_mm')
+                    ->maxLength(255),
+                Forms\Components\FileUpload::make('image')
+                    ->image(),
+                Forms\Components\FileUpload::make('download_file')
+                    ->directory('download_category')
+                // ->acceptedF  ileTypes(['application/pdf'])
+                ,
+                Forms\Components\Select::make('download_category_id')
+                    ->relationship(name: 'category', titleAttribute: 'title_en'),
+
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('title_en')
+                    ->searchable()
+                    ->limit(20),
+                Tables\Columns\TextColumn::make('title_mm')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\TextColumn::make('download_file')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('category.title_en')
+                    ->limit(20)
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->date()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->date()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index'  => Pages\ListDownloadBrochures::route('/'),
+            'create' => Pages\CreateDownloadBrochure::route('/create'),
+            'edit'   => Pages\EditDownloadBrochure::route('/{record}/edit'),
+        ];
+    }
+}
