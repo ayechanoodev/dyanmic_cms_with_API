@@ -11,27 +11,29 @@ return new class extends Migration
      */
     public function up(): void
     {
+
         Schema::table('pages', function (Blueprint $table) {
-            $table->unsignedBigInteger('link_one_id')->nullable();
-            $table->unsignedBigInteger('link_two_id')->nullable();
-            $table->unsignedBigInteger('link_three_id')->nullable();
-            $table->unsignedBigInteger('link_four_id')->nullable();
-            $table->unsignedBigInteger('link_five_id')->nullable();
-            $table->foreign('link_one_id')
-                    ->on('link_complications')
-                    ->references('id');
-            $table->foreign('link_two_id')
-                ->on('link_complications')
-                ->references('id');
-            $table->foreign('link_three_id')
-                ->on('link_complications')
-                ->references('id');
-            $table->foreign('link_four_id')
-                ->on('link_complications')
-                ->references('id');
-            $table->foreign('link_five_id')
-                ->on('link_complications')
-                ->references('id');
+            if(Schema::hasColumn('pages', 'link_one_id')){
+                $table->dropForeign(['link_one_id']);
+                $table->dropColumn('link_one_id');
+            }
+            if(Schema::hasColumn('pages', 'link_two_id')){
+                $table->dropForeign(['link_two_id']);
+                $table->dropColumn('link_two_id');
+            }
+            if(Schema::hasColumn('pages', 'link_three_id')){
+                $table->dropForeign(['link_three_id']);
+                $table->dropColumn('link_three_id');
+            }
+            if(Schema::hasColumn('pages', 'link_four_id')){
+                $table->dropForeign(['link_four_id']);
+                $table->dropColumn('link_four_id');
+            }
+            if(Schema::hasColumn('pages', 'link_five_id')){
+                $table->dropForeign(['link_five_id']);
+                $table->dropColumn('link_five_id');
+            }
+
 
         });
     }

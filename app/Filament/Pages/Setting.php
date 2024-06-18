@@ -2,21 +2,37 @@
 
 namespace App\Filament\Pages;
 
+use App\Forms\Components\FooterVerticalCard;
+use App\Models\Banner;
+use App\Models\Bannerdetail;
+use App\Models\Footer;
+use App\Models\Footerdetail;
+use App\Models\GoodToKnow;
+use App\Models\HomePage;
+use App\Models\LinkComplication;
+use App\Models\MainCategory;
 use App\Models\SiteSetting;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Tabs;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Exceptions\Halt;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class Setting extends Page implements HasForms
 {
@@ -33,64 +49,212 @@ class Setting extends Page implements HasForms
     public function mount(): void
     {
         $siteSetting = SiteSetting::first();
-        if ($siteSetting) {
-            $this->form->fill([
-                'phone'             => $siteSetting->phone,
-                'facebook'          => $siteSetting->facebook,
-                'youtube'           => $siteSetting->youtube,
-                'email'             => $siteSetting->email,
-                'privacy_policy_en' => $siteSetting->privacy_policy_en,
-                'privacy_policy_mm' => $siteSetting->privacy_policy_mm,
+        $homepage = HomePage::with('banner')->first();
+        $homeattr['home'] =['banners' => [],
+            'video'=> [],
+            'page' => [],
+            'img' => [],
+            'blog' => [],
+            'prj' => [],
+        ];
 
-                'banner_title_en' => $siteSetting['banner_title_en'],
-                'banner_title_mm' => $siteSetting['banner_title_mm'],
-                'banner_desc_en'  => $siteSetting['banner_desc_en'],
-                'banner_desc_mm'  => $siteSetting['banner_desc_mm'],
-                'banner_action'   => $siteSetting['banner_action'],
-                'banner_image'    => $siteSetting['banner_image'],
+        if($homepage){
+
+            if($homepage->banner){
+                $homeBanners = $homepage->banner->details;
+            }else{
+                $homeBanners = [];
+            }
 
 
-                'quote_title_en'      => $siteSetting['quote_title_en'],
-                'quote_title_mm'      => $siteSetting['quote_title_mm'],
-                'quote_short_desc_en' => $siteSetting['quote_short_desc_en'],
-                'quote_short_desc_mm' => $siteSetting['quote_short_desc_mm'],
-                'quote_desc_en'       => $siteSetting['quote_desc_en'],
-                'quote_desc_mm'       => $siteSetting['quote_desc_mm'],
-                'quote_action'        => $siteSetting['quote_action'],
-                'quote_image'         => $siteSetting['quote_image'],
 
-                'goodToKnow_title_en'      => $siteSetting['goodToKnow_title_en'],
-                'goodToKnow_title_mm'      => $siteSetting['goodToKnow_title_mm'],
-                'goodToKnow_short_desc_en' => $siteSetting['goodToKnow_short_desc_en'],
-                'goodToKnow_short_desc_mm' => $siteSetting['goodToKnow_short_desc_mm'],
-                'goodToKnow_desc_en'       => $siteSetting['goodToKnow_desc_en'],
-                'goodToKnow_desc_mm'       => $siteSetting['goodToKnow_desc_mm'],
-                'goodToKnow_action'        => $siteSetting['goodToKnow_action'],
-                'goodToKnow_image'         => $siteSetting['goodToKnow_image'],
+            foreach($homeBanners as $k => $hb){
+                $k +=1;
 
-                'us_banner_image' => $siteSetting['us_banner_image'],
-                'us_title_en'     => $siteSetting['us_title_en'],
-                'us_desc_en'      => $siteSetting['us_desc_en'],
-                'us_title_mm'     => $siteSetting['us_title_mm'],
-                'us_desc_mm'      => $siteSetting['us_desc_mm'],
-                'us_mvv'          => $siteSetting['us_mvv'], //need
+                $item = [
+                    'title_en' => $hb->title_en,
+                    'title_mm' => $hb->title_mm,
+                    'desc_en'  => $hb->desc_en,
+                    'desc_mm'  => $hb->desc_mm,
+                    'image'    => $hb->image,
+                    'old_id'    => $hb->id,
+                    'action' => [
+                        'status' => $hb->action_exist,
+                        'title_en' => $hb->action_en,
+                        'title_mm' => $hb->action_mm,
+                        'link' => $hb->slug,
+                    ]
+                ];
+                $homeattr['home']['banners'][$k] = $item;
+            }
 
-                'us_first_contact_title_en' => $siteSetting['us_first_contact_title_en'],
-                'us_first_contact_title_mm' => $siteSetting['us_first_contact_title_mm'],
-                'us_first_contact_note_en'  => $siteSetting['us_first_contact_note_en'],
-                'us_first_contact_note_mm'  => $siteSetting['us_first_contact_note_mm'],
-                'us_first_contact_desc_en'  => $siteSetting['us_first_contact_desc_en'],
-                'us_first_contact_desc_mm'  => $siteSetting['us_first_contact_desc_mm'],
-                'us_first_contact_image'    => $siteSetting['us_first_contact_image'],
 
-                'us_second_contact_title_en' => $siteSetting['us_second_contact_title_en'],
-                'us_second_contact_title_mm' => $siteSetting['us_second_contact_title_mm'],
-                'us_second_contact_note_en'  => $siteSetting['us_second_contact_note_en'],
-                'us_second_contact_note_mm'  => $siteSetting['us_second_contact_note_mm'],
-                'us_second_contact_desc_en'  => $siteSetting['us_second_contact_desc_en'],
-                'us_second_contact_desc_mm'  => $siteSetting['us_second_contact_desc_mm'],
-                'us_second_contact_image'    => $siteSetting['us_second_contact_image'],
-            ]);
+//        refilling  video
+            $link_edit = [];
+            $link_edit['link'] = $homepage->video_link;
+            $link_edit['main_title_en'] = $homepage->video_main_title_en;
+            $link_edit['main_title_mm'] = $homepage->video_main_title_mm;
+            $link_edit['full_desc_en'] = $homepage->video_full_desc_en;
+            $link_edit['full_desc_mm'] = $homepage->video_full_desc_mm;
+
+            if($homepage->videoLink){
+                $vLink = $homepage->videoLink;
+                $link_edit['action'] =[
+                    'status' => true,
+                    'title_en' => $vLink->title_en,
+                    'title_mm' => $vLink->title_mm,
+                    'link' => $vLink->value,
+                ];
+            }else{
+                $link_edit['action'] =[
+                    'status' => false
+                ];
+
+            }
+
+            $homeattr['home']['video'] = $link_edit;
+
+            //main page section
+            $home_page_setting = [
+                'main_title_en' => $homepage->main_title_en,
+                'main_title_mm' => $homepage->main_title_mm,
+                'desc_en' => $homepage->page_desc_en,
+                'desc_mm' => $homepage->page_desc_mm,
+            ];
+
+
+
+            if($homepage->mainSecLink){
+                $vLink = $homepage->mainSecLink;
+                $home_page_setting['action'] =[
+                    'status' => true,
+                    'title_en' => $vLink->title_en,
+                    'title_mm' => $vLink->title_mm,
+                    'link' => $vLink->value,
+                ];
+            }else{
+                $home_page_setting['action'] =[
+                    'status' => false
+                ];
+
+            }
+
+            $homeattr['home']['page'] = $home_page_setting;
+
+//        for middle homepage setting
+
+            $home_img_setting = [
+                'image' => $homepage->m_img,
+
+            ];
+
+
+
+
+            if($homepage->imgLink){
+                $vLink = $homepage->imgLink;
+                $home_img_setting['action'] =[
+                    'status' => true,
+                    'title_en' => $vLink->title_en,
+                    'title_mm' => $vLink->title_mm,
+                    'link' => $vLink->value,
+                ];
+            }else{
+                $home_img_setting['action'] =[
+                    'status' => false
+                ];
+
+            }
+
+            $homeattr['home']['img'] = $home_img_setting;
+
+//        for blog refilling
+
+
+            $blog_list = GoodToKnow::whereIn('id',json_decode($homepage->good_to_knows))->pluck('id')->toArray();
+            $homeattr['home']['blog']['selected_value'] = $blog_list;
+
+
+//        for project ref
+            $prj_ref_list = MainCategory::whereIn('id',json_decode($homepage->prj_ref))->pluck('id')->toArray();
+            $homeattr['home']['prj_ref']['selected_value'] = $prj_ref_list;
+            $homeattr['home']['prj_ref']['prj_ref_title_en'] = $homepage->prj_ref_title_en;
+            $homeattr['home']['prj_ref']['prj_ref_title_en'] = $homepage->prj_ref_title_mm;
+            $homeattr['home']['prj_ref']['prj_ref_title_en'] = $homepage->prj_ref_desc_en;
+            $homeattr['home']['prj_ref']['prj_ref_title_en'] = $homepage->prj_ref_desc_en;
+            $homeattr['home']['footer']['selected_id'] = $homepage->footer_id;
+
+
+
+        }
+
+
+        $refill = [
+            'phone'             => $siteSetting->phone,
+            'facebook'          => $siteSetting->facebook,
+            'youtube'           => $siteSetting->youtube,
+            'email'             => $siteSetting->email,
+            'privacy_policy_en' => $siteSetting->privacy_policy_en,
+            'privacy_policy_mm' => $siteSetting->privacy_policy_mm,
+
+            'banner_title_en' => $siteSetting['banner_title_en'],
+            'banner_title_mm' => $siteSetting['banner_title_mm'],
+            'banner_desc_en'  => $siteSetting['banner_desc_en'],
+            'banner_desc_mm'  => $siteSetting['banner_desc_mm'],
+            'banner_action'   => $siteSetting['banner_action'],
+            'banner_image'    => $siteSetting['banner_image'],
+
+
+            'quote_title_en'      => $siteSetting['quote_title_en'],
+            'quote_title_mm'      => $siteSetting['quote_title_mm'],
+            'quote_short_desc_en' => $siteSetting['quote_short_desc_en'],
+            'quote_short_desc_mm' => $siteSetting['quote_short_desc_mm'],
+            'quote_desc_en'       => $siteSetting['quote_desc_en'],
+            'quote_desc_mm'       => $siteSetting['quote_desc_mm'],
+            'quote_action'        => $siteSetting['quote_action'],
+            'quote_image'         => $siteSetting['quote_image'],
+
+            'goodToKnow_title_en'      => $siteSetting['goodToKnow_title_en'],
+            'goodToKnow_title_mm'      => $siteSetting['goodToKnow_title_mm'],
+            'goodToKnow_short_desc_en' => $siteSetting['goodToKnow_short_desc_en'],
+            'goodToKnow_short_desc_mm' => $siteSetting['goodToKnow_short_desc_mm'],
+            'goodToKnow_desc_en'       => $siteSetting['goodToKnow_desc_en'],
+            'goodToKnow_desc_mm'       => $siteSetting['goodToKnow_desc_mm'],
+            'goodToKnow_action'        => $siteSetting['goodToKnow_action'],
+            'goodToKnow_image'         => $siteSetting['goodToKnow_image'],
+
+            'us_banner_image' => $siteSetting['us_banner_image'],
+            'us_title_en'     => $siteSetting['us_title_en'],
+            'us_desc_en'      => $siteSetting['us_desc_en'],
+            'us_title_mm'     => $siteSetting['us_title_mm'],
+            'us_desc_mm'      => $siteSetting['us_desc_mm'],
+            'us_mvv'          => $siteSetting['us_mvv'], //need
+
+            'us_first_contact_title_en' => $siteSetting['us_first_contact_title_en'],
+            'us_first_contact_title_mm' => $siteSetting['us_first_contact_title_mm'],
+            'us_first_contact_note_en'  => $siteSetting['us_first_contact_note_en'],
+            'us_first_contact_note_mm'  => $siteSetting['us_first_contact_note_mm'],
+            'us_first_contact_desc_en'  => $siteSetting['us_first_contact_desc_en'],
+            'us_first_contact_desc_mm'  => $siteSetting['us_first_contact_desc_mm'],
+            'us_first_contact_image'    => $siteSetting['us_first_contact_image'],
+
+            'us_second_contact_title_en' => $siteSetting['us_second_contact_title_en'],
+            'us_second_contact_title_mm' => $siteSetting['us_second_contact_title_mm'],
+            'us_second_contact_note_en'  => $siteSetting['us_second_contact_note_en'],
+            'us_second_contact_note_mm'  => $siteSetting['us_second_contact_note_mm'],
+            'us_second_contact_desc_en'  => $siteSetting['us_second_contact_desc_en'],
+            'us_second_contact_desc_mm'  => $siteSetting['us_second_contact_desc_mm'],
+            'us_second_contact_image'    => $siteSetting['us_second_contact_image'],
+
+        ];
+
+        $data = array_merge($refill,$homeattr);
+
+//        dd($data);
+
+
+        if ($siteSetting && $homepage) {
+            $this->form->fill($data);
         }
     }
 
@@ -101,17 +265,212 @@ class Setting extends Page implements HasForms
 
                 Tabs::make('Settings')
                     ->tabs([
-                        Tabs\Tab::make('Gernal')
+
+                        Tabs\Tab::make('Home Page')
                             ->schema([
-                                TextInput::make('phone')
-                                    ->tel(),
-                                TextInput::make('facebook')
-                                    ->url(),
-                                TextInput::make('youtube')
-                                    ->url(),
-                                TextInput::make('email')
-                                    ->email(),
+
+                                Section::make("Step1 : Banners")
+                                    ->schema(function () {
+                                        $i = 1;
+                                        $menu = [];
+                                        while ($i !== 5) {
+                                            $item = Section::make('Banner Upload ('.$i.')')
+                                                ->collapsed()
+                                                ->schema([
+                                                    TextInput::make("home.banners.{$i}.title_en"),
+                                                    TextInput::make("home.banners.{$i}.title_mm"),
+                                                    TextInput::make("home.banners.{$i}.desc_en"),
+                                                    TextInput::make("home.banners.{$i}.desc_mm"),
+                                                    TextInput::make("home.banners.{$i}.old_id")->hidden(),
+                                                    FileUpload::make("home.banners.{$i}.image")
+                                                        ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                                            return (string) str($file->getClientOriginalName())->prepend(date('Y-m-d').'-'.strtotime(date('H:i:s')).'_banner-');
+                                                        }),
+                                                    Checkbox::make("home.banners.{$i}.action.status")->label('Add Action Button')->live(),
+
+                                                    Fieldset::make()->label('Action Setting')->schema([
+                                                        TextInput::make("home.banners.{$i}.action.title_en")->label('Action Text in EN'),
+                                                        TextInput::make("home.banners.{$i}.action.title_mm")->label('Action Text in MM'),
+                                                        TextInput::make("home.banners.{$i}.action.link")->label('Enter action link!')->columnSpanFull(),
+                                                    ])->visible(fn (Get $get) => $get("home.banners.{$i}.action.status")),
+
+                                                ])->columns(2);
+                                            $menu[] = $item;
+                                            $i++;
+                                        }
+                                        return $menu;
+                                    })->columns([
+                                        'sm' => 2,
+                                        'xl' => 2,
+                                        '2xl' => 2,
+                                    ]),
+
+
+                                Section::make('Step2 : Video Section ')
+                                    ->collapsible()
+                                    ->collapsed()
+                                    ->schema([
+                                        TextInput::make('home.video.link')->label('Paste Youtube link here'),
+                                        TextInput::make('home.video.main_title_en')->label('Title in EN'),
+                                        TextInput::make('home.video.main_title_mm')->label('Title in MM'),
+
+                                        Textarea::make('home.video.full_desc_en')->label('Enter Full Description in EN'),
+                                        Textarea::make('home.video.full_desc_mm')->label('Enter Full Description in MM'),
+
+                                        Checkbox::make('home.video.action.status')->label('Add Action Link')->live(),
+
+//                                            adding action link with field set for link two
+                                        Fieldset::make()->label('Setting')->schema([
+                                            TextInput::make('home.video.action.title_en')->label('Action Text in EN'),
+                                            TextInput::make('home.video.action.title_mm')->label('Action Text in MM'),
+                                            TextInput::make('home.video.action.link')->label('Enter action link!')->columnSpanFull(),
+                                        ])->visible(fn (Get $get) => $get('home.video.action.status')),
+
+
+                                    ])->columns([
+                                        'sm' => 2,
+                                        'xl' => 2,
+                                        '2xl' => 2,
+                                    ]),
+
+                                Section::make('Step3 : Main Section ')
+                                    ->collapsible()
+                                    ->collapsed()
+                                    ->schema([
+                                        TextInput::make('home.page.main_title_en'),
+                                        TextInput::make('home.page.main_title_mm'),
+                                        Textarea::make('home.page.desc_en')
+                                            ->columnSpanFull(),
+                                        Textarea::make('home.page.desc_mm')->columnSpanFull(),
+                                        Checkbox::make('home.page.action.status')->label('Add Action Link')->live(),
+                                        Fieldset::make()->label('Setting')->schema([
+                                            TextInput::make('home.page.action.title_en')->label('Action Text in EN'),
+                                            TextInput::make('home.page.action.title_mm')->label('Action Text in MM'),
+                                            TextInput::make('home.page.action.link')->label('Enter action link!')->columnSpanFull(),
+                                        ])->visible(fn (Get $get) => $get('home.page.action.status')),
+
+                                    ])->columns([
+                                        'sm' => 2,
+                                        'xl' => 2,
+                                        '2xl' => 2,
+                                    ]),
+
+                                Section::make('Step4 :Image Section ')
+                                    ->collapsible()
+                                    ->collapsed()
+                                    ->schema([
+                                        FileUpload::make('home.img.image')
+                                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                                return (string) str($file->getClientOriginalName())->prepend('homepage-banner-');
+                                            }),
+                                        Checkbox::make('home.img.action.status')->label('Add Action Link')->live(),
+//                                            adding action link with field set for link two
+                                        Fieldset::make()->label('Setting')->schema([
+                                            TextInput::make('home.img.action.title_en')->label('Action Text in EN'),
+                                            TextInput::make('home.img.action.title_mm')->label('Action Text in MM'),
+                                            TextInput::make('home.img.action.link')->label('Enter action link!')->columnSpanFull(),
+                                        ])->visible(fn (Get $get) => $get('home.img.action.status')),
+
+
+                                    ])->columns([
+                                        'sm' => 2,
+                                        'xl' => 2,
+                                        '2xl' => 2,
+                                    ]),
+
+
+                                Section::make('Step5 :Good To Know')
+                                    ->collapsible()
+                                    ->collapsed()
+                                    ->schema([
+                                        Select::make('home.blog.selected_value')
+                                            ->multiple()
+                                            ->options(function (){
+                                                return GoodToKnow::orderBy('id','desc')->get()->pluck('cover_title_en', 'id');
+                                            })->maxItems(3)->columnSpanFull(),
+//                                        Checkbox::make('home.blog.action.status')->label('Add Action Link')->live(),
+////                                            adding action link with field set for link three
+//                                        Fieldset::make()->label('Setting')->schema([
+//                                            TextInput::make('home.blog.action.title_en')->label('Action Text in EN'),
+//                                            TextInput::make('home.blog.action.title_mm')->label('Action Text in MM'),
+//                                            TextInput::make('home.blog.action.link')->label('Paste Link here!')->columnSpanFull(),
+//                                        ])->visible(fn (Get $get) => $get('home.blog.action.status')),
+
+
+                                    ])->columns([
+                                        'sm' => 2,
+                                        'xl' => 2,
+                                        '2xl' => 2,
+                                    ]),
+
+                                Section::make('Step6: Project Reference ')
+                                    ->collapsible()
+                                    ->collapsed()
+                                    ->schema([
+                                        Select::make('home.prj_ref.selected_value')
+                                            ->multiple()
+                                            ->options(function (){
+                                                return MainCategory::whereHas('parent', function($q){
+                                                    $q->whereHas('type',function($query){
+                                                        $query->where('name', 'Project Reference');
+                                                    });})
+                                                    ->orderBy('id','desc')->get()->pluck('name', 'id');
+                                            })->maxItems(3),
+                                        TextInput::make('home.prj_ref.title_en'),
+                                        TextInput::make('home.prj_ref.title_mm'),
+                                        TextInput::make('home.prj_ref.desc_en'),
+                                        TextInput::make('home.prj_ref.desc_mm'),
+
+//                                        Checkbox::make('home.prj.action.status')->label('Add Action Link')->live(),
+////                                            adding action link with field set for link three
+//                                        Fieldset::make()->label('Setting')->schema([
+//                                            TextInput::make('home.prj.action.title_en')->label('Action Text in EN'),
+//                                            TextInput::make('home.prj.action.title_mm')->label('Action Text in MM'),
+//                                            TextInput::make('home.prj.action.link')->label('Paste Link here!')->columnSpanFull(),
+//                                        ])->visible(fn (Get $get) => $get('home.prj.action.status')),
+
+
+                                    ])->columns([
+                                        'sm' => 2,
+                                        'xl' => 2,
+                                        '2xl' => 2,
+                                    ]),
+
+                                Section::make('Step7: Footer')
+                                    ->collapsed()
+                                    ->collapsible()
+                                    ->schema([
+                                        Select::make('home.footer.selected_id')
+                                            ->label('Select Footer')
+                                            ->hiddenLabel()
+                                            ->options(Footer::get()->pluck('title', 'id'))
+                                            ->live()
+                                            ->columnSpanFull(),
+
+                                        FooterVerticalCard::make('')
+                                            ->items(function (Get $get) {
+                                                $footer_id = $get('footer_id');
+
+                                                if (is_null($footer_id)) {
+                                                    return;
+                                                }
+
+                                                return Footerdetail::where('footer_id', $footer_id)->get()->map(function ($record) {
+                                                    return [
+                                                        'title'             => $record->title,
+                                                        'image'             => $record->image,
+                                                        'desc'              => $record->desc,
+                                                        'action_link_exist' => $record->action_link_exist,
+                                                        'acton_link_type'   => $record->action_link_type,
+                                                        'slug'              => $record->action_link,
+                                                    ];
+                                                });
+                                            })->columnSpanFull(),
+                                    ])->columns(3),
+
+
                             ]),
+
                         Tabs\Tab::make('Contact Us')
                             ->schema([
                                 Section::make()
@@ -258,16 +617,20 @@ class Setting extends Page implements HasForms
 
     public function save()
     {
+
         try {
             $data = $this->form->getState();
+
+
+
             $existingSettings = SiteSetting::firstOrNew(['id' => 1]);
             $attributes = [
-                'phone'             => $data['phone'],
-                'facebook'          => $data['facebook'],
-                'youtube'           => $data['youtube'],
-                'email'             => $data['email'],
-                'privacy_policy_en' => $data['privacy_policy_en'],
-                'privacy_policy_mm' => $data['privacy_policy_mm'],
+                'phone'             => $data['phone'] ?? null,
+                'facebook'          => $data['facebook']?? null,
+                'youtube'           => $data['youtube']?? null,
+                'email'             => $data['email']?? null,
+                'privacy_policy_en' => $data['privacy_policy_en']?? null,
+                'privacy_policy_mm' => $data['privacy_policy_mm']?? null,
 
                 'banner_title_en' => $data['banner_title_en'],
                 'banner_title_mm' => $data['banner_title_mm'],
@@ -317,6 +680,9 @@ class Setting extends Page implements HasForms
             ];
             $attributes = array_merge($existingSettings->toArray(), $attributes);
 
+            $homeAttr = $data['home'];
+            $this->updateHome($homeAttr);
+
             SiteSetting::updateOrCreate(['id' => 1], $attributes);
         } catch (Halt $exception) {
             return $exception;
@@ -327,6 +693,207 @@ class Setting extends Page implements HasForms
             ->title(__('filament-panels::resources/pages/edit-record.notifications.saved.title'))
             ->send();
     }
+
+    public  function updateHome($inputs){
+
+
+
+        $homepage = HomePage::first();
+        //for banner saving
+        if($homepage->banner){
+            $banner = $homepage->banner;
+
+        }else{
+
+            $banner = Banner::create([
+                'name' => 'DKSH Home Page',
+                'home_page_id' => $homepage->id,
+                'default_page' => true
+            ]);
+
+        }
+
+
+
+        if(array_key_exists('banners', $inputs) ){
+            foreach($inputs['banners'] as $item){
+
+                if(!is_null($item['old_id'])){
+                    $bd = Bannerdetail::find($item['old_id']);
+
+                    if($bd->image && $bd->image != $item['image']){
+                        if ( Storage::exists('public/'.$bd->image)) {
+                               Storage::delete('public/'.$bd->image);
+                            }
+                    }
+
+                    $temp_arr = [
+                        'banner_id' => $banner->id,
+                        'title_mm'  => $item['title_mm'],
+                        'title_en'  => $item['title_en'],
+                        'desc_en'   => $item['desc_en'],
+                        'desc_mm'   => $item['desc_mm'],
+                        'image'     => $item['image'],
+                    ];
+
+                    if($item['action']['status'] == true){
+                        $temp_arr['action_exist'] = true;
+                        $temp_arr['action_en'] = $item['action']['title_en'];
+                        $temp_arr['action_mm'] = $item['action']['title_mm'];
+                        $temp_arr['is_external'] = true;
+                        $temp_arr['slug'] = $item['action']['link'];
+                    }
+                    $bd->update($temp_arr);
+                }
+
+            }
+        }
+
+//        for video section
+        if(array_key_exists('video', $inputs)){
+            $video = $inputs['video'];
+
+            $homepage->video_link = $video['link'];
+            $homepage->video_main_title_en = $video['main_title_en'];
+            $homepage->video_main_title_mm = $video['main_title_mm'];
+            $homepage->video_full_desc_en = $video['full_desc_en'];
+            $homepage->video_full_desc_mm = $video['full_desc_mm'];
+            $homepage->video_full_desc_mm = $video['full_desc_mm'];
+
+            if(array_key_exists('action', $video) &&
+                array_key_exists('status',$video['action']))
+            {
+                $homepage->video_action_status = $video['action']['status'];
+
+//            for link creating
+                if($video['action']['status'] == true){
+                    $this->linkCreate($video, $homepage, 'App\Models\HomePage', 2);
+                }
+            }
+
+
+        }
+
+
+//            update main page setting
+
+        if(array_key_exists('page', $inputs)){
+            $p_setting = $inputs['page'];
+            $homepage->main_title_en = $p_setting['main_title_en'];
+            $homepage->main_title_mm = $p_setting['main_title_mm'];
+            $homepage->page_desc_en = $p_setting['desc_en'];
+            $homepage->page_desc_mm = $p_setting['desc_mm'];
+
+
+            if(array_key_exists('action', $p_setting) &&
+                array_key_exists('status',$p_setting['action']))
+            {
+                $homepage->page_action_status = $p_setting['action']['status'];
+
+//            for link creating
+                if($p_setting['action']['status'] == true){
+                    $this->linkCreate($p_setting, $homepage, 'App\Models\HomePage', config('helper.link_grade.main_sec'));
+                }
+            }
+        }
+
+//        for image uploading
+
+        if(array_key_exists('img', $inputs)){
+
+            $img_setting = $inputs['img'];
+
+
+
+            $homepage->m_img = $img_setting['image'];
+
+
+//            dd($img_setting);
+
+
+            if(array_key_exists('action', $img_setting) &&
+                array_key_exists('status',$img_setting['action']))
+            {
+                $homepage->m_img_action_status = $img_setting['action']['status'];
+
+//            for link creating
+                if($img_setting['action']['status'] == true){
+
+                    $this->linkCreate($img_setting, $homepage, 'App\Models\HomePage', config('helper.link_grade.img_sec'));
+                }
+            }
+        }
+
+//        for good to know (blog)
+
+
+
+        if(array_key_exists('blog', $inputs)){
+
+            $blog_setting = $inputs['blog'];
+
+            $homepage->good_to_knows = json_encode($blog_setting['selected_value']);
+
+//            dd($img_setting);
+
+
+        }
+
+
+//        for project ref
+
+        if(array_key_exists('blog', $inputs)){
+
+            $prj_setting = $inputs['prj_ref'];
+
+            $homepage->prj_ref = json_encode($prj_setting['selected_value']);
+            $homepage->prj_ref_title_en = json_encode($prj_setting['title_en']);
+            $homepage->prj_ref_title_mm = json_encode($prj_setting['title_mm']);
+            $homepage->prj_ref_desc_en = json_encode($prj_setting['desc_en']);
+            $homepage->prj_ref_desc_mm = json_encode($prj_setting['desc_mm']);
+
+
+//            dd($img_setting);
+
+
+        }
+
+//        home footer
+
+        if(array_key_exists('footer', $inputs)){
+
+           $homepage->footer_id = $inputs['footer']['selected_id'];
+
+
+        }
+
+
+        $homepage->save();
+
+
+        $homepage->refresh();
+
+
+
+
+
+        return true;
+    }
+
+    public  function linkCreate($video, $homepage, $model_type, $grade){
+        $link = $video['action'];
+
+        $homepage->videoLink()->updateOrCreate(['model_id' => $homepage->id,'model_type' => $model_type,'grade' => $grade], [
+            'title_en' => $link['title_en'],
+            'title_mm' => $link['title_mm'],
+            'is_internal' => false ,
+            'value' => $link['link'],
+            'action_type' => 1
+        ]);
+
+        return true;
+    }
+
 
     protected function getFormActions(): array
     {

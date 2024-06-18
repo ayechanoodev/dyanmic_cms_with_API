@@ -22,6 +22,11 @@ class MainCategory extends Model
         return $this->hasOne(MainCategory::class, 'id', 'parent_id');
     }
 
+    public function type()
+    {
+        return $this->belongsTo(Type::class, 'type_id', 'id');
+    }
+
     public function setisChildAttribute()
     {
         if (is_null($this->parent_id)) {
