@@ -36,10 +36,10 @@ class EditPage extends EditRecord
                 'desc_en'  => $banner->desc_en,
                 'desc_mm'  => $banner->desc_mm,
                 'image'    => $banner->image,
-                'action_exist' => $banner->action_exist,
-                'action_en' => $banner->action_en,
-                'action_mm' => $banner->action_mm,
-                'action_slug' => $banner->slug,
+                'action_exist' => $banner->action_exist ?? null,
+                'action_en' => $banner->action_en ?? null,
+                'action_mm' => $banner->action_mm ?? null,
+                'action_slug' => $banner->slug ?? null,
             ];
 
             $data['banners'][$k+1] = $item;

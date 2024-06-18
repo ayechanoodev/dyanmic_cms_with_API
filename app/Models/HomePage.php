@@ -31,7 +31,10 @@ class HomePage extends Model
         'prj_ref_action_status',
         'm_img',
         'm_img_action_status',
-        'footer_id'
+        'footer_id',
+        'category_list',
+        'card_style',
+        'card_type',
 
     ];
 
@@ -39,6 +42,7 @@ class HomePage extends Model
     {
         return [
             'good_to_knows' => 'array',
+            'category_list' => 'array',
         ];
     }
 
@@ -49,7 +53,8 @@ class HomePage extends Model
 
     public function bannerDetails()
     {
-        return $this->hasManyThrough(Bannerdetail::class, Banner::class, 'home_page_id', 'banner_id', 'id', 'id')->where('banners.default_page', true);
+        return $this->hasManyThrough(Bannerdetail::class, Banner::class, 'home_page_id', 'banner_id', 'id', 'id')
+            ->where('banners.default_page', true)->whereNotNull('bannerdetails.image');
     }
 
     public  function videoLink()
@@ -72,6 +77,11 @@ class HomePage extends Model
         return $this->hasOne(LinkComplication::class,'model_id','id')
             ->where('grade',config('helper.link_grade.img_sec'))
             ->where('model_type', 'App\Models\HomePage');
+    }
+
+    public  function footer()
+    {
+        return Footer::with('details')->where('id',$this->footer_id)->first();
     }
 
 

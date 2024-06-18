@@ -3,6 +3,15 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\BannerDetailResource;
+use App\Http\Resources\FooterResource;
+use App\Http\Resources\GoodToKnowListResource;
+use App\Http\Resources\GoodToKnowResource;
+use App\Http\Resources\LinkResource;
+use App\Http\Resources\MainCategoryresource;
+use App\Models\GoodToKnow;
+use App\Models\HomePage;
+use App\Models\MainCategory;
 use App\Models\SiteSetting;
 
 class SiteSettingController extends Controller
@@ -177,5 +186,69 @@ class SiteSettingController extends Controller
         ];
 
         return response()->json($aboutData);
+    }
+
+    public  function getHomePage()
+    {
+        $page = HomePage::first();
+        $arr = [
+            'banner'=> [],
+            'video'=> [],
+            'main'=> [],
+            'category_list'=> [],
+            'middle_img'=> [],
+            'good_to_knows'=> [],
+            'prj_ref'=> [],
+            ];
+        if($page->bannerDetails){
+            $arr['banner'] = BannerDetailResource::collection($page->bannerDetails);
+        }
+        $video = [
+            'link' => $page->video_link,
+            'title' => [
+                'en' => $page->video_main_title_en,
+                'mm' => $page->video_main_title_mm],
+            'desc' => [
+                    'en' => $page->video_full_desc_en,
+                    'mm' => $page->video_full_desc_mm
+                ],
+            'action_status' => $page->video_action_status == 1 ? false : true,
+            'action' => new LinkResource($page->videoLink)
+
+        ];
+        $arr['video'] = $video;
+
+        $page_main = [
+            'title' => [
+                'en' => $page->main_title_en,
+                'mm' => $page->main_title_mm,
+            ],
+            'desc' => [
+                'en' => $page->page_desc_en,
+                'mm' => $page->page_desc_mm,
+            ]
+        ];
+        $arr['main'] = $page_main;
+        $main_categories = MainCategory::whereIn('id', json_decode($page->category_list))->get();
+       $arr['category_list'] = MainCategoryresource::collection($main_categories);
+
+       $arr['middle_img'] = [
+           'image' => url('storage/'.$page->m_img),
+           'action_status' => $page->m_img_action_status,
+           'action' => new LinkResource($page->imgLink)
+       ];
+
+
+        $arr['good_to_knows'] = GoodToKnowListResource::collection(
+            GoodToKnow::whereIn('id', json_decode($page->good_to_knows))->get());
+
+        $arr['prj_ref'] = MainCategoryresource::collection(
+            MainCategory::whereIn('id', json_decode($page->prj_ref))->get());
+
+
+        $arr['footer'] = is_null($page->footer()) ? null : new FooterResource($page->footer());
+
+
+        return $arr;
     }
 }

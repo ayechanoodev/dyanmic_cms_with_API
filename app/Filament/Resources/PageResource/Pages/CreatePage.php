@@ -43,9 +43,9 @@ class CreatePage extends CreateRecord
                 'desc_mm'   => $banner['desc_mm'],
                 'action_exist'     => $banner['action_exist'],
                 'is_external'     => $banner['action_exist'] == true ? 'true': 'false',
-                'slug'     => $banner['slug'],
-                'action_en'     => $banner['action_en'],
-                'action_mm'     => $banner['action_mm'],
+                'slug'     => $banner['slug'] ?? null,
+                'action_en'     => $banner['action_en'] ?? null,
+                'action_mm'     => $banner['action_mm'] ?? null,
             ]);
         }
 

@@ -17,6 +17,7 @@ use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Section;
@@ -114,12 +115,16 @@ class Setting extends Page implements HasForms
 
             $homeattr['home']['video'] = $link_edit;
 
+
+
+
             //main page section
             $home_page_setting = [
                 'main_title_en' => $homepage->main_title_en,
                 'main_title_mm' => $homepage->main_title_mm,
                 'desc_en' => $homepage->page_desc_en,
                 'desc_mm' => $homepage->page_desc_mm,
+                'category_list' => !is_null($homepage->category_list) ? \App\Models\MainCategory::whereIn('id', json_decode($homepage->category_list ))->pluck('id') : [],
             ];
 
 
@@ -281,7 +286,7 @@ class Setting extends Page implements HasForms
                                                     TextInput::make("home.banners.{$i}.title_mm"),
                                                     TextInput::make("home.banners.{$i}.desc_en"),
                                                     TextInput::make("home.banners.{$i}.desc_mm"),
-                                                    TextInput::make("home.banners.{$i}.old_id")->hidden(),
+                                                    Hidden::make("home.banners.{$i}.old_id"),
                                                     FileUpload::make("home.banners.{$i}.image")
                                                         ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                                             return (string) str($file->getClientOriginalName())->prepend(date('Y-m-d').'-'.strtotime(date('H:i:s')).'_banner-');
@@ -342,6 +347,12 @@ class Setting extends Page implements HasForms
                                         Textarea::make('home.page.desc_en')
                                             ->columnSpanFull(),
                                         Textarea::make('home.page.desc_mm')->columnSpanFull(),
+                                        Select::make('home.page.category_list')
+                                            ->label('Choose One or More than one for list')
+                                            ->multiple()
+                                            ->options(function (){
+                                            return \App\Models\MainCategory::whereHas('page')->get()->pluck('name', 'id');
+                                        })->columnSpanFull(),
                                         Checkbox::make('home.page.action.status')->label('Add Action Link')->live(),
                                         Fieldset::make()->label('Setting')->schema([
                                             TextInput::make('home.page.action.title_en')->label('Action Text in EN'),
@@ -715,6 +726,8 @@ class Setting extends Page implements HasForms
 
 
 
+
+
         if(array_key_exists('banners', $inputs) ){
             foreach($inputs['banners'] as $item){
 
@@ -777,12 +790,16 @@ class Setting extends Page implements HasForms
 
 //            update main page setting
 
+
+
         if(array_key_exists('page', $inputs)){
             $p_setting = $inputs['page'];
             $homepage->main_title_en = $p_setting['main_title_en'];
             $homepage->main_title_mm = $p_setting['main_title_mm'];
             $homepage->page_desc_en = $p_setting['desc_en'];
             $homepage->page_desc_mm = $p_setting['desc_mm'];
+            $homepage->category_list = $p_setting['category_list'];
+
 
 
             if(array_key_exists('action', $p_setting) &&
