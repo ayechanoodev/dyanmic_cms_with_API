@@ -41,7 +41,11 @@ class CreatePage extends CreateRecord
                 'title_mm'  => $banner['title_mm'],
                 'desc_en'   => $banner['desc_en'],
                 'desc_mm'   => $banner['desc_mm'],
-                'image'     => $banner['image'],
+                'action_exist'     => $banner['action_exist'],
+                'is_external'     => $banner['action_exist'] == true ? 'true': 'false',
+                'slug'     => $banner['slug'],
+                'action_en'     => $banner['action_en'],
+                'action_mm'     => $banner['action_mm'],
             ]);
         }
 

@@ -12,6 +12,9 @@ use App\Models\Page;
 use App\Models\Type;
 use Filament\Forms;
 use Filament\Forms\Components;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\Fieldset;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Wizard;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
@@ -149,6 +152,13 @@ class PageResource extends Resource
                                                         Components\TextInput::make("banners.{$i}.desc_en"),
                                                         Components\TextInput::make("banners.{$i}.desc_mm"),
                                                         Components\FileUpload::make("banners.{$i}.image"),
+                                                        Checkbox::make("banners.{$i}.action_exist")->label('Add Action Button')->live(),
+
+                                                        Fieldset::make()->label('Action Setting')->schema([
+                                                            TextInput::make("banners.{$i}.action_en")->label('Action Text in EN'),
+                                                            TextInput::make("banners.{$i}.action_mm")->label('Action Text in MM'),
+                                                            TextInput::make("banners.{$i}.slug")->label('Enter action link!')->columnSpanFull(),
+                                                        ])->visible(fn (Get $get) => $get("banners.{$i}.action_exist")),
                                                     ])
                                                     ->columns(2);
                                                 $menu[] = $item;
