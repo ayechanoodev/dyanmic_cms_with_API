@@ -16,7 +16,12 @@ return new class extends Migration
                 $table->json('category_list')->nullable();
                 $table->integer('card_style')->nullable();
                 $table->integer('card_type')->nullable();
+            }else{
+                $table->json('category_list')->nullable()->change();
+                $table->integer('card_style')->nullable()->change();;
+                $table->integer('card_type')->nullable()->change();;
             }
+
 
         });
     }
