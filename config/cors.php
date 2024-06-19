@@ -19,7 +19,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => ['*','http://136.228.171.46:6852'],
 
     'allowed_origins_patterns' => [],
 
