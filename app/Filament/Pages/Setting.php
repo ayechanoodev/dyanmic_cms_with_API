@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Filament\Pages;
 
 use App\Forms\Components\FooterVerticalCard;
@@ -376,7 +375,7 @@ class Setting extends Page implements HasForms
                                             ->label('Choose One or More than one for list')
                                             ->multiple()
                                             ->options(function (){
-                                            return \App\Models\MainCategory::whereHas('page')->get()->pluck('name', 'id');
+                                            return \App\Models\MainCategory::whereHas('page')->get()->pluck('name', 'id') ?? [];
                                         })->columnSpanFull(),
                                         Checkbox::make('home.page.action.status')->label('Add Action Link')->live(),
                                         Fieldset::make()->label('Setting')->schema([
@@ -422,7 +421,7 @@ class Setting extends Page implements HasForms
                                         Select::make('home.blog.selected_value')
                                             ->multiple()
                                             ->options(function (){
-                                                return GoodToKnow::orderBy('id','desc')->get()->pluck('cover_title_en', 'id');
+                                                return GoodToKnow::orderBy('id','desc')->get()->pluck('cover_title_en', 'id') ?? [];
                                             })->maxItems(3)->columnSpanFull(),
 //                                        Checkbox::make('home.blog.action.status')->label('Add Action Link')->live(),
 ////                                            adding action link with field set for link three
@@ -450,7 +449,7 @@ class Setting extends Page implements HasForms
                                                     $q->whereHas('type',function($query){
                                                         $query->where('name', 'Project Reference');
                                                     });})
-                                                    ->orderBy('id','desc')->get()->pluck('name', 'id');
+                                                    ->orderBy('id','desc')->get()->pluck('name', 'id') ?? [];
                                             })->maxItems(3),
                                         TextInput::make('home.prj_ref.title_en'),
                                         TextInput::make('home.prj_ref.title_mm'),
@@ -479,7 +478,7 @@ class Setting extends Page implements HasForms
                                         Select::make('home.footer.selected_id')
                                             ->label('Select Footer')
                                             ->hiddenLabel()
-                                            ->options(Footer::get()->pluck('title', 'id'))
+                                            ->options(function (){return Footer::get()->pluck('title', 'id') ?? []})
                                             ->live()
                                             ->columnSpanFull(),
 
