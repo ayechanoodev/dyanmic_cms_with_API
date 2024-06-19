@@ -190,10 +190,10 @@ class Setting extends Page implements HasForms
 
             if($homepage->prj_ref){
 
-                $blog_list = MainCategory::whereIn('id',json_decode($homepage->prj_ref))->pluck('id')->toArray();
+                $prj_ref_list = MainCategory::whereIn('id',json_decode($homepage->prj_ref))->pluck('id')->toArray();
 
             }else{
-                $blog_list = [];
+                $prj_ref_list = [];
             }
 
             $homeattr['home']['prj_ref']['selected_value'] = $prj_ref_list;
