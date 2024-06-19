@@ -175,13 +175,27 @@ class Setting extends Page implements HasForms
 
 //        for blog refilling
 
+            if($homepage->good_to_knows){
 
-            $blog_list = GoodToKnow::whereIn('id',json_decode($homepage->good_to_knows))->pluck('id')->toArray();
+                $blog_list = GoodToKnow::whereIn('id',json_decode($homepage->good_to_knows))->pluck('id')->toArray();
+
+            }else{
+                $blog_list = [];
+            }
+
             $homeattr['home']['blog']['selected_value'] = $blog_list;
 
 
 //        for project ref
-            $prj_ref_list = MainCategory::whereIn('id',json_decode($homepage->prj_ref))->pluck('id')->toArray();
+
+            if($homepage->prj_ref){
+
+                $blog_list = MainCategory::whereIn('id',json_decode($homepage->prj_ref))->pluck('id')->toArray();
+
+            }else{
+                $blog_list = [];
+            }
+
             $homeattr['home']['prj_ref']['selected_value'] = $prj_ref_list;
             $homeattr['home']['prj_ref']['prj_ref_title_en'] = $homepage->prj_ref_title_en;
             $homeattr['home']['prj_ref']['prj_ref_title_en'] = $homepage->prj_ref_title_mm;
