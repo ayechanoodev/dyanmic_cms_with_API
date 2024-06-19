@@ -38,7 +38,8 @@ class HomePageSeeder extends Seeder
                 'prj_ref_action_status'=> false,
                 'm_img'=> null,
                 'm_img_action_status'=> false,
-                'footer_id'=> null
+                'footer_id'=> null,
+                'category_list' =>null
             ]
             );
 
