@@ -16,32 +16,38 @@ class HomePageSeeder extends Seeder
     public function run(): void
     {
 
-       $homepage =  HomePage::create(
-            [
-                'main_title_en'=> null,
-                'main_title_mm'=> null,
-                'page_desc_en'=> null,
-                'page_desc_mm'=> null,
-                'page_action_status'=> false,
-                'video_main_title_en'=> null,
-                'video_main_title_mm'=> null,
-                'video_full_desc_en'=> null,
-                'video_full_desc_mm'=> null,
-                'video_action_status'=> false,
-                'good_to_knows'=> null,
-                'blog_action_status'=> false,
-                'prj_ref'=> null,
-                'prj_ref_title_en'=> null,
-                'prj_ref_title_mm'=> null,
-                'prj_ref_desc_en'=> null,
-                'prj_ref_desc_mm'=> null,
-                'prj_ref_action_status'=> false,
-                'm_img'=> null,
-                'm_img_action_status'=> false,
-                'footer_id'=> null,
-                'category_list' =>null
-            ]
+        $homepage = HomePage::first();
+        if(!$homepage){
+
+            $homepage =  HomePage::create(
+                [
+                    'main_title_en'=> null,
+                    'main_title_mm'=> null,
+                    'page_desc_en'=> null,
+                    'page_desc_mm'=> null,
+                    'page_action_status'=> false,
+                    'video_main_title_en'=> null,
+                    'video_main_title_mm'=> null,
+                    'video_full_desc_en'=> null,
+                    'video_full_desc_mm'=> null,
+                    'video_action_status'=> false,
+                    'good_to_knows'=> null,
+                    'blog_action_status'=> false,
+                    'prj_ref'=> null,
+                    'prj_ref_title_en'=> null,
+                    'prj_ref_title_mm'=> null,
+                    'prj_ref_desc_en'=> null,
+                    'prj_ref_desc_mm'=> null,
+                    'prj_ref_action_status'=> false,
+                    'm_img'=> null,
+                    'm_img_action_status'=> false,
+                    'footer_id'=> null,
+                    'category_list' =>null
+                ]
             );
+
+        }
+
 
         if($homepage->banner){
             $banner = $homepage->banner;
@@ -65,7 +71,7 @@ class HomePageSeeder extends Seeder
                'desc_mm'   => '',
                'image'     => '',
            ];
-           Bannerdetail::create();
+           Bannerdetail::create($temp_arr);
        }
 
     }
