@@ -478,7 +478,8 @@ class Setting extends Page implements HasForms
                                         Select::make('home.footer.selected_id')
                                             ->label('Select Footer')
                                             ->hiddenLabel()
-                                            ->options(function (){return Footer::get()->pluck('title_en', 'id') ?? [];})
+                                            ->options(function (){
+                                                return Footer::whereNotNull('title_en')->get()->pluck('title_en', 'id') ?? [];})
                                             ->live()
                                             ->columnSpanFull(),
 
