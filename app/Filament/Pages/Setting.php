@@ -101,7 +101,10 @@ class Setting extends Page implements HasForms
 
                 Tabs::make('Settings')
                     ->tabs([
-                        Tabs\Tab::make('Gernal')
+                        /**
+                         * General Information
+                         */
+                        Tabs\Tab::make('General Information')
                             ->schema([
                                 TextInput::make('phone')
                                     ->tel(),
