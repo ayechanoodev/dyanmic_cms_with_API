@@ -10,7 +10,8 @@ class Footer extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['title_en', 'title_mm', 'desc_en', 'desc_mm', 'type', 'remark'];
+    protected $fillable = [
+        'title','title_en', 'title_mm', 'desc_en', 'desc_mm', 'type', 'remark'];
 
     public function details()
     {

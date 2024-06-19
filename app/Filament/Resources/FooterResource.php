@@ -36,6 +36,7 @@ class FooterResource extends Resource
     {
         return $form
             ->schema([
+                TextInput::make('title')->required(),
                 Radio::make('type')
                     ->options([
                         1 => 'Image Section',
@@ -77,7 +78,7 @@ class FooterResource extends Resource
                                     Textarea::make('detail.f1.desc_mm')->label('Description in MM'),
                                     FileUpload::make('detail.f1.image')->label('Choose Background Image'),
                                     Radio::make('detail.f1.action_link_exist')
-                                        ->label('Use internal?')
+                                        ->label('Is External Link?')
                                         ->boolean()
                                         ->default(false)
                                         ->live(),
@@ -85,9 +86,10 @@ class FooterResource extends Resource
                                     Grid::make(2)
                                         ->label('i am here')
                                         ->schema(function (Get $get, Forms\Set $set): array {
-                                            if ($get('detail.f1.action_link_exist') === true) {
+                                            if ($get('detail.f1.action_link_exist') == true) {
                                                 return [
                                                     Select::make('detail.f1.link')
+
                                                         ->options(MainCategory::get()->pluck('slug', 'id')),
                                                 ];
                                             } else {
