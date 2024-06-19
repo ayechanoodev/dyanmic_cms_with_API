@@ -12,9 +12,21 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('bannerdetails', function (Blueprint $table) {
-            $table->string('action_en')->nullable();
-            $table->string('action_mm')->nullable();
-            $table->string('is_external')->default(false);
+            if(Schema::hasColumn('bannerdetails','action_en')){
+                $table->string('action_en')->nullable();
+            }
+
+            if(Schema::hasColumn('bannerdetails','action_mm')){
+                $table->string('action_mm')->nullable();
+            }
+
+            if(Schema::hasColumn('bannerdetails','is_external')){
+                $table->string('is_external')->default(false);
+            }
+
+
+
+
         });
     }
 
