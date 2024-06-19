@@ -270,6 +270,17 @@ class Setting extends Page implements HasForms
 
                 Tabs::make('Settings')
                     ->tabs([
+                        Tabs\Tab::make('General Information')
+                            ->schema([
+                                TextInput::make('phone')
+                                    ->tel(),
+                                TextInput::make('facebook')
+                                    ->url(),
+                                TextInput::make('youtube')
+                                    ->url(),
+                                TextInput::make('email')
+                                    ->email(),
+                            ]),
 
                         Tabs\Tab::make('Home Page')
                             ->schema([
