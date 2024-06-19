@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('home_pages', function (Blueprint $table) {
-            if(!Schema::hasColumn('home_pages', 'category_lis')){
+            if(!Schema::hasColumn('home_pages', 'category_list')){
                 $table->json('category_list')->nullable();
                 $table->integer('card_style')->nullable();
                 $table->integer('card_type')->nullable();

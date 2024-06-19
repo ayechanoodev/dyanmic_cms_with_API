@@ -57,7 +57,7 @@ return new class extends Migration
             $table->string('m_img')->nullable();
             $table->boolean('m_img_action_status')->default(false);
 
-            $table->json('category_list');
+            $table->json('category_list')->nullable();
             $table->integer('card_style')->nullable();
             $table->integer('card_type')->nullable();
 
