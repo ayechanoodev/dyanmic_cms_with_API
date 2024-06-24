@@ -124,26 +124,7 @@ class PageResource extends Resource
                                            }),
                                    ]),
 
-                                    Components\Grid::make()->schema([
-                                        Components\Select::make('technologies')
-                                            ->multiple()
-                                            ->options(function (Forms\Get $get) {
 
-                                                return MainCategory::where('type_id',4)->whereNull('parent_id')->get()->pluck('name', 'id');
-                                            })
-                                    ]),
-
-                                    Components\Grid::make('Home Page Video Section')->schema([
-                                        Components\TextInput::make('home_video_link')->label('Home Youtub Link'),
-                                        Components\TextInput::make('website_en_direct_title')
-                                            ->label('Website Title Section in En'),
-                                        Components\TextInput::make('website_mm_direct_title')
-                                            ->label('Website Title Section in MM'),
-                                        Components\FileUpload::make('home_info_banner')->label('Info Banner'),
-                                        Components\TextInput::make('home_info_page_link'),
-
-
-                                    ]),
                                 ]),
                             Wizard\Step::make('Step2')
                                 ->schema([
@@ -165,6 +146,7 @@ class PageResource extends Resource
                                                         Fieldset::make()->label('Action Setting')->schema([
                                                             TextInput::make("banners.{$i}.action_en")->label('Action Text in EN'),
                                                             TextInput::make("banners.{$i}.action_mm")->label('Action Text in MM'),
+                                                            Checkbox::make("banners.{$i}.is_external")->label('Is External Link'),
                                                             TextInput::make("banners.{$i}.slug")->label('Enter action link!')->columnSpanFull(),
                                                         ])->visible(fn (Get $get) => $get("banners.{$i}.action_exist")),
                                                     ])

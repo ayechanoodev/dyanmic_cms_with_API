@@ -82,6 +82,7 @@ class Setting extends Page implements HasForms
                         'status' => $hb->action_exist,
                         'title_en' => $hb->action_en,
                         'title_mm' => $hb->action_mm,
+                        'is_external' => $hb->is_external == 1 ? true : false,
                         'link' => $hb->slug,
                     ]
                 ];
@@ -320,6 +321,7 @@ class Setting extends Page implements HasForms
                                                     Fieldset::make()->label('Action Setting')->schema([
                                                         TextInput::make("home.banners.{$i}.action.title_en")->label('Action Text in EN'),
                                                         TextInput::make("home.banners.{$i}.action.title_mm")->label('Action Text in MM'),
+                                                        Checkbox::make("home.banners.{$i}.action.is_external")->label('Is External Link'),
                                                         TextInput::make("home.banners.{$i}.action.link")->label('Enter action link!')->columnSpanFull(),
                                                     ])->visible(fn (Get $get) => $get("home.banners.{$i}.action.status")),
 
@@ -776,7 +778,7 @@ class Setting extends Page implements HasForms
                         $temp_arr['action_exist'] = true;
                         $temp_arr['action_en'] = $item['action']['title_en'];
                         $temp_arr['action_mm'] = $item['action']['title_mm'];
-                        $temp_arr['is_external'] = true;
+                        $temp_arr['is_external'] = $item['action']['is_external']  == true ? 1 : 0;
                         $temp_arr['slug'] = $item['action']['link'];
                     }
                     $bd->update($temp_arr);

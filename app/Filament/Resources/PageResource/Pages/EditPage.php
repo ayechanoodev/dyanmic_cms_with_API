@@ -37,9 +37,10 @@ class EditPage extends EditRecord
                 'desc_mm'  => $banner->desc_mm,
                 'image'    => $banner->image,
                 'action_exist' => $banner->action_exist ?? null,
+                'is_external' => $banner->is_external == 1 ? true : false,
                 'action_en' => $banner->action_en ?? null,
                 'action_mm' => $banner->action_mm ?? null,
-                'action_slug' => $banner->slug ?? null,
+                'slug' => $banner->slug ?? null,
             ];
 
             $data['banners'][$k+1] = $item;
@@ -54,6 +55,7 @@ class EditPage extends EditRecord
 
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
+
         //create Product
         $page = [
             'code'             => 'product',
@@ -91,9 +93,9 @@ class EditPage extends EditRecord
                 'desc_en'   => $banner['desc_en'],
                 'desc_mm'   => $banner['desc_mm'],
                 'image'     => $banner['image'],
-                'action_exist'     => $banner['action_exist'],
-                'is_external'     => $banner['action_exist'] == true ? 'true': 'false',
-                'slug'     => $banner['slug'] ?? null,
+                'action_exist'     => $banner['action_exist'] == true ? 1 : 0,
+                'is_external'     => $banner['is_external'] == true ? 1 : 0,
+                'slug'     => $banner['slug'],
                 'action_en'     => $banner['action_en'] ?? null,
                 'action_mm'     => $banner['action_mm'] ?? null,
             ]);
