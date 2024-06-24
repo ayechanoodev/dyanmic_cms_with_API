@@ -10,5 +10,10 @@ class Bannerdetail extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['title_en', 'title_mm', 'desc_en', 'desc_mm', 'image', 'action_exist', 'slug', 'main_category_id', 'banner_id'];
+    protected $fillable = ['title_en', 'title_mm', 'desc_en', 'desc_mm', 'image',
+        'action_exist',
+        'action_en',
+        'action_mm',
+        'slug', 'main_category_id', 'banner_id', 'is_external'];
+
 }

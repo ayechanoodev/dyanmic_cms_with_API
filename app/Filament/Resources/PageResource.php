@@ -12,8 +12,12 @@ use App\Models\Page;
 use App\Models\Type;
 use Filament\Forms;
 use Filament\Forms\Components;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\Fieldset;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Wizard;
 use Filament\Forms\Form;
+use Filament\Forms\Get;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -38,12 +42,21 @@ class PageResource extends Resource
                 ->schema(function () {
                     return [
                         Wizard::make([
-                            Wizard\Step::make('Order')
+                            Wizard\Step::make('Step1')
                                 ->schema([
                                     Components\TextInput::make('title_en')->label('Title in EN'),
                                     Components\TextInput::make('title_mm')->label('Title in MM'),
-                                    TiptapEditor::make('desc_en')->label('Description in EN'),
-                                    TiptapEditor::make('desc_mm')->label('Description in MM'),
+                                    TiptapEditor::make('desc_en')
+                                        ->profile('default')
+                                        ->disableFloatingMenus()
+                                        ->disableBubbleMenus()
+                                        ->label('Description in English'),
+                                    TiptapEditor::make('desc_mm')
+                                        ->profile('default')
+                                        ->disableFloatingMenus()
+                                        ->disableBubbleMenus()
+                                        ->label('Description in MM'),
+                                    Components\Grid::make()->schema([
                                     Components\Select::make('main_category_id')
                                         ->label('Category')
                                         ->options(function (Forms\Get $get) {
@@ -52,65 +65,68 @@ class PageResource extends Resource
                                             return MainCategory::where('type_id', $type)->get()->pluck('name', 'id');
                                         })->live(),
 
-                                    ChildCategoryList::make('Child Category Include')
-                                        ->label('Child Category Includes')
-                                        ->items(function (Forms\Get $get) {
-                                            $parent_id = $get('main_category_id');
-                                            if (is_null($parent_id)) {
-                                                return [];
-                                            }
 
-                                            return MainCategory::where('parent_id', $parent_id)->get()->pluck('name', 'id')->toArray();
-                                        }),
-                                    Components\Select::make('card_style')
-                                        ->options(array_flip(config('helper.card_style')))
-                                        ->requiredWith('main_category_id')
-                                        ->visible(function (Forms\Get $get) {
-                                            if (is_null($get('main_category_id'))) {
-                                                return false;
-                                            } else {
-                                                $cat = MainCategory::find($get('main_category_id'));
-                                                if (count($cat->children) > 0) {
-                                                    return true;
-                                                } else {
-                                                    return true;
-                                                }
-                                            }
-                                        }),
+                                       ChildCategoryList::make('Child Category Include')
+                                           ->label('Child Category Includes')
+                                           ->items(function (Forms\Get $get) {
+                                               $parent_id = $get('main_category_id');
+                                               if (is_null($parent_id)) {
+                                                   return [];
+                                               }
 
-                                    Components\Select::make('card_image_style')
-                                        ->options(array_flip(config('helper.card_image')))
-                                        ->requiredWith('main_category_id')
-                                        ->visible(function (Forms\Get $get) {
-                                            if (is_null($get('main_category_id'))) {
-                                                return false;
-                                            } else {
-                                                $cat = MainCategory::find($get('main_category_id'));
-                                                if (count($cat->children) > 0) {
-                                                    return true;
-                                                } else {
-                                                    return true;
-                                                }
-                                            }
-                                        }),
+                                               return MainCategory::where('parent_id', $parent_id)->get()->pluck('name', 'id')->toArray();
+                                           }),
+                                       Components\Select::make('card_style')
+                                           ->options(array_flip(config('helper.card_style')))
+                                           ->requiredWith('main_category_id')
+                                           ->visible(function (Forms\Get $get) {
+                                               if (is_null($get('main_category_id'))) {
+                                                   return false;
+                                               } else {
+                                                   $cat = MainCategory::find($get('main_category_id'));
+                                                   if (count($cat->children) > 0) {
+                                                       return true;
+                                                   } else {
+                                                       return true;
+                                                   }
+                                               }
+                                           }),
 
-                                    Components\Checkbox::make('direct_products')
-                                        ->label('Show Product list')
-                                        ->visible(function (Forms\Get $get) {
-                                            if (is_null($get('main_category_id'))) {
-                                                return false;
-                                            } else {
-                                                $cat = MainCategory::find($get('main_category_id'));
-                                                if (count($cat->children) > 0) {
-                                                    return true;
-                                                } else {
-                                                    return true;
-                                                }
-                                            }
-                                        }),
+                                       Components\Select::make('card_image_style')
+                                           ->options(array_flip(config('helper.card_image')))
+                                           ->requiredWith('main_category_id')
+                                           ->visible(function (Forms\Get $get) {
+                                               if (is_null($get('main_category_id'))) {
+                                                   return false;
+                                               } else {
+                                                   $cat = MainCategory::find($get('main_category_id'));
+                                                   if (count($cat->children) > 0) {
+                                                       return true;
+                                                   } else {
+                                                       return true;
+                                                   }
+                                               }
+                                           }),
+
+                                       Components\Checkbox::make('direct_products')
+                                           ->label('Show Product list')
+                                           ->visible(function (Forms\Get $get) {
+                                               if (is_null($get('main_category_id'))) {
+                                                   return false;
+                                               } else {
+                                                   $cat = MainCategory::find($get('main_category_id'));
+                                                   if (count($cat->children) > 0) {
+                                                       return true;
+                                                   } else {
+                                                       return true;
+                                                   }
+                                               }
+                                           }),
+                                   ]),
+
 
                                 ]),
-                            Wizard\Step::make('Delivery')
+                            Wizard\Step::make('Step2')
                                 ->schema([
 
                                     Components\Section::make('')
@@ -125,6 +141,14 @@ class PageResource extends Resource
                                                         Components\TextInput::make("banners.{$i}.desc_en"),
                                                         Components\TextInput::make("banners.{$i}.desc_mm"),
                                                         Components\FileUpload::make("banners.{$i}.image"),
+                                                        Checkbox::make("banners.{$i}.action_exist")->label('Add Action Button')->live(),
+
+                                                        Fieldset::make()->label('Action Setting')->schema([
+                                                            TextInput::make("banners.{$i}.action_en")->label('Action Text in EN'),
+                                                            TextInput::make("banners.{$i}.action_mm")->label('Action Text in MM'),
+                                                            Checkbox::make("banners.{$i}.is_external")->label('Is External Link'),
+                                                            TextInput::make("banners.{$i}.slug")->label('Enter action link!')->columnSpanFull(),
+                                                        ])->visible(fn (Get $get) => $get("banners.{$i}.action_exist")),
                                                     ])
                                                     ->columns(2);
                                                 $menu[] = $item;
@@ -134,7 +158,7 @@ class PageResource extends Resource
                                             return $menu;
                                         }),
                                 ]),
-                            Wizard\Step::make('Billing')
+                            Wizard\Step::make('Step3')
                                 ->schema([
                                     Components\Section::make('')
                                         ->schema([

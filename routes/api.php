@@ -68,6 +68,7 @@ Route::get('download-categories/{downloadCategory}', [DownloadCategoryController
 Route::get('site-meta', [SiteSettingController::class, 'siteMeta']);
 Route::get('support', [SiteSettingController::class, 'getSupport']);
 Route::get('about', [SiteSettingController::class, 'getAbout']);
+Route::get('home-page', [SiteSettingController::class, 'getHomePage']);
 
 Route::get('site-setting', function (): void {
     dd(SiteSetting::get()->toArray()[0]);

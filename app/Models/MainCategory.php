@@ -22,6 +22,11 @@ class MainCategory extends Model
         return $this->hasOne(MainCategory::class, 'id', 'parent_id');
     }
 
+    public function type()
+    {
+        return $this->belongsTo(Type::class, 'type_id', 'id');
+    }
+
     public function setisChildAttribute()
     {
         if (is_null($this->parent_id)) {
@@ -54,5 +59,9 @@ class MainCategory extends Model
     public function enquiries()
     {
         return $this->hasMany(Enquiry::class, 'main_categorie_id');
+    }
+
+    public  function page(){
+        return $this->hasOne(Page::class)->latest();
     }
 }

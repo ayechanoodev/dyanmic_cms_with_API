@@ -26,9 +26,16 @@ class FooterDetailResource extends JsonResource
                 'en' => $this->desc_en,
                 'mm' => $this->desc_mm,
             ],
-            'action_link_exist' => $this->action_link_exist === 1 ? true : false,
-            'action_link_type'  => config('helper.action_link_type.'.$this->action_link_type),
-            'action_link'       => $this->action_link,
+            'action_status' => $this->action_link_exist == 0 ? false: true,
+            'action' => [
+                'title' => [
+                    'en' => $this->action_en,
+                    'mm' => $this->action_mm,
+                ],
+                'is_external' => $this->action_link_type == 1 ? true : false,
+                'link' => $this->action_link
+            ],
+
             'created_at'        => $this->created_at,
             'updated_at'        => $this->updated_at,
         ];

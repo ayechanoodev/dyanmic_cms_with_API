@@ -44,6 +44,7 @@ class MainCategoryresource extends JsonResource
 
             'slug'      => $this->slug,
             'parent_id' => $this->parent_id,
+            'parent_slug' => $this->parent ? $this->parent->slug : null,
             'published' => $this->published,
             'is_child'  => $this->is_child,
             'list '     => $this->children,
