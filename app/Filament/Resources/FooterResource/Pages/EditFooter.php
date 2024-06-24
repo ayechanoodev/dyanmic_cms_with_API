@@ -32,11 +32,13 @@ class EditFooter extends EditRecord
             $menu = [];
             $data['detail']["f{$i}"] = null;
 
-            if ($item->action_link_type == 2) {
-                $slug = MainCategory::where('slug', 'like', "%{$item->action_link}%")->first()->id;
-            } else {
-                $slug = $item->action_link;
-            }
+
+
+//            if ($item->action_link_type == 2) {
+//                $slug = MainCategory::where('slug', 'like', "%{$item->action_link}%")->first()->id;
+//            } else {
+//                $slug = $item->action_link;
+//            }
 
             $menu = [
                 'image'             => $item->image,
@@ -45,8 +47,14 @@ class EditFooter extends EditRecord
                 'title_mm'             => $item->title_mm,
                 'desc_en'              => $item->desc_en,
                 'desc_mm'              => $item->desc_mm,
-                'action_link_exist' => $item->action_link_type == 1 ? true : false,
-                'link'              => $slug,
+                'action_link_exist' => $item->action_link_exist,
+
+                'action' => [
+                    'is_external' => $item->action_link_type == 1 ? true : false,
+                    'title_en' => $item->action_en,
+                    'title_mm' => $item->action_mm,
+                    'link'              => $item->action_link,
+                ]
             ];
             $data['detail']["f{$i}"] = $menu;
         }
@@ -61,6 +69,7 @@ class EditFooter extends EditRecord
 
         if ($data['type'] == 2) {
             $record->title_en = $data['title_en'];
+            $record->title = $data['title'];
             $record->title_mm = $data['title_mm'];
             $record->desc_en = $data['desc_en'];
             $record->desc_mm = $data['desc_mm'];
@@ -80,40 +89,23 @@ class EditFooter extends EditRecord
                 continue;
             }
 
-
-
-            if($data['type'] == 1){
-
-                if (array_key_exists('action_link_exist', $detail) && ! is_null($detail['action_link_exist'])) {
-
-                    if ($detail['action_link_exist'] == 1) {
-                        $category = MainCategory::find($detail['link']);
-                        $slug = $category->slug ?? '';
-                    } else {
-
-                        $slug = $detail['link'];
-                    }
-                    $link_type = $detail['action_link_exist'];
-                }
-
-            }else {
-                $category = MainCategory::find($detail['link']);
-                $slug = $category->slug ?? '';
-                $link_type = 2;
-            }
-
             Footerdetail::create([
-                'footer_id'         => $record->id,
-                'image'             => $detail['image'],
-                'title_en'          => $detail['title_en'],
-                'title_mm'          => $detail['title_mm'],
-                'desc_en'           => $detail['desc_en'],
-                'desc_mm'           => $detail['desc_mm'],
-                'action_link_exist' => 1,
-                'action_link_type'  => $link_type,
-                'action_link'       => $slug,
+                'footer_id' => $record->id,
+                'image'     => $detail['image'],
+                'title_en'  => $detail['title_en'],
+                'title_mm'  => $detail['title_mm'],
+
+                'desc_en' => $detail['desc_en'],
+                'desc_mm' => $detail['desc_mm'],
+
+                'action_link_exist' => $detail['action_link_exist'],
+                'action_link_type'  => $detail['action']['is_external'] == true ? 1 : 0,  //1 for external, 0 for internal
+                'action_link'       => $detail['action']['link'],
+                'action_en'       => $detail['action']['title_en'],
+                'action_mm'       => $detail['action']['title_mm'],
 
             ]);
+
         }
 
         return $record;

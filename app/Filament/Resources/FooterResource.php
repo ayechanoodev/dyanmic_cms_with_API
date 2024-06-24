@@ -6,6 +6,8 @@ use App\Filament\Resources\FooterResource\Pages;
 use App\Models\Footer;
 use App\Models\MainCategory;
 use Filament\Forms;
+use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Radio;
@@ -77,27 +79,15 @@ class FooterResource extends Resource
                                     Textarea::make('detail.f1.desc_en')->label('Description in EN'),
                                     Textarea::make('detail.f1.desc_mm')->label('Description in MM'),
                                     FileUpload::make('detail.f1.image')->label('Choose Background Image'),
-                                    Radio::make('detail.f1.action_link_exist')
-                                        ->label('Is External Link?')
-                                        ->boolean()
-                                        ->default(false)
-                                        ->live(),
+                                    Checkbox::make('detail.f1.action_link_exist')->label('Add Action Link')->live(),
+//                                            adding action link with field set for link two
+                                    Fieldset::make()->label('Setting')->schema([
+                                        TextInput::make('detail.f1.action.title_en')->label('Action Text in EN'),
+                                        TextInput::make('detail.f1.action.title_mm')->label('Action Text in MM'),
+                                        Checkbox::make('detail.f1.action.is_external')->label('Is External Link')->live(),
+                                        TextInput::make('detail.f1.action.link')->label('Enter action link!')->columnSpanFull(),
+                                    ])->visible(fn (Get $get) => $get('detail.f1.action_link_exist')),
 
-                                    Grid::make(2)
-                                        ->label('i am here')
-                                        ->schema(function (Get $get, Forms\Set $set): array {
-                                            if ($get('detail.f1.action_link_exist') == true) {
-                                                return [
-                                                    Select::make('detail.f1.link')
-
-                                                        ->options(MainCategory::get()->pluck('slug', 'id')),
-                                                ];
-                                            } else {
-                                                return [
-                                                    TextInput::make('detail.f1.link'),
-                                                ];
-                                            }
-                                        }),
                                 ])->columns(2);
                             $list['1'][] = $item;
 
@@ -113,9 +103,14 @@ class FooterResource extends Resource
                                         TextInput::make('detail.f'.$i.'.title_mm')->label('Title in MM'),
                                         Textarea::make('detail.f'.$i.'.desc_en')->label('Description in EN'),
                                         Textarea::make('detail.f'.$i.'.desc_mm')->label('Description in MM'),
-                                        Select::make('detail.f'.$i.'.link')->label('Choose Slug')
-                                            ->options(MainCategory::get()->pluck('slug', 'id')),
-                                    ])->columns(2);
+                                        Checkbox::make('detail.f'.$i.'.action_link_exist')->label('Add Action Link')->live(),
+//                                            adding action link with field set for link two
+                                        Fieldset::make()->label('Setting')->schema([
+                                            TextInput::make('detail.f'.$i.'.action.title_en')->label('Action Text in EN'),
+                                            TextInput::make('detail.f'.$i.'.action.title_mm')->label('Action Text in MM'),
+                                            TextInput::make('detail.f'.$i.'.action.link')->label('Enter action link!')->columnSpanFull(),
+                                        ])->visible(fn (Get $get) => $get('detail.f'.$i.'.action_link_exist')),
+                                  ]);
                                 $i++;
                                 $list['2'][] = $item;
                             }

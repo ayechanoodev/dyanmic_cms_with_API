@@ -19,8 +19,9 @@ class CreateFooter extends CreateRecord
         if($data['type'] == 2){
 
             $footer = Footer::create([
-                'title_en' => $data['title_en'],
                 'title' => $data['title'],
+                'title_en' => $data['title_en'],
+                'title_mm' => $data['title_mm'],
                 'desc_en'  => $data['desc_en'],
                 'desc_mm'  => $data['desc_mm'],
                 'title_mm' => $data['title_mm'],
@@ -31,8 +32,9 @@ class CreateFooter extends CreateRecord
 
             $results = $data['detail']['f1'];
             $footer = Footer::create([
-                'title_en' => $results['title_en'],
                 'title' => $results['title'],
+                'title_en' => $results['title_en'],
+                'title_mm' => $results['title_mm'],
                 'desc_en'  => $results['desc_en'],
                 'desc_mm'  => $results['desc_mm'],
                 'title_mm' => $results['title_mm'],
@@ -44,47 +46,23 @@ class CreateFooter extends CreateRecord
 
 
         foreach ($data['detail'] as $detail) {
-            if($data['type'] == 1){
 
-                if ($detail['action_link_exist'] === 1) {
-                    $category = MainCategory::find($detail['link']);
-                    $slug = $category->slug;
-                } else {
-                    $slug = $detail['link'];
-                }
-                Footerdetail::create([
-                    'footer_id' => $footer->id,
-                    'image'     => $detail['image'],
-                    'title_en'  => $detail['title_en'],
-                    'title_mm'  => $detail['title_mm'],
+            Footerdetail::create([
+                'footer_id' => $footer->id,
+                'image'     => $detail['image'],
+                'title_en'  => $detail['title_en'],
+                'title_mm'  => $detail['title_mm'],
 
-                    'desc_en' => $detail['desc_en'],
-                    'desc_mm' => $detail['desc_mm'],
+                'desc_en' => $detail['desc_en'],
+                'desc_mm' => $detail['desc_mm'],
 
-                    'action_link_exist' => 1,
-                    'action_link_type'  => $detail['action_link_exist'],
-                    'action_link'       => $slug,
+                'action_link_exist' => $detail['action_link_exist'],
+                'action_link_type'  => $detail['action']['is_external'] == true ? 1 : 0,  //1 for external, 0 for internal
+                'action_link'       => $detail['action']['link'],
+                'action_en'       => $detail['action']['title_en'],
+                'action_mm'       => $detail['action']['title_mm'],
 
-                ]);
-
-            }else{
-                $slug = $detail['link'];
-                Footerdetail::create([
-                    'footer_id' => $footer->id,
-                    'image'     => $detail['image'],
-                    'title_en'  => $detail['title_en'],
-                    'title_mm'  => $detail['title_mm'],
-
-                    'desc_en' => $detail['desc_en'],
-                    'desc_mm' => $detail['desc_mm'],
-
-                    'action_link_exist' => 2,
-                    'action_link_type'  => true,
-                    'action_link'       => $slug,
-
-                ]);
-            }
-
+            ]);
 
 
         }
