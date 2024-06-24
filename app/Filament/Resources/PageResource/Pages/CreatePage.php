@@ -42,7 +42,7 @@ class CreatePage extends CreateRecord
                 'desc_en'   => $banner['desc_en'],
                 'desc_mm'   => $banner['desc_mm'],
                 'action_exist'     => $banner['action_exist'],
-                'is_external'     => $banner['is_external'] == true ? 'true': 'false',
+                'is_external'     => (array_key_exists('is_external', $banner) && $banner['is_external'] == true) ? 'true': 'false',
                 'slug'     => $banner['slug'] ?? null,
                 'action_en'     => $banner['action_en'] ?? null,
                 'action_mm'     => $banner['action_mm'] ?? null,

@@ -14,7 +14,7 @@ class BannerDetailResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
+        $arr =  [
             'id'    => $this->id,
             'title' => [
                 'en' => $this->title_en,
@@ -37,5 +37,8 @@ class BannerDetailResource extends JsonResource
             'created_at'   => $this->created_at,
             'updated_at'   => $this->updated_at,
         ];
+
+
+        return $arr ;
     }
 }
