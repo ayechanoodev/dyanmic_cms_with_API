@@ -677,7 +677,6 @@ class Setting extends Page implements HasForms
                 'banner_action'   => $data['banner_action'],
                 'banner_image'    => $data['banner_image'],
 
-
                 'quote_title_en'      => $data['quote_title_en'],
                 'quote_title_mm'      => $data['quote_title_mm'],
                 'quote_short_desc_en' => $data['quote_short_desc_en'],

@@ -17,7 +17,6 @@ class ProductDetailResource extends JsonResource
         $data = parent::toArray($request);
         // dd($data);
         // main_category_id
- 
 
         if (array_key_exists('specification', $data)) {
             unset($data['specification']);
