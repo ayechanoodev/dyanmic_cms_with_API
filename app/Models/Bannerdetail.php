@@ -14,6 +14,6 @@ class Bannerdetail extends Model
         'action_exist',
         'action_en',
         'action_mm',
-        'slug', 'main_category_id', 'banner_id'];
+        'slug', 'main_category_id', 'banner_id', 'is_external'];
 
 }
