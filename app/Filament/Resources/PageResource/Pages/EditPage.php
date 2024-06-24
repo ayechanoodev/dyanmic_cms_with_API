@@ -95,9 +95,9 @@ class EditPage extends EditRecord
                 'image'     => $banner['image'],
                 'action_exist'     => $banner['action_exist'] == true ? 1 : 0,
                 'is_external'     => (array_key_exists('is_external', $banner) && $banner['is_external'] == true) ? 1 : 0,
-                'slug'     => $banner['slug'],
-                'action_en'     => $banner['action_en'] ?? null,
-                'action_mm'     => $banner['action_mm'] ?? null,
+                'slug'     => (array_key_exists('slug', $banner)) ?  $banner['slug'] : null,
+                'action_en'     => (array_key_exists('action_en', $banner)) ?  $banner['action_en'] : null,
+                'action_mm'     => (array_key_exists('action_mm', $banner)) ?  $banner['action_mm'] : null,
             ]);
 
         }
