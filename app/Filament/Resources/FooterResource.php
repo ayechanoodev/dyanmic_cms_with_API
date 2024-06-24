@@ -108,6 +108,7 @@ class FooterResource extends Resource
                                         Fieldset::make()->label('Setting')->schema([
                                             TextInput::make('detail.f'.$i.'.action.title_en')->label('Action Text in EN'),
                                             TextInput::make('detail.f'.$i.'.action.title_mm')->label('Action Text in MM'),
+                                            Checkbox::make('detail.f'.$i.'.action.is_external')->label('Is External Link')->live(),
                                             TextInput::make('detail.f'.$i.'.action.link')->label('Enter action link!')->columnSpanFull(),
                                         ])->visible(fn (Get $get) => $get('detail.f'.$i.'.action_link_exist')),
                                   ]);
