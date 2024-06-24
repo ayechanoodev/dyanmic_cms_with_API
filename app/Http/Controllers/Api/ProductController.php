@@ -49,9 +49,9 @@ class ProductController extends BaseController
             $searchKey = $request->search_key;
             $query->where(function ($q) use ($searchKey): void {
                 $q->where('name', 'LIKE', "%{$searchKey}%")
-                ->orWhere('cover_title_en', 'LIKE', "%{$searchKey}%")
-                ->orWhere('cover_title_mm', 'LIKE', "%{$searchKey}%")
-                ->orWhere('overview', 'LIKE', "%{$searchKey}%");
+                    ->orWhere('cover_title_en', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('cover_title_mm', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('overview', 'LIKE', "%{$searchKey}%");
             });
         }
 
@@ -70,12 +70,12 @@ class ProductController extends BaseController
         $results = $query->paginate($limit);
         $data = ProductDetailResource::collection($results);
 
-        if (!$results) {
+        if (! $results) {
             return $this->response_with_error(204, 'No Record Found in Database');
         }
 
         $main_category_data = $main_category ? [
-            'id' => $main_category->id,
+            'id'   => $main_category->id,
             'name' => $main_category->name,
             'slug' => $main_category->slug,
         ] : null;
@@ -92,5 +92,4 @@ class ProductController extends BaseController
 
         return response()->json($response_data, 200);
     }
-
 }

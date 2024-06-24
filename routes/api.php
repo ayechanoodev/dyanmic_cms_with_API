@@ -69,7 +69,7 @@ Route::get('site-meta', [SiteSettingController::class, 'siteMeta']);
 Route::get('support', [SiteSettingController::class, 'getSupport']);
 Route::get('about', [SiteSettingController::class, 'getAbout']);
 
-Route::get('site-setting',function () {
+Route::get('site-setting', function (): void {
     dd(SiteSetting::get()->toArray()[0]);
 });
 

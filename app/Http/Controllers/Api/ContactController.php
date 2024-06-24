@@ -14,7 +14,7 @@ class ContactController extends BaseController
      */
     public function index(ContactApiRequest $request)
     {
-        $query = Contact::query();
+        $query = Contact::query()->with('footer');
 
         $query->when(
             isset($request->sort_by) && isset($request->sort_type),

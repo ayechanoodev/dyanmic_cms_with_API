@@ -49,7 +49,6 @@ class Setting extends Page implements HasForms
                 'banner_action'   => $siteSetting['banner_action'],
                 'banner_image'    => $siteSetting['banner_image'],
 
-
                 'quote_title_en'      => $siteSetting['quote_title_en'],
                 'quote_title_mm'      => $siteSetting['quote_title_mm'],
                 'quote_short_desc_en' => $siteSetting['quote_short_desc_en'],
@@ -278,7 +277,6 @@ class Setting extends Page implements HasForms
                 'banner_desc_mm'  => $data['banner_desc_mm'],
                 'banner_action'   => $data['banner_action'],
                 'banner_image'    => $data['banner_image'],
-
 
                 'quote_title_en'      => $data['quote_title_en'],
                 'quote_title_mm'      => $data['quote_title_mm'],

@@ -46,7 +46,7 @@ class SiteSettingController extends Controller
                         'mm' => $siteSettingData['banner_desc_mm'] ?? $siteSettingData['banner_desc_en'],
                     ],
                     'action' => $siteSettingData['banner_action'],
-                    'image' => $siteSettingData['banner_image']
+                    'image'  => $siteSettingData['banner_image'],
                 ],
                 'quote' => [
                     'title' => [
@@ -62,7 +62,7 @@ class SiteSettingController extends Controller
                         'mm' => $siteSettingData['quote_desc_mm'] ?? $siteSettingData['quote_desc_en'],
                     ],
                     'action' => $siteSettingData['quote_action'],
-                    'image' => $siteSettingData['quote_image'],
+                    'image'  => $siteSettingData['quote_image'],
                 ],
                 'goodToKnow' => [
                     'title' => [
@@ -78,7 +78,7 @@ class SiteSettingController extends Controller
                         'mm' => $siteSettingData['goodToKnow_desc_mm'] ?? $siteSettingData['goodToKnow_desc_en'],
                     ],
                     'action' => $siteSettingData['goodToKnow_action'],
-                    'image' => $siteSettingData['goodToKnow_image'],
+                    'image'  => $siteSettingData['goodToKnow_image'],
                 ],
                 'footer' => [
                     'title' => [
@@ -90,7 +90,7 @@ class SiteSettingController extends Controller
                         'mm' => $siteSettingData['footer_desc_mm'] ?? $siteSettingData['footer_desc_en'],
                     ],
                     'action' => $siteSettingData['footer_action'],
-                    'image' => $siteSettingData['footer_image'],
+                    'image'  => $siteSettingData['footer_image'],
                 ],
             ];
 
@@ -117,34 +117,34 @@ class SiteSettingController extends Controller
                 'en' => $siteSettingData['us_desc_en'],
                 'mm' => $siteSettingData['us_desc_mm'] ?? $siteSettingData['us_desc_en'],
             ],
-            'mvv'=> $siteSettingData['us_mvv'],
+            'mvv'    => $siteSettingData['us_mvv'],
             'banner' => [
-                    'title' => [
-                        'en' => $siteSettingData['banner_title_en'],
-                        'mm' => $siteSettingData['banner_title_mm'] ?? $siteSettingData['banner_title_en'],
-                    ],
-                    'desc' => [
-                        'en' => $siteSettingData['banner_desc_en'],
-                        'mm' => $siteSettingData['banner_desc_mm'] ?? $siteSettingData['banner_desc_en'],
-                    ],
-                    'action' => $siteSettingData['banner_action'],
-                    'image' => $siteSettingData['us_banner_image']
+                'title' => [
+                    'en' => $siteSettingData['banner_title_en'],
+                    'mm' => $siteSettingData['banner_title_mm'] ?? $siteSettingData['banner_title_en'],
                 ],
+                'desc' => [
+                    'en' => $siteSettingData['banner_desc_en'],
+                    'mm' => $siteSettingData['banner_desc_mm'] ?? $siteSettingData['banner_desc_en'],
+                ],
+                'action' => $siteSettingData['banner_action'],
+                'image'  => $siteSettingData['us_banner_image'],
+            ],
             'first_contact' => [
-                    'title' => [
-                        'en' => $siteSettingData['us_first_contact_title_en'],
-                        'mm' => $siteSettingData['us_first_contact_title_mm'] ?? $siteSettingData['us_first_contact_title_en'],
-                    ],
-                    'note' => [
-                        'en' => $siteSettingData['us_first_contact_note_en'],
-                        'mm' => $siteSettingData['us_first_contact_note_mm'] ?? $siteSettingData['us_first_contact_note_en'],
-                    ],
-                    'desc' => [
-                        'en' => $siteSettingData['us_first_contact_desc_en'],
-                        'mm' => $siteSettingData['us_first_contact_desc_mm'] ?? $siteSettingData['us_first_contact_desc_en'],
-                    ],
-                    'image' => $siteSettingData['us_first_contact_image'],
+                'title' => [
+                    'en' => $siteSettingData['us_first_contact_title_en'],
+                    'mm' => $siteSettingData['us_first_contact_title_mm'] ?? $siteSettingData['us_first_contact_title_en'],
                 ],
+                'note' => [
+                    'en' => $siteSettingData['us_first_contact_note_en'],
+                    'mm' => $siteSettingData['us_first_contact_note_mm'] ?? $siteSettingData['us_first_contact_note_en'],
+                ],
+                'desc' => [
+                    'en' => $siteSettingData['us_first_contact_desc_en'],
+                    'mm' => $siteSettingData['us_first_contact_desc_mm'] ?? $siteSettingData['us_first_contact_desc_en'],
+                ],
+                'image' => $siteSettingData['us_first_contact_image'],
+            ],
             'second_contact' => [
                 'title' => [
                     'en' => $siteSettingData['us_second_contact_title_en'],
@@ -171,7 +171,7 @@ class SiteSettingController extends Controller
                     'mm' => $siteSettingData['us_footer_desc_mm'] ?? $siteSettingData['us_footer_desc_en'],
                 ],
                 'action' => $siteSettingData['us_footer_action'],
-                'image' => $siteSettingData['us_footer_image'],
+                'image'  => $siteSettingData['us_footer_image'],
             ],
 
         ];
