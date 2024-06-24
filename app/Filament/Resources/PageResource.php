@@ -46,8 +46,16 @@ class PageResource extends Resource
                                 ->schema([
                                     Components\TextInput::make('title_en')->label('Title in EN'),
                                     Components\TextInput::make('title_mm')->label('Title in MM'),
-                                    TiptapEditor::make('desc_en')->label('Description in EN'),
-                                    TiptapEditor::make('desc_mm')->label('Description in MM'),
+                                    TiptapEditor::make('desc_en')
+                                        ->profile('default')
+                                        ->disableFloatingMenus()
+                                        ->disableBubbleMenus()
+                                        ->label('Description in English'),
+                                    TiptapEditor::make('desc_mm')
+                                        ->profile('default')
+                                        ->disableFloatingMenus()
+                                        ->disableBubbleMenus()
+                                        ->label('Description in MM'),
                                     Components\Grid::make()->schema([
                                     Components\Select::make('main_category_id')
                                         ->label('Category')
@@ -114,7 +122,7 @@ class PageResource extends Resource
                                                    }
                                                }
                                            }),
-                                   ])->visible(fn (Get $get) => $get('type_id') != Type::where('name', 'Homepage')->first()->id),
+                                   ]),
 
                                     Components\Grid::make()->schema([
                                         Components\Select::make('technologies')
@@ -135,7 +143,7 @@ class PageResource extends Resource
                                         Components\TextInput::make('home_info_page_link'),
 
 
-                                    ])->visible(fn (Get $get) => $get('type_id') == Type::where('name', 'Homepage')->first()->id),
+                                    ]),
                                 ]),
                             Wizard\Step::make('Step2')
                                 ->schema([
