@@ -516,8 +516,8 @@ class Setting extends Page implements HasForms
                                             ->schema([
                                                 TextInput::make('banner_title_en'),
                                                 TextInput::make('banner_title_mm'),
-                                                RichEditor::make('banner_desc_en')->columnSpanFull()->toolbarButtons([]),
-                                                RichEditor::make('banner_desc_mm')->columnSpanFull()->toolbarButtons([]),
+                                                Textarea::make('banner_desc_en')->columnSpanFull(),
+                                                Textarea::make('banner_desc_mm')->columnSpanFull(),
                                             ])->columns(2)->columnSpanFull(),
                                         Group::make()
                                             ->schema([
@@ -733,7 +733,7 @@ class Setting extends Page implements HasForms
     public  function updateHome($inputs){
 
 
-
+//        banner detail create and update
         $homepage = HomePage::first();
         //for banner saving
         if($homepage->banner){
@@ -748,8 +748,6 @@ class Setting extends Page implements HasForms
             ]);
 
         }
-
-
 
 
 
