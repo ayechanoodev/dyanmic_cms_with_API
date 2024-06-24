@@ -28,7 +28,7 @@ return [
                         'en' => 'Request a Quote',
                         'mm' => 'Request a Quote',
                     ],
-                    'slug' => 'get-a-quote',
+                    'slug' => 'request-a-quote',
                     'children' => null,
                 ],
                 'good_to_know' => [
