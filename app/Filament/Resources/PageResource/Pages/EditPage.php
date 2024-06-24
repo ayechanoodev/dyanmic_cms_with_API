@@ -82,7 +82,7 @@ class EditPage extends EditRecord
 
 
         foreach ($data['banners'] as $banner) {
-            if(is_null($banner['title_en'])){
+            if(is_null($banner['image'])){
                 continue;
             }
 
