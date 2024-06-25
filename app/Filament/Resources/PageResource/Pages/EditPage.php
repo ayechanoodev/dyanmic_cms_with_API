@@ -82,7 +82,7 @@ class EditPage extends EditRecord
 
 
         foreach ($data['banners'] as $banner) {
-            if(is_null($banner['title_en'])){
+            if(is_null($banner['image'])){
                 continue;
             }
 
@@ -94,10 +94,10 @@ class EditPage extends EditRecord
                 'desc_mm'   => $banner['desc_mm'],
                 'image'     => $banner['image'],
                 'action_exist'     => $banner['action_exist'] == true ? 1 : 0,
-                'is_external'     => $banner['is_external'] == true ? 1 : 0,
-                'slug'     => $banner['slug'],
-                'action_en'     => $banner['action_en'] ?? null,
-                'action_mm'     => $banner['action_mm'] ?? null,
+                'is_external'     => (array_key_exists('is_external', $banner) && $banner['is_external'] == true) ? 1 : 0,
+                'slug'     => (array_key_exists('slug', $banner)) ?  $banner['slug'] : null,
+                'action_en'     => (array_key_exists('action_en', $banner)) ?  $banner['action_en'] : null,
+                'action_mm'     => (array_key_exists('action_mm', $banner)) ?  $banner['action_mm'] : null,
             ]);
 
         }
