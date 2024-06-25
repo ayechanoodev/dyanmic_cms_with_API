@@ -61,7 +61,8 @@ class MainCategory extends Model
         return $this->hasMany(Enquiry::class, 'main_categorie_id');
     }
 
-    public  function page(){
+    public function page()
+    {
         return $this->hasOne(Page::class)->latest();
     }
 }

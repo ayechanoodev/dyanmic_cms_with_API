@@ -26,7 +26,6 @@ class FooterResource extends JsonResource
                 'mm' => $this->desc_mm,
             ],
 
-
             'details' => FooterDetailResource::collection($this->details),
         ];
     }

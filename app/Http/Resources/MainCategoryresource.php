@@ -42,12 +42,12 @@ class MainCategoryresource extends JsonResource
                 'mm' => $this->cover_mm_link_name,
             ],
 
-            'slug'      => $this->slug,
-            'parent_id' => $this->parent_id,
+            'slug'        => $this->slug,
+            'parent_id'   => $this->parent_id,
             'parent_slug' => $this->parent ? $this->parent->slug : null,
-            'published' => $this->published,
-            'is_child'  => $this->is_child,
-            'list '     => $this->children,
+            'published'   => $this->published,
+            'is_child'    => $this->is_child,
+            'list '       => $this->children,
         ];
     }
 }

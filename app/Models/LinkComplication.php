@@ -18,8 +18,6 @@ class LinkComplication extends Model
         'is_internal',
         'main_category_id',
         'value',
-        'action_type'
+        'action_type',
     ];
-
-
 }

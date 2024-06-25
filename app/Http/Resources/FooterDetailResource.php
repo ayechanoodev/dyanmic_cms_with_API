@@ -26,18 +26,18 @@ class FooterDetailResource extends JsonResource
                 'en' => $this->desc_en,
                 'mm' => $this->desc_mm,
             ],
-            'action_status' => $this->action_link_exist == 0 ? false: true,
-            'action' => [
+            'action_status' => $this->action_link_exist === 0 ? false : true,
+            'action'        => [
                 'title' => [
                     'en' => $this->action_en,
                     'mm' => $this->action_mm,
                 ],
-                'is_external' => $this->action_link_type == 1 ? true : false,
-                'link' => $this->action_link
+                'is_external' => $this->action_link_type === 1 ? true : false,
+                'link'        => $this->action_link,
             ],
 
-            'created_at'        => $this->created_at,
-            'updated_at'        => $this->updated_at,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
     }
 }

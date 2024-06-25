@@ -11,18 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('home_pages', function (Blueprint $table) {
-            if(!Schema::hasColumn('home_pages', 'category_list')){
+        Schema::table('home_pages', function (Blueprint $table): void {
+            if (! Schema::hasColumn('home_pages', 'category_list')) {
                 $table->json('category_list')->nullable();
                 $table->integer('card_style')->nullable();
                 $table->integer('card_type')->nullable();
-            }else{
+            } else {
                 $table->json('category_list')->nullable()->change();
-                $table->integer('card_style')->nullable()->change();;
-                $table->integer('card_type')->nullable()->change();;
+                $table->integer('card_style')->nullable()->change();
+                $table->integer('card_type')->nullable()->change();
             }
-
-
         });
     }
 
@@ -31,7 +29,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('home_pages', function (Blueprint $table) {
+        Schema::table('home_pages', function (Blueprint $table): void {
             //
         });
     }
