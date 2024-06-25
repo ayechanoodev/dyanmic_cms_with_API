@@ -54,7 +54,9 @@ class HomePage extends Model
     public function bannerDetails()
     {
         return $this->hasManyThrough(Bannerdetail::class, Banner::class, 'home_page_id', 'banner_id', 'id', 'id')
-            ->where('banners.default_page', true)->whereNotNull('bannerdetails.image');
+            ->where('banners.default_page', true)
+            ->where('bannerdetails.image','!=', '')
+            ->whereNotNull('bannerdetails.image');
     }
 
     public  function videoLink()
