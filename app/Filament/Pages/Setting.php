@@ -303,7 +303,7 @@ class Setting extends Page implements HasForms
                                     ->schema(function () {
                                         $i = 1;
                                         $menu = [];
-                                        while ($i !== 5) {
+                                        while ($i < 6) {
                                             $item = Section::make('Banner Upload ('.$i.')')
                                                 ->collapsed()
                                                 ->schema([

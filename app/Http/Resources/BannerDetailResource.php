@@ -14,7 +14,7 @@ class BannerDetailResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
+        $arr =  [
             'id'    => $this->id,
             'title' => [
                 'en' => $this->title_en,
@@ -25,10 +25,20 @@ class BannerDetailResource extends JsonResource
                 'mm' => $this->desc_mm,
             ],
             'image'        => url('storage/'.$this->image),
-            'action_exist' => $this->action_exist,
-            'slug'         => $this->slug,
+            'action_exist' => $this->action_exist == 1 ? true : false,
+            'action' => [
+                'title' => [
+                    'en' => $this->action_en,
+                    'mm' => $this->action_mm,
+                ],
+                'is_external' => $this->is_external == 1 ? true: false,
+                'link' => $this->slug,
+            ],
             'created_at'   => $this->created_at,
             'updated_at'   => $this->updated_at,
         ];
+
+
+        return $arr ;
     }
 }
