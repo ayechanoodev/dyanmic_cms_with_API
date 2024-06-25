@@ -301,7 +301,7 @@ class Setting extends Page implements HasForms
 
                                 Section::make("Step1 : Banners")
                                     ->schema(function () {
-                                        $i = 1;
+                                        $i = 0;
                                         $menu = [];
                                         while ($i !== 5) {
                                             $item = Section::make('Banner Upload ('.$i.')')
