@@ -36,16 +36,16 @@ class CreatePage extends CreateRecord
 
         foreach ($data['banners'] as $banner) {
             Bannerdetail::create([
-                'banner_id' => $main_banner->id,
-                'title_en'  => $banner['title_en'],
-                'title_mm'  => $banner['title_mm'],
-                'desc_en'   => $banner['desc_en'],
-                'desc_mm'   => $banner['desc_mm'],
-                'action_exist'     => $banner['action_exist'],
-                'is_external'     => (array_key_exists('is_external', $banner) && $banner['is_external'] == true) ? 1 : 0,
-                'slug'     => (array_key_exists('slug', $banner)) ?  $banner['slug'] : null,
-                'action_en'     => (array_key_exists('action_en', $banner)) ?  $banner['action_en'] : null,
-                'action_mm'     => (array_key_exists('action_mm', $banner)) ?  $banner['action_mm'] : null,
+                'banner_id'    => $main_banner->id,
+                'title_en'     => $banner['title_en'],
+                'title_mm'     => $banner['title_mm'],
+                'desc_en'      => $banner['desc_en'],
+                'desc_mm'      => $banner['desc_mm'],
+                'action_exist' => $banner['action_exist'],
+                'is_external'  => (array_key_exists('is_external', $banner) && $banner['is_external'] === true) ? 1 : 0,
+                'slug'         => (array_key_exists('slug', $banner)) ? $banner['slug'] : null,
+                'action_en'    => (array_key_exists('action_en', $banner)) ? $banner['action_en'] : null,
+                'action_mm'    => (array_key_exists('action_mm', $banner)) ? $banner['action_mm'] : null,
             ]);
         }
 

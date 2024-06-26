@@ -4,7 +4,6 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\FooterResource\Pages;
 use App\Models\Footer;
-use App\Models\MainCategory;
 use Filament\Forms;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Fieldset;
@@ -12,7 +11,6 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Section;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
@@ -32,8 +30,6 @@ class FooterResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-
-
     public static function form(Form $form): Form
     {
         return $form
@@ -45,23 +41,20 @@ class FooterResource extends Resource
                         2 => 'Category List',
                     ])
                     ->default(1)
-                    ->live()
-                ,
+                    ->live(),
                 Section::make('')->schema(function (Get $get) {
                     \Log::info($get('type'));
-                    if ($get('type') == 2) {
+                    if ($get('type') === 2) {
                         return [
                             TextInput::make('title_en'),
                             TextInput::make('title_mm'),
                             Forms\Components\RichEditor::make('desc_en')->label('description in EN'),
                             Forms\Components\RichEditor::make('desc_mm')->label('description in MM'),
                         ];
-                    }else{
+                    } else {
                         return [];
                     }
-
-
-                })->visible(fn (Get $get) => $get('type') == 2),
+                })->visible(fn (Get $get) => $get('type') === 2),
 
                 Grid::make(2)
                     ->label('i am here')
@@ -69,7 +62,7 @@ class FooterResource extends Resource
                         $list['1'] = [];
                         $list['2'] = [];
                         $list['default'] = [];
-                        if ($get('type') == 1) {
+                        if ($get('type') === 1) {
                             //                            $set('type',  1);
                             $item = Section::make('Image Section')
                                 ->schema([
@@ -80,7 +73,7 @@ class FooterResource extends Resource
                                     Textarea::make('detail.f1.desc_mm')->label('Description in MM'),
                                     FileUpload::make('detail.f1.image')->label('Choose Background Image'),
                                     Checkbox::make('detail.f1.action_link_exist')->label('Add Action Link')->live(),
-//                                            adding action link with field set for link two
+                                    //                                            adding action link with field set for link two
                                     Fieldset::make()->label('Setting')->schema([
                                         TextInput::make('detail.f1.action.title_en')->label('Action Text in EN'),
                                         TextInput::make('detail.f1.action.title_mm')->label('Action Text in MM'),
@@ -104,14 +97,14 @@ class FooterResource extends Resource
                                         Textarea::make('detail.f'.$i.'.desc_en')->label('Description in EN'),
                                         Textarea::make('detail.f'.$i.'.desc_mm')->label('Description in MM'),
                                         Checkbox::make('detail.f'.$i.'.action_link_exist')->label('Add Action Link')->live(),
-//                                            adding action link with field set for link two
+                                        //                                            adding action link with field set for link two
                                         Fieldset::make()->label('Setting')->schema([
                                             TextInput::make('detail.f'.$i.'.action.title_en')->label('Action Text in EN'),
                                             TextInput::make('detail.f'.$i.'.action.title_mm')->label('Action Text in MM'),
                                             Checkbox::make('detail.f'.$i.'.action.is_external')->label('Is External Link')->live(),
                                             TextInput::make('detail.f'.$i.'.action.link')->label('Enter action link!')->columnSpanFull(),
                                         ])->visible(fn (Get $get) => $get('detail.f'.$i.'.action_link_exist')),
-                                  ]);
+                                    ]);
                                 $i++;
                                 $list['2'][] = $item;
                             }

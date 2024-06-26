@@ -36,6 +36,8 @@ class SiteSetting extends Model
         'us_second_contact_title_en', 'us_second_contact_title_mm', 'us_second_contact_note_en',
         'us_second_contact_note_mm', 'us_second_contact_desc_en', 'us_second_contact_desc_mm', 'us_second_contact_image',
 
+        'contact_us_footer_title_en', 'contact_us_footer_title_mm', 'contact_us_footer_desc_en', 'contact_us_footer_desc_mm',
+        'contact_us_footer_action', 'contact_us_footer_image',
     ];
 
     protected $casts = [

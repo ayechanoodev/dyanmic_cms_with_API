@@ -10,12 +10,14 @@ class Banner extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['page_id','name','home_page_id', 'default_page'];
+    protected $fillable = ['page_id', 'name', 'home_page_id', 'default_page'];
+
     protected $casts = [
-        'default_page' => 'boolean'
+        'default_page' => 'boolean',
     ];
 
-    public function details(){
+    public function details()
+    {
         return $this->hasMany(Bannerdetail::class);
     }
 }

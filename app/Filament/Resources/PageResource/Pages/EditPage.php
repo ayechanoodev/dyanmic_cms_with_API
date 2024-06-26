@@ -23,27 +23,23 @@ class EditPage extends EditRecord
     {
         $model = $this->record;
 
-
-
         $data['banners'] = [];
 
-
         foreach ($model->banners as $k => $banner) {
-
             $item = [
-                'title_en' => $banner->title_en,
-                'title_mm' => $banner->title_mm,
-                'desc_en'  => $banner->desc_en,
-                'desc_mm'  => $banner->desc_mm,
-                'image'    => $banner->image,
+                'title_en'     => $banner->title_en,
+                'title_mm'     => $banner->title_mm,
+                'desc_en'      => $banner->desc_en,
+                'desc_mm'      => $banner->desc_mm,
+                'image'        => $banner->image,
                 'action_exist' => $banner->action_exist ?? null,
-                'is_external' => $banner->is_external == 1 ? true : false,
-                'action_en' => $banner->action_en ?? null,
-                'action_mm' => $banner->action_mm ?? null,
-                'slug' => $banner->slug ?? null,
+                'is_external'  => $banner->is_external === 1 ? true : false,
+                'action_en'    => $banner->action_en ?? null,
+                'action_mm'    => $banner->action_mm ?? null,
+                'slug'         => $banner->slug ?? null,
             ];
 
-            $data['banners'][$k+1] = $item;
+            $data['banners'][$k + 1] = $item;
         }
 
         if ($model->footer) {
@@ -55,7 +51,6 @@ class EditPage extends EditRecord
 
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
-
         //create Product
         $page = [
             'code'             => 'product',
@@ -77,29 +72,24 @@ class EditPage extends EditRecord
 
         $record->banners()->delete();
 
-
-
-
-
         foreach ($data['banners'] as $banner) {
-            if(is_null($banner['image'])){
+            if (is_null($banner['image'])) {
                 continue;
             }
 
             $detail = Bannerdetail::create([
-                'banner_id' => $main_banner->id,
-                'title_en'  => $banner['title_en'],
-                'title_mm'  => $banner['title_mm'],
-                'desc_en'   => $banner['desc_en'],
-                'desc_mm'   => $banner['desc_mm'],
-                'image'     => $banner['image'],
-                'action_exist'     => $banner['action_exist'] == true ? 1 : 0,
-                'is_external'     => (array_key_exists('is_external', $banner) && $banner['is_external'] == true) ? 1 : 0,
-                'slug'     => (array_key_exists('slug', $banner)) ?  $banner['slug'] : null,
-                'action_en'     => (array_key_exists('action_en', $banner)) ?  $banner['action_en'] : null,
-                'action_mm'     => (array_key_exists('action_mm', $banner)) ?  $banner['action_mm'] : null,
+                'banner_id'    => $main_banner->id,
+                'title_en'     => $banner['title_en'],
+                'title_mm'     => $banner['title_mm'],
+                'desc_en'      => $banner['desc_en'],
+                'desc_mm'      => $banner['desc_mm'],
+                'image'        => $banner['image'],
+                'action_exist' => $banner['action_exist'] === true ? 1 : 0,
+                'is_external'  => (array_key_exists('is_external', $banner) && $banner['is_external'] === true) ? 1 : 0,
+                'slug'         => (array_key_exists('slug', $banner)) ? $banner['slug'] : null,
+                'action_en'    => (array_key_exists('action_en', $banner)) ? $banner['action_en'] : null,
+                'action_mm'    => (array_key_exists('action_mm', $banner)) ? $banner['action_mm'] : null,
             ]);
-
         }
 
         if (array_key_exists('footer_id', $data) && ! is_null($data['footer_id'])) {
