@@ -240,6 +240,12 @@ class Setting extends Page implements HasForms
             'us_second_contact_desc_mm'  => $siteSetting['us_second_contact_desc_mm'],
             'us_second_contact_image'    => $siteSetting['us_second_contact_image'],
 
+            'contact_us_footer_title_en' => $siteSetting['contact_us_footer_title_en'],
+            'contact_us_footer_title_mm' => $siteSetting['contact_us_footer_title_mm'],
+            'contact_us_footer_desc_en'  => $siteSetting['contact_us_footer_desc_en'],
+            'contact_us_footer_desc_mm'  => $siteSetting['contact_us_footer_desc_mm'],
+            'contact_us_footer_action'   => $siteSetting['contact_us_footer_action'],
+            'contact_us_footer_image'    => $siteSetting['contact_us_footer_image'],
         ];
 
         $data = array_merge($refill, $homeattr);
@@ -420,15 +426,6 @@ class Setting extends Page implements HasForms
                                         TextInput::make('home.prj_ref.title_mm'),
                                         TextInput::make('home.prj_ref.desc_en'),
                                         TextInput::make('home.prj_ref.desc_mm'),
-
-                                        //                                        Checkbox::make('home.prj.action.status')->label('Add Action Link')->live(),
-                                        ////                                            adding action link with field set for link three
-                                        //                                        Fieldset::make()->label('Setting')->schema([
-                                        //                                            TextInput::make('home.prj.action.title_en')->label('Action Text in EN'),
-                                        //                                            TextInput::make('home.prj.action.title_mm')->label('Action Text in MM'),
-                                        //                                            TextInput::make('home.prj.action.link')->label('Paste Link here!')->columnSpanFull(),
-                                        //                                        ])->visible(fn (Get $get) => $get('home.prj.action.status')),
-
                                     ])->columns([
                                         'sm'  => 2,
                                         'xl'  => 2,
@@ -469,46 +466,46 @@ class Setting extends Page implements HasForms
 
                             ]),
 
-                        Tabs\Tab::make('Contact Us')
+                        Tabs\Tab::make('Support us')
                             ->schema([
                                 Section::make()
-                                    ->description('Settings for contact us page.')
+                                    ->description('Settings for support us page.')
                                     ->schema([
 
                                         Group::make()
                                             ->schema([
-                                                TextInput::make('banner_title_en'),
-                                                TextInput::make('banner_title_mm'),
-                                                Textarea::make('banner_desc_en')->columnSpanFull(),
-                                                Textarea::make('banner_desc_mm')->columnSpanFull(),
+                                                TextInput::make('banner_title_en')->label('banner Title in En'),
+                                                TextInput::make('banner_title_mm')->label('banner Title in Mm'),
+                                                Textarea::make('banner_desc_en')->label('Banner Description in En')->columnSpanFull(),
+                                                Textarea::make('banner_desc_mm')->label('Banner Description in Mm')->columnSpanFull(),
                                             ])->columns(2)->columnSpanFull(),
 
                                         Group::make()
                                             ->schema([
-                                                TextInput::make('footer_title_en'),
-                                                TextInput::make('footer_title_mm'),
-                                                Textarea::make('footer_desc_en')->columnSpanFull(),
-                                                Textarea::make('footer_desc_mm')->columnSpanFull(),
+                                                TextInput::make('footer_title_en')->label('Footer Title in En'),
+                                                TextInput::make('footer_title_mm')->label('Footer Title in Mm'),
+                                                Textarea::make('footer_desc_en')->label('Footer Description in En')->columnSpanFull(),
+                                                Textarea::make('footer_desc_mm')->label('Footer Description in Mm')->columnSpanFull(),
                                             ])->columns(2)->columnSpanFull(),
 
                                         Group::make()
                                             ->schema([
                                                 Section::make([
-                                                    TextInput::make('quote_title_en'),
-                                                    TextInput::make('quote_title_mm'),
-                                                    TextInput::make('quote_short_desc_en'),
-                                                    TextInput::make('quote_short_desc_mm'),
-                                                    TextInput::make('quote_desc_en'),
-                                                    TextInput::make('quote_desc_mm'),
-                                                    TextInput::make('quote_action'),
+                                                    TextInput::make('quote_title_en')->label('Quote Title in En'),
+                                                    TextInput::make('quote_title_mm')->label('Quote Title in Mm'),
+                                                    TextInput::make('quote_short_desc_en')->label('Quote Short Description in En'),
+                                                    TextInput::make('quote_short_desc_mm')->label('Quote Short Description in Mm'),
+                                                    TextInput::make('quote_desc_en')->label('Quote Description in En'),
+                                                    TextInput::make('quote_desc_mm')->label('Quote Description in Mm'),
+                                                    TextInput::make('quote_action')->url(),
                                                 ])->columns(2)->description('data of quote'),
                                                 Section::make([
-                                                    TextInput::make('goodToKnow_title_en'),
-                                                    TextInput::make('goodToKnow_title_mm'),
-                                                    TextInput::make('goodToKnow_short_desc_en'),
-                                                    TextInput::make('goodToKnow_short_desc_mm'),
-                                                    TextInput::make('goodToKnow_desc_en'),
-                                                    TextInput::make('goodToKnow_desc_mm'),
+                                                    TextInput::make('goodToKnow_title_en')->label('Good to Know Title in En'),
+                                                    TextInput::make('goodToKnow_title_mm')->label('Good to Know Title in Mm'),
+                                                    TextInput::make('goodToKnow_short_desc_en')->label('Good to Know Short Description in En'),
+                                                    TextInput::make('goodToKnow_short_desc_mm')->label('Good to Know Short Description in Mm'),
+                                                    TextInput::make('goodToKnow_desc_en')->label('Good to Know Description in En'),
+                                                    TextInput::make('goodToKnow_desc_mm')->label('Good to Know Description in Mm'),
                                                     TextInput::make('goodToKnow_action'),
                                                 ])->columns(2)->description('data of good to know'),
                                             ])->columnSpanFull(),
@@ -521,6 +518,7 @@ class Setting extends Page implements HasForms
                                         TextInput::make('footer_action'),
                                         FileUpload::make('footer_image'),
                                         FileUpload::make('goodToKnow_image'),
+                                        FileUPload::make('quote_image'),
                                     ])->columnSpan(1),
                             ])->columns(3),
                         Tabs\Tab::make('About Us')
@@ -530,33 +528,33 @@ class Setting extends Page implements HasForms
                                     ->schema([
                                         Group::make()
                                             ->schema([
-                                                TextInput::make('banner_title_en'),
-                                                TextInput::make('banner_title_mm'),
-                                                Textarea::make('banner_desc_en')->columnSpanFull(),
-                                                Textarea::make('banner_desc_mm')->columnSpanFull(),
+                                                TextInput::make('banner_title_en')->label('Banner Title In En'),
+                                                TextInput::make('banner_title_mm')->label('Banner Title In Mm'),
+                                                Textarea::make('banner_desc_en')->label('Banner Description In En')->columnSpanFull(),
+                                                Textarea::make('banner_desc_mm')->label('Banner Description In Mm')->columnSpanFull(),
                                             ])->columns(2)->columnSpanFull(),
 
                                         Group::make()
                                             ->schema([
-                                                TextInput::make('footer_title_en'),
-                                                TextInput::make('footer_title_mm'),
-                                                Textarea::make('footer_desc_en')->columnSpanFull(),
-                                                Textarea::make('footer_desc_mm')->columnSpanFull(),
+                                                TextInput::make('footer_title_en')->label('Footer Title In En'),
+                                                TextInput::make('footer_title_mm')->label('Footer Title In Mm'),
+                                                Textarea::make('footer_desc_en')->label('Footer Description In En')->columnSpanFull(),
+                                                Textarea::make('footer_desc_mm')->label('Footer Description In Mm')->columnSpanFull(),
                                             ])->columns(2)->columnSpanFull(),
                                         Group::make()
                                             ->schema([
                                                 TextInput::make('us_title_en')->label('About us Title in en'),
                                                 TextInput::make('us_title_mm')->label('About us Title in mm'),
-                                                RichEditor::make('us_desc_en')->columnSpanFull()->toolbarButtons([]),
-                                                RichEditor::make('us_desc_mm')->columnSpanFull()->toolbarButtons([]),
+                                                RichEditor::make('us_desc_en')->label('Description in Mm')->columnSpanFull()->toolbarButtons([]),
+                                                RichEditor::make('us_desc_mm')->label('Description in Mm')->columnSpanFull()->toolbarButtons([]),
                                                 Repeater::make('us_mvv')
                                                     ->schema([
-                                                        TextInput::make('title_en'),
-                                                        TextInput::make('title_mm'),
-                                                        TextInput::make('note_en'),
-                                                        TextInput::make('note_mm'),
-                                                        TextInput::make('desc_en')->columnSpanFull(),
-                                                        TextInput::make('desc_mm')->columnSpanFull(),
+                                                        TextInput::make('title_en')->label('Title in En'),
+                                                        TextInput::make('title_mm')->label('Title in Mm'),
+                                                        TextInput::make('note_en')->label('Short Description in En'),
+                                                        TextInput::make('note_mm')->label('Short Description in Mm'),
+                                                        TextInput::make('desc_en')->label('Description in Mm')->columnSpanFull(),
+                                                        TextInput::make('desc_mm')->label('Description in Mm')->columnSpanFull(),
                                                         FileUpload::make('icon')->avatar(),
                                                     ])
                                                     ->columns(2)
@@ -636,7 +634,18 @@ class Setting extends Page implements HasForms
                                         'underline',
                                         'undo',
                                     ]),
-                            ])->columns(2),
+                            ])
+                            ->columns(2),
+                        Tabs\Tab::make('Contact us')
+                            ->schema([
+                                TextInput::make('contact_us_footer_title_en')->label('Contact us Footer Title in En'),
+                                TextInput::make('contact_us_footer_title_mm')->label('Contact us Footer Title in Mm'),
+                                TextInput::make('contact_us_footer_desc_en')->label('Contact us Footer Description in En'),
+                                TextInput::make('contact_us_footer_desc_mm')->label('Contact us Footer Description in Mm'),
+                                TextInput::make('contact_us_footer_action')->url(),
+                                FileUpload::make('contact_us_footer_image'),
+                            ]),
+
                     ]),
 
             ])
@@ -647,7 +656,7 @@ class Setting extends Page implements HasForms
     {
         try {
             $data = $this->form->getState();
-
+            // dd($data);
             $existingSettings = SiteSetting::firstOrNew(['id' => 1]);
             $attributes = [
                 'phone'             => $data['phone'] ?? null,
@@ -701,6 +710,13 @@ class Setting extends Page implements HasForms
                 'us_second_contact_desc_en'  => $data['us_second_contact_desc_en'],
                 'us_second_contact_desc_mm'  => $data['us_second_contact_desc_mm'],
                 'us_second_contact_image'    => $data['us_second_contact_image'],
+
+                'contact_us_footer_title_en' => $data['contact_us_footer_title_en'],
+                'contact_us_footer_title_mm' => $data['contact_us_footer_title_mm'],
+                'contact_us_footer_desc_en'  => $data['contact_us_footer_desc_en'],
+                'contact_us_footer_desc_mm'  => $data['contact_us_footer_desc_mm'],
+                'contact_us_footer_action'   => $data['contact_us_footer_action'],
+                'contact_us_footer_image'    => $data['contact_us_footer_image'],
             ];
             $attributes = array_merge($existingSettings->toArray(), $attributes);
 
