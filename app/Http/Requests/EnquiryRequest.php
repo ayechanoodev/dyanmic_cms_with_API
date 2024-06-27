@@ -23,13 +23,13 @@ class EnquiryRequest extends FormRequest
     {
         return [
             'interest_id'       => 'required|exists:interests,id',
-            'interest_desc'     => 'string',
+            'interest_desc'     => 'nullable|string',
             'required_id'       => 'nullable|exists:requireds,id',
             'main_categorie_id' => 'nullable|exists:main_categories,id',
-            'detail'            => 'string',
+            'detail'            => 'nullable|string',
             'name'              => 'required|string|max:255',
             'position_id'       => 'nullable|exists:positions,id',
-            'phone'             => 'string|max:20',
+            'phone'             => 'nullable|string|max:20',
             'email'             => 'required|email|max:255',
             'company_name'      => 'required|string|max:255',
         ];

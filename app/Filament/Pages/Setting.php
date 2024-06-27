@@ -656,7 +656,7 @@ class Setting extends Page implements HasForms
     {
         try {
             $data = $this->form->getState();
-            // dd($data);
+            dd($data);
             $existingSettings = SiteSetting::firstOrNew(['id' => 1]);
             $attributes = [
                 'phone'             => $data['phone'] ?? null,
@@ -672,6 +672,13 @@ class Setting extends Page implements HasForms
                 'banner_desc_mm'  => $data['banner_desc_mm'],
                 'banner_action'   => $data['banner_action'],
                 'banner_image'    => $data['banner_image'],
+
+                'footer_title_en' => $data['footer_title_en'],
+                'footer_title_mm' => $data['footer_title_mm'],
+                'footer_desc_en'  => $data['footer_desc_en'],
+                'footer_desc_mm'  => $data['footer_desc_mm'],
+                'footer_action'   => $data['footer_action'],
+                'footer_image'    => $data['contact_us_footer_image'],
 
                 'quote_title_en'      => $data['quote_title_en'],
                 'quote_title_mm'      => $data['quote_title_mm'],

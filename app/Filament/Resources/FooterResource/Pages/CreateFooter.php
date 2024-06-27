@@ -16,7 +16,6 @@ class CreateFooter extends CreateRecord
     {
         if ($data['type'] === 2) {
             $footer = Footer::create([
-                'title'    => $data['title'],
                 'title_en' => $data['title_en'],
                 'title_mm' => $data['title_mm'],
                 'desc_en'  => $data['desc_en'],
@@ -27,7 +26,6 @@ class CreateFooter extends CreateRecord
         } else {
             $results = $data['detail']['f1'];
             $footer = Footer::create([
-                'title'    => $results['title'],
                 'title_en' => $results['title_en'],
                 'title_mm' => $results['title_mm'],
                 'desc_en'  => $results['desc_en'],

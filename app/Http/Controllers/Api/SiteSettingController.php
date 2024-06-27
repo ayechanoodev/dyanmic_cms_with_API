@@ -40,7 +40,7 @@ class SiteSettingController extends Controller
     public function getSupport()
     {
         $siteSetting = SiteSetting::first();
-
+        // dd($siteSetting->footer_title_en);
         if ($siteSetting) {
             $siteSettingData = $siteSetting->toArray();
             $groupedData = [
