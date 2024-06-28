@@ -76,6 +76,11 @@ return [
         'main_sec' => 3,
         'footer_sec' => 4,
         'img_sec' => 5,
+        'setting_support_banner' => 6,
+        'setting_support_footer' => 7,
+        'setting_about_banner' => 8,
+        'setting_about_footer' => 9,
+        'setting_contact_footer' => 10,
     ],
 //              1 for external url, 2 for phone, 3 for internal url
     'action_types' => [
