@@ -33,14 +33,7 @@ class ContactResource extends JsonResource
             'link'         => $this->link,
             'image'        => $this->image ? url('storage/'.$this->image) : null,
             'created_at'   => $this->created_at,
-            'footer'       => null,
         ];
-
-        if ($this->footer_id) {
-            if (count($this->footer->details) > 0) {
-                $arr['footer'] = new FooterResource($this->footer);
-            }
-        }
 
         return $arr;
     }

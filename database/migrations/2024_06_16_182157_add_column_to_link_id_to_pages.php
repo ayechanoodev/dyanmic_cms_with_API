@@ -11,30 +11,27 @@ return new class extends Migration
      */
     public function up(): void
     {
-
-        Schema::table('pages', function (Blueprint $table) {
-            if(Schema::hasColumn('pages', 'link_one_id')){
+        Schema::table('pages', function (Blueprint $table): void {
+            if (Schema::hasColumn('pages', 'link_one_id')) {
                 $table->dropForeign(['link_one_id']);
                 $table->dropColumn('link_one_id');
             }
-            if(Schema::hasColumn('pages', 'link_two_id')){
+            if (Schema::hasColumn('pages', 'link_two_id')) {
                 $table->dropForeign(['link_two_id']);
                 $table->dropColumn('link_two_id');
             }
-            if(Schema::hasColumn('pages', 'link_three_id')){
+            if (Schema::hasColumn('pages', 'link_three_id')) {
                 $table->dropForeign(['link_three_id']);
                 $table->dropColumn('link_three_id');
             }
-            if(Schema::hasColumn('pages', 'link_four_id')){
+            if (Schema::hasColumn('pages', 'link_four_id')) {
                 $table->dropForeign(['link_four_id']);
                 $table->dropColumn('link_four_id');
             }
-            if(Schema::hasColumn('pages', 'link_five_id')){
+            if (Schema::hasColumn('pages', 'link_five_id')) {
                 $table->dropForeign(['link_five_id']);
                 $table->dropColumn('link_five_id');
             }
-
-
         });
     }
 
@@ -43,7 +40,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('pages', function (Blueprint $table) {
+        Schema::table('pages', function (Blueprint $table): void {
             //
         });
     }

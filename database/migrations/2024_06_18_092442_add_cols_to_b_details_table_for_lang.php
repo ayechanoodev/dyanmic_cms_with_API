@@ -11,38 +11,33 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('bannerdetails', function (Blueprint $table) {
-            if(!Schema::hasColumn('bannerdetails','action_en')){
+        Schema::table('bannerdetails', function (Blueprint $table): void {
+            if (! Schema::hasColumn('bannerdetails', 'action_en')) {
                 $table->string('action_en')->nullable();
             }
 
-            if(!Schema::hasColumn('bannerdetails','action_mm')){
+            if (! Schema::hasColumn('bannerdetails', 'action_mm')) {
                 $table->string('action_mm')->nullable();
             }
 
-            if(!Schema::hasColumn('bannerdetails','is_external')){
+            if (! Schema::hasColumn('bannerdetails', 'is_external')) {
                 $table->string('is_external')->default(false);
             }
 
-            if(Schema::hasColumn('bannerdetails','is_external')){
+            if (Schema::hasColumn('bannerdetails', 'is_external')) {
                 $table->boolean('is_external')->default(false)->change();
             }
-
         });
 
-
-        Schema::table('footerdetails', function (Blueprint $table) {
-            if(!Schema::hasColumn('footerdetails','action_en')){
+        Schema::table('footerdetails', function (Blueprint $table): void {
+            if (! Schema::hasColumn('footerdetails', 'action_en')) {
                 $table->string('action_en')->nullable();
             }
 
-            if(!Schema::hasColumn('footerdetails','action_mm')){
+            if (! Schema::hasColumn('footerdetails', 'action_mm')) {
                 $table->string('action_mm')->nullable();
             }
-
-
         });
-
     }
 
     /**
@@ -50,7 +45,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('bannerdetails', function (Blueprint $table) {
+        Schema::table('bannerdetails', function (Blueprint $table): void {
             //
         });
     }

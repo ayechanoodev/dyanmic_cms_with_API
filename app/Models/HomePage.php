@@ -38,6 +38,45 @@ class HomePage extends Model
 
     ];
 
+    public function banner()
+    {
+        return $this->hasOne(Banner::class, 'home_page_id', 'id')->latest();
+    }
+
+    public function bannerDetails()
+    {
+        return $this->hasManyThrough(Bannerdetail::class, Banner::class, 'home_page_id', 'banner_id', 'id', 'id')
+            ->where('banners.default_page', true)
+            ->where('bannerdetails.image', '!=', '')
+            ->whereNotNull('bannerdetails.image');
+    }
+
+    public function videoLink()
+    {
+        return $this->hasOne(LinkComplication::class, 'model_id', 'id')
+            ->where('grade', config('helper.link_grade.video'))
+            ->where('model_type', 'App\Models\HomePage');
+    }
+
+    public function mainSecLink()
+    {
+        return $this->hasOne(LinkComplication::class, 'model_id', 'id')
+            ->where('grade', config('helper.link_grade.main_sec'))
+            ->where('model_type', 'App\Models\HomePage');
+    }
+
+    public function imgLink()
+    {
+        return $this->hasOne(LinkComplication::class, 'model_id', 'id')
+            ->where('grade', config('helper.link_grade.img_sec'))
+            ->where('model_type', 'App\Models\HomePage');
+    }
+
+    public function footer()
+    {
+        return Footer::with('details')->where('id', $this->footer_id)->first();
+    }
+
     protected function casts(): array
     {
         return [
@@ -45,50 +84,4 @@ class HomePage extends Model
             'category_list' => 'array',
         ];
     }
-
-    public  function banner()
-    {
-        return $this->hasOne(Banner::class,'home_page_id', 'id')->latest();
-    }
-
-    public function bannerDetails()
-    {
-        return $this->hasManyThrough(Bannerdetail::class, Banner::class, 'home_page_id', 'banner_id', 'id', 'id')
-            ->where('banners.default_page', true)
-            ->where('bannerdetails.image','!=', '')
-            ->whereNotNull('bannerdetails.image');
-    }
-
-    public  function videoLink()
-    {
-        return $this->hasOne(LinkComplication::class,'model_id','id')
-            ->where('grade',config('helper.link_grade.video'))
-            ->where('model_type', 'App\Models\HomePage');
-    }
-
-    public  function mainSecLink()
-    {
-        return $this->hasOne(LinkComplication::class,'model_id','id')
-            ->where('grade',config('helper.link_grade.main_sec'))
-            ->where('model_type', 'App\Models\HomePage');
-    }
-
-
-    public  function imgLink()
-    {
-        return $this->hasOne(LinkComplication::class,'model_id','id')
-            ->where('grade',config('helper.link_grade.img_sec'))
-            ->where('model_type', 'App\Models\HomePage');
-    }
-
-    public  function footer()
-    {
-        return Footer::with('details')->where('id',$this->footer_id)->first();
-    }
-
-
-
-
-
-
 }

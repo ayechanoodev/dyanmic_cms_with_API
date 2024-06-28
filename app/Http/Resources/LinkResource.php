@@ -19,7 +19,7 @@ class LinkResource extends JsonResource
                 'en' => $this->title_en,
                 'mm' => $this->title_mm,
             ],
-            'link' => $this->value
+            'link' => $this->value,
         ];
     }
 }

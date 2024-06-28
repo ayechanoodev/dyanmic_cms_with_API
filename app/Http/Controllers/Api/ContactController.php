@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Requests\ContactApiRequest;
 use App\Http\Resources\ContactResource;
 use App\Models\Contact;
+use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 
 class ContactController extends BaseController
@@ -15,6 +16,20 @@ class ContactController extends BaseController
     public function index(ContactApiRequest $request)
     {
         $query = Contact::query()->with('footer');
+        $siteSetting = SiteSetting::select('contact_us_footer_title_en', 'contact_us_footer_title_mm', 'contact_us_footer_desc_en', 'contact_us_footer_desc_mm', 'contact_us_footer_action', 'contact_us_footer_image')->first();
+        $footer = $siteSetting ? [
+            'contact_us_footer_title' => [
+                'contact_us_footer_title_en' => $siteSetting->contact_us_footer_title_en,
+                'contact_us_footer_title_mm' => $siteSetting->contact_us_footer_title_mm,
+            ],
+            'contact_us_footer_desc' => [
+                'contact_us_footer_desc_en' => $siteSetting->contact_us_footer_desc_en,
+                'contact_us_footer_desc_mm' => $siteSetting->contact_us_footer_desc_mm,
+            ],
+            'contact_us_footer_action' => $siteSetting->contact_us_footer_action,
+            'is_internal'              => strpos($siteSetting->contact_us_footer_action, config('app.url')) !== false,
+            'contact_us_footer_image'  => $siteSetting->contact_us_footer_image,
+        ] : null;
 
         $query->when(
             isset($request->sort_by) && isset($request->sort_type),
@@ -22,7 +37,27 @@ class ContactController extends BaseController
             fn ($q) => $q->latest('created_at')
         );
 
-        return $this->response_with_paganated($query, $request, 'App\Http\Resources\ContactResource');
+        $page = $request->page ?? 1;
+        $limit = $request->limit ?? 10;
+
+        $results = $query->paginate($limit);
+        $data = ContactResource::collection($results);
+
+        if (! $results) {
+            return $this->response_with_error(204, 'No Record Found in Database ');
+        }
+
+        return response()->json([
+            'total'         => $results->total(),
+            'per_page'      => $results->perPage(),
+            'current_page'  => $results->currentPage(),
+            'total_pages'   => $results->lastPage(),
+            'footer'        => $footer,
+            'can_load_more' => $results->total() === 0 || $page >= $results->total() ? false : true,
+            'data'          => $data,
+        ], 200);
+
+        // return $this->response_with_paganated($query, $request, 'App\Http\Resources\ContactResource');
     }
 
     /**

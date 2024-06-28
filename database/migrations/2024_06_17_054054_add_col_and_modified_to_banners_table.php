@@ -11,30 +11,30 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('banners', function (Blueprint $table) {
-            if(!Schema::hasColumn('banners','default_page')){
+        Schema::table('banners', function (Blueprint $table): void {
+            if (! Schema::hasColumn('banners', 'default_page')) {
                 $table->boolean('default_page')->default(false);
             }
-            if(!Schema::hasColumn('banners','name')){
+            if (! Schema::hasColumn('banners', 'name')) {
                 $table->string('name')->nullable();
             }
 
-            if(!Schema::hasColumn('banners','model_type')){
+            if (! Schema::hasColumn('banners', 'model_type')) {
                 $table->string('model_type')->nullable();
             }
-            if(!Schema::hasColumn('banners','home_page_id')){
+            if (! Schema::hasColumn('banners', 'home_page_id')) {
                 $table->unsignedBigInteger('home_page_id')->nullable();
                 $table->foreign('home_page_id')
-                        ->references('id')
-                        ->on('home_pages');
-            }else{
+                    ->references('id')
+                    ->on('home_pages');
+            } else {
                 $table->unsignedBigInteger('home_page_id')->nullable();
                 $table->foreign('home_page_id')
                     ->references('id')
                     ->on('home_pages');
             }
 
-            if(Schema::hasColumn('banners','page_id')){
+            if (Schema::hasColumn('banners', 'page_id')) {
                 $table->unsignedBigInteger('page_id')->nullable()->change();
             }
         });
@@ -45,7 +45,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('banners', function (Blueprint $table) {
+        Schema::table('banners', function (Blueprint $table): void {
             //
         });
     }
