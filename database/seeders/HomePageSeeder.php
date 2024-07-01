@@ -42,28 +42,31 @@ class HomePageSeeder extends Seeder
                     'category_list'         => null,
                 ]
             );
+
+            if ($homepage->banner) {
+                $banner = $homepage->banner;
+            } else {
+                $banner = Banner::create([
+                    'name'         => 'DKSH Home Page',
+                    'home_page_id' => $homepage->id,
+                    'default_page' => true,
+                ]);
+            }
+
+            for ($i = 0; $i < 5; $i++) {
+                $temp_arr = [
+                    'banner_id' => $banner->id,
+                    'title_mm'  => '',
+                    'title_en'  => '',
+                    'desc_en'   => '',
+                    'desc_mm'   => '',
+                    'image'     => '',
+                ];
+                Bannerdetail::create($temp_arr);
+            }
+
         }
 
-        if ($homepage->banner) {
-            $banner = $homepage->banner;
-        } else {
-            $banner = Banner::create([
-                'name'         => 'DKSH Home Page',
-                'home_page_id' => $homepage->id,
-                'default_page' => true,
-            ]);
-        }
 
-        for ($i = 0; $i < 5; $i++) {
-            $temp_arr = [
-                'banner_id' => $banner->id,
-                'title_mm'  => '',
-                'title_en'  => '',
-                'desc_en'   => '',
-                'desc_mm'   => '',
-                'image'     => '',
-            ];
-            Bannerdetail::create($temp_arr);
-        }
     }
 }

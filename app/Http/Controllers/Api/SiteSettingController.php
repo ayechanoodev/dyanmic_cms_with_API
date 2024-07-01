@@ -12,6 +12,7 @@ use App\Models\GoodToKnow;
 use App\Models\HomePage;
 use App\Models\MainCategory;
 use App\Models\SiteSetting;
+use App\Models\Supportpage;
 
 class SiteSettingController extends Controller
 {
@@ -39,7 +40,7 @@ class SiteSettingController extends Controller
 
     public function getSupport()
     {
-        $siteSetting = SiteSetting::first();
+        $siteSetting = Supportpage::first();
         // dd($siteSetting->footer_title_en);
         if ($siteSetting) {
             $siteSettingData = $siteSetting->toArray();
@@ -53,8 +54,8 @@ class SiteSettingController extends Controller
                         'en' => $siteSettingData['banner_desc_en'],
                         'mm' => $siteSettingData['banner_desc_mm'] ?? $siteSettingData['banner_desc_en'],
                     ],
-                    'action' => $siteSettingData['banner_action'],
-                    'image'  => $siteSettingData['banner_image'],
+                    'action' => new LinkResource($siteSetting->bannerLink),
+                    'image'  => null,
                 ],
                 'quote' => [
                     'title' => [
@@ -69,7 +70,7 @@ class SiteSettingController extends Controller
                         'en' => $siteSettingData['quote_desc_en'],
                         'mm' => $siteSettingData['quote_desc_mm'] ?? $siteSettingData['quote_desc_en'],
                     ],
-                    'action' => $siteSettingData['quote_action'],
+                    'action' => new LinkResource($siteSetting->quotLink),
                     'image'  => $siteSettingData['quote_image'],
                 ],
                 'goodToKnow' => [
@@ -85,21 +86,10 @@ class SiteSettingController extends Controller
                         'en' => $siteSettingData['goodToKnow_desc_en'],
                         'mm' => $siteSettingData['goodToKnow_desc_mm'] ?? $siteSettingData['goodToKnow_desc_en'],
                     ],
-                    'action' => $siteSettingData['goodToKnow_action'],
+                    'action' => new LinkResource($siteSetting->gtoKLink),
                     'image'  => $siteSettingData['goodToKnow_image'],
                 ],
-                'footer' => [
-                    'title' => [
-                        'en' => $siteSettingData['footer_title_en'],
-                        'mm' => $siteSettingData['footer_title_mm'] ?? $siteSettingData['footer_title_en'],
-                    ],
-                    'desc' => [
-                        'en' => $siteSettingData['footer_desc_en'],
-                        'mm' => $siteSettingData['footer_desc_mm'] ?? $siteSettingData['footer_desc_en'],
-                    ],
-                    'action' => $siteSettingData['footer_action'],
-                    'image'  => $siteSettingData['footer_image'],
-                ],
+                'footer' => null
             ];
 
             return response()->json($groupedData);
@@ -116,6 +106,7 @@ class SiteSettingController extends Controller
         }
         $siteSettingData = $siteSetting->toArray();
 
+
         $aboutData = [
             'title' => [
                 'en' => $siteSettingData['us_title_en'],
@@ -128,14 +119,14 @@ class SiteSettingController extends Controller
             'mvv'    => $siteSettingData['us_mvv'],
             'banner' => [
                 'title' => [
-                    'en' => $siteSettingData['banner_title_en'],
-                    'mm' => $siteSettingData['banner_title_mm'] ?? $siteSettingData['banner_title_en'],
+                    'en' => $siteSettingData['us_banner_title_en'],
+                    'mm' => $siteSettingData['us_banner_title_mm'] ?? $siteSettingData['us_banner_title_en'],
                 ],
                 'desc' => [
-                    'en' => $siteSettingData['banner_desc_en'],
-                    'mm' => $siteSettingData['banner_desc_mm'] ?? $siteSettingData['banner_desc_en'],
+                    'en' => $siteSettingData['us_banner_desc_en'],
+                    'mm' => $siteSettingData['us_banner_desc_mm'] ?? $siteSettingData['us_banner_desc_en'],
                 ],
-                'action' => $siteSettingData['banner_action'],
+                'action' => new LinkResource($siteSetting->bannerLink),
                 'image'  => $siteSettingData['us_banner_image'],
             ],
             'first_contact' => [
@@ -151,7 +142,7 @@ class SiteSettingController extends Controller
                     'en' => $siteSettingData['us_first_contact_desc_en'],
                     'mm' => $siteSettingData['us_first_contact_desc_mm'] ?? $siteSettingData['us_first_contact_desc_en'],
                 ],
-                'image' => $siteSettingData['us_first_contact_image'],
+                'image' => url('storage/'.$siteSettingData['us_first_contact_image']),
             ],
             'second_contact' => [
                 'title' => [
@@ -166,7 +157,7 @@ class SiteSettingController extends Controller
                     'en' => $siteSettingData['us_second_contact_desc_en'],
                     'mm' => $siteSettingData['us_second_contact_desc_mm'] ?? $siteSettingData['us_second_contact_desc_en'],
                 ],
-                'image' => $siteSettingData['us_second_contact_image'],
+                'image' => url('storage/'.$siteSettingData['us_second_contact_image']),
             ],
 
             'footer' => [
@@ -178,8 +169,8 @@ class SiteSettingController extends Controller
                     'en' => $siteSettingData['us_footer_desc_en'],
                     'mm' => $siteSettingData['us_footer_desc_mm'] ?? $siteSettingData['us_footer_desc_en'],
                 ],
-                'action' => $siteSettingData['us_footer_action'],
-                'image'  => $siteSettingData['us_footer_image'],
+                'action' => new LinkResource($siteSetting->footerLink),
+                'image'  => url('storage/'.$siteSettingData['us_footer_image']),
             ],
 
         ];

@@ -19,14 +19,7 @@ return new class extends Migration
             $table->string('contact_us_footer_action')->nullable()->default('');
             $table->string('contact_us_footer_image')->nullable()->default('');
 
-            if (Schema::hasColumn('site_settings', 'banner_action')) {
-                $table->string('banner_action_title_en')->nullable()->default('');
-                $table->string('banner_action_title_mm')->nullable()->default('');
-            }
-            if (Schema::hasColumn('site_settings', 'footer_action')) {
-                $table->string('footer_action_title_en')->nullable()->default('');
-                $table->string('footer_action_title_mm')->nullable()->default('');
-            }
+
             if (Schema::hasColumn('site_settings', 'us_banner_action')) {
                 $table->string('us_banner_action_title_en')->nullable()->default('');
                 $table->string('us_banner_action_title_mm')->nullable()->default('');
@@ -35,14 +28,7 @@ return new class extends Migration
                 $table->string('us_footer_action_title_en')->nullable()->default('');
                 $table->string('us_footer_action_title_mm')->nullable()->default('');
             }
-            if (Schema::hasColumn('site_settings', 'quote_action')) {
-                $table->string('quote_action_title_en')->nullable()->default('');
-                $table->string('quote_action_title_mm')->nullable()->default('');
-            }
-            if (Schema::hasColumn('site_settings', 'goodToKnow_action')) {
-                $table->string('goodToKnow_action_title_en')->nullable()->default('');
-                $table->string('goodToKnow_action_title_mm')->nullable()->default('');
-            }
+
             if (Schema::hasColumn('site_settings', 'contact_us_footer_action')) {
                 $table->string('contact_us_footer_action_title_en')->nullable()->default('');
                 $table->string('contact_us_footer_action_title_mm')->nullable()->default('');

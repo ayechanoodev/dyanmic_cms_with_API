@@ -73,11 +73,7 @@ class EditPage extends EditRecord
         $record->banners()->delete();
 
         foreach ($data['banners'] as $banner) {
-<<<<<<< HEAD
             if(is_null($banner['image'])){
-=======
-            if (is_null($banner['image'])) {
->>>>>>> khantnyar
                 continue;
             }
 

@@ -21,39 +21,7 @@ return new class extends Migration
             $table->string('youtube')->nullable()->default('');
             $table->string('email')->nullable()->default('');
 
-            $table->string('banner_title_en')->nullable()->default('');
-            $table->string('banner_title_mm')->nullable()->default('');
-            $table->text('banner_desc_en')->nullable();
-            $table->text('banner_desc_mm')->nullable();
-            $table->string('banner_action')->nullable()->default('');
-            $table->string('banner_image')->nullable()->default('');
 
-            $table->string('footer_title_en')->nullable()->default('');
-            $table->string('footer_title_mm')->nullable()->default('');
-            $table->text('footer_desc_en')->nullable();
-            $table->text('footer_desc_mm')->nullable();
-            $table->string('footer_action')->nullable()->default('');
-            $table->string('footer_image')->nullable()->default('');
-
-            // 'us_footer_title_en', 'us_footer_title_mm', 'us_footer_desc_en', 'us_footer_desc_mm', 'us_footer_image','us_footer_action',
-
-            $table->string('quote_title_en')->nullable()->default('');
-            $table->string('quote_title_mm')->nullable()->default('');
-            $table->string('quote_short_desc_en')->nullable()->default('');
-            $table->string('quote_short_desc_mm')->nullable()->default('');
-            $table->text('quote_desc_en')->nullable();
-            $table->text('quote_desc_mm')->nullable();
-            $table->string('quote_action')->nullable()->default('');
-            $table->string('quote_image')->nullable()->default('');
-
-            $table->string('goodToKnow_title_en')->nullable()->default('');
-            $table->string('goodToKnow_title_mm')->nullable()->default('');
-            $table->string('goodToKnow_short_desc_en')->nullable()->default('');
-            $table->string('goodToKnow_short_desc_mm')->nullable()->default('');
-            $table->text('goodToKnow_desc_en')->nullable();
-            $table->text('goodToKnow_desc_mm')->nullable();
-            $table->string('goodToKnow_action')->nullable()->default('');
-            $table->string('goodToKnow_image')->nullable()->default('');
 
             $table->string('us_banner_title_en')->nullable()->default('');
             $table->string('us_banner_title_mm')->nullable()->default('');
