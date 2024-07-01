@@ -55,7 +55,7 @@ class SiteSettingController extends Controller
                         'mm' => $siteSettingData['banner_desc_mm'] ?? $siteSettingData['banner_desc_en'],
                     ],
                     'action' => new LinkResource($siteSetting->bannerLink),
-                    'image'  => null,
+                    'image'  => $siteSetting->banner_image ? url('storage/'.$siteSetting->banner_image) : null,
                 ],
                 'quote' => [
                     'title' => [
@@ -71,7 +71,7 @@ class SiteSettingController extends Controller
                         'mm' => $siteSettingData['quote_desc_mm'] ?? $siteSettingData['quote_desc_en'],
                     ],
                     'action' => new LinkResource($siteSetting->quotLink),
-                    'image'  => $siteSettingData['quote_image'],
+                    'image'  => $siteSetting->quote_image ? url('storage/'.$siteSetting->quote_image) : null,
                 ],
                 'goodToKnow' => [
                     'title' => [
@@ -87,7 +87,7 @@ class SiteSettingController extends Controller
                         'mm' => $siteSettingData['goodToKnow_desc_mm'] ?? $siteSettingData['goodToKnow_desc_en'],
                     ],
                     'action' => new LinkResource($siteSetting->gtoKLink),
-                    'image'  => $siteSettingData['goodToKnow_image'],
+                    'image'  => $siteSetting->goodToKnow_image ? url('storage/'.$siteSetting->goodToKnow_image) : null,
                 ],
                 'footer' => null
             ];

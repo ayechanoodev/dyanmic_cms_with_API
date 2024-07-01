@@ -151,10 +151,6 @@ class Setting extends Page implements HasForms
 
         $refill =  $this->aboutActionRefill($refill);
 
-
-
-
-
         $data = array_merge($refill, $homeattr);
 
 
@@ -488,7 +484,7 @@ class Setting extends Page implements HasForms
                                                 TextInput::make('support.banner_title_mm')->label('banner Title in MM'),
                                                 Textarea::make('support.banner_desc_en')->label('Banner Description in EN')->columnSpanFull(),
                                                 Textarea::make('support.banner_desc_mm')->label('Banner Description in MM')->columnSpanFull(),
-                                                FileUpload::make('banner_image'),
+                                                FileUpload::make('support.banner_image'),
 
                                                 Checkbox::make("support.banner.action.status")->label('Add Banner Action Button')->live(),
 
@@ -526,7 +522,7 @@ class Setting extends Page implements HasForms
                                                     TextInput::make('support.quote_desc_en')->label('Quote Description in En'),
                                                     TextInput::make('support.quote_desc_mm')->label('Quote Description in Mm'),
 
-                                                    FileUPload::make('quote_image'),
+                                                    FileUPload::make('support.quote_image'),
 
                                                     Checkbox::make("support.quote.action.status")->label('Add Action Button')->live(),
 
@@ -545,7 +541,7 @@ class Setting extends Page implements HasForms
                                                     TextInput::make('support.goodToKnow_short_desc_mm')->label('Good to Know Short Description in Mm'),
                                                     TextInput::make('support.goodToKnow_desc_en')->label('Good to Know Description in En'),
                                                     TextInput::make('support.goodToKnow_desc_mm')->label('Good to Know Description in Mm'),
-                                                    FileUpload::make('goodToKnow_image'),
+                                                    FileUpload::make('support.goodToKnow_image'),
                                                     Checkbox::make("support.gtoknow.action.status")->label('Add Action Button')->live(),
 
                                                     Fieldset::make()->label('Action Setting')->schema([
@@ -621,11 +617,7 @@ class Setting extends Page implements HasForms
         try {
             $data = $this->form->getState();
 
-
-
 //            for support page save
-
-            $this->supportSave($data['support']);
 
             $existingSettings = SiteSetting::firstOrNew(['id' => 1]);
             $attributes = [
@@ -673,15 +665,15 @@ class Setting extends Page implements HasForms
                 'contact_us_footer_action_title_mm' => $data['contact_us_footer_action_title_mm'],
                 'contact_us_footer_image'           => $data['contact_us_footer_image'],
 
-
             ];
-
 
 
             $attributes = array_merge($existingSettings->toArray(), $attributes);
 
-//            $homeAttr = $data['home'];
-//            $this->updateHome($homeAttr);
+            $homeAttr = $data['home'];
+            $this->updateHome($homeAttr);
+
+            $this->supportSave($data['support']);
 
 
 
@@ -700,11 +692,17 @@ class Setting extends Page implements HasForms
     public  function supportSave($inputs){
 
 
+
          $support_inputs = Arr::except($inputs,['banner','quote','gtoknow']);
          $action_list = Arr::only($inputs,['banner','quote','gtoknow']);
          $support = Supportpage::first();
 
+
         $support->update($support_inputs);
+
+
+
+
 
         if(array_key_exists('banner', $action_list) && ($action_list['banner']['action'] == true)){
             $link = $action_list['banner']['action'];
@@ -948,6 +946,7 @@ class Setting extends Page implements HasForms
             'banner_title_en' => $page->banner_title_en,
             'banner_title_mm' => $page->banner_title_mm,
             'banner_desc_en' => $page->banner_desc_en,
+            'banner_image' => $page->banner_image,
             'support_title_en' => $page->support_title_en,
             'support_title_en' => $page->support_title_mm,
             'goodToKnow_title_en' => $page->goodToKnow_title_en,
@@ -962,6 +961,8 @@ class Setting extends Page implements HasForms
             'quote_desc_mm' => $page->quote_desc_mm,
             'quote_title_mm' => $page->quote_title_mm,
             'quote_title_en' => $page->quote_title_en,
+            'quote_image' => $page->quote_image,
+            'goodToKnow_image' => $page->goodToKnow_image,
             'banner' => [],
             'quote' => [],
             'gtoKnow' => []

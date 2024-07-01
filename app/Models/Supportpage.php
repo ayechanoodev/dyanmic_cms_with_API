@@ -31,7 +31,8 @@ class Supportpage extends Model
 'quote_short_desc_mm',
     'quote_desc_en',
 'quote_desc_mm',
-'quote_image'
+'quote_image',
+        'banner_image',
 
         ];
 
