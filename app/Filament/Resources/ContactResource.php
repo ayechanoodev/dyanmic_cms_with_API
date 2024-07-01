@@ -57,10 +57,10 @@ class ContactResource extends Resource
                 Forms\Components\FileUpload::make('image')
                     ->image()
                     ->columnSpanFull(),
-                Forms\Components\Select::make('footer_id')
-                    ->relationship('footer', 'title_en')
-                    ->searchable()
-                    ->required(),
+//                Forms\Components\Select::make('footer_id')
+//                    ->relationship('footer', 'title_en')
+//                    ->searchable()
+//                    ->required(),
 
             ]);
     }

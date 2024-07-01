@@ -32,7 +32,7 @@ class ContactController extends BaseController
             ],
             'contact_us_footer_action' => $siteSetting->contact_us_footer_action,
             'is_internal'              => strpos($siteSetting->contact_us_footer_action, config('app.url')) !== false,
-            'contact_us_footer_image'  => $siteSetting->contact_us_footer_image,
+            'contact_us_footer_image'  => $siteSetting->contact_us_footer_image ? url('storage/'.$siteSetting->contact_us_footer_image) : null,
         ] : null;
 
         $query->when(
