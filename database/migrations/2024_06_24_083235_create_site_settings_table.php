@@ -22,7 +22,6 @@ return new class extends Migration
             $table->string('email')->nullable()->default('');
 
 
-
             $table->string('us_banner_title_en')->nullable()->default('');
             $table->string('us_banner_title_mm')->nullable()->default('');
             $table->longText('us_banner_desc_en')->nullable()->default('');
