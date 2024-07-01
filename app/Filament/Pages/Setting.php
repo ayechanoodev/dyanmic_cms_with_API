@@ -435,8 +435,8 @@ class Setting extends Page implements HasForms
                                                     TextInput::make('us_first_contact_title_mm')->label('Title in MM'),
                                                     Textarea::make('us_first_contact_desc_en')->label('Descriptiong in EN')->columnSpanFull(),
                                                     Textarea::make('us_first_contact_desc_mm')->label('Description in MM')->columnSpanFull(),
-                                                    TextInput::make('us_first_contact_note_en')->label('Leave Message in EN'),
-                                                    TextInput::make('us_first_contact_note_mm')->label('Leave Message in MM'),
+                                                    Textarea::make('us_first_contact_note_en')->label('Leave Message in EN'),
+                                                    Textarea::make('us_first_contact_note_mm')->label('Leave Message in MM'),
                                                     FileUpload::make('us_first_contact_image')->label('Upload Photo'),
 
                                                 ])->columns(2)->description('Data of HEALTH & SAFETY'),
@@ -446,8 +446,8 @@ class Setting extends Page implements HasForms
 
                                                     Textarea::make('us_second_contact_desc_en')->columnSpanFull()->label('Description in EN'),
                                                     Textarea::make('us_second_contact_desc_mm')->columnSpanFull()->label('Description in MM'),
-                                                    TextInput::make('us_second_contact_note_en')->label('leave Message in EN'),
-                                                    TextInput::make('us_second_contact_note_mm')->label('Leave Message in MM'),
+                                                    Textarea::make('us_second_contact_note_en')->label('leave Message in EN'),
+                                                    Textarea::make('us_second_contact_note_mm')->label('Leave Message in MM'),
                                                     FileUpload::make('us_second_contact_image')->label('Upload Photo'),
                                                 ])->columns(2)->description('Data of ENVIRONMENT Photo'),
                                             ])
@@ -598,6 +598,8 @@ class Setting extends Page implements HasForms
                             ->schema([
                                 TextInput::make('contact_us_footer_title_en')->label('Contact us Footer Title in EN'),
                                 TextInput::make('contact_us_footer_title_mm')->label('Contact us Footer Title in MM'),
+                                TextInput::make('contact_us_sub_title_en')->label('Contact us Footer Sub Title in EN'),
+                                TextInput::make('contact_us_sub_title_mm')->label('Contact us Footer Sub Title in MM'),
                                 TextInput::make('contact_us_footer_desc_en')->label('Contact us Footer Description in EN'),
                                 TextInput::make('contact_us_footer_desc_mm')->label('Contact us Footer Description in MM'),
                                 TextInput::make('contact_us_footer_action')->label('Enter Link'),
@@ -660,6 +662,8 @@ class Setting extends Page implements HasForms
 
                 'contact_us_footer_title_en'        => $data['contact_us_footer_title_en'],
                 'contact_us_footer_title_mm'        => $data['contact_us_footer_title_mm'],
+                'contact_us_sub_title_en'        => $data['contact_us_sub_title_en'],
+                'contact_us_sub_title_mm'        => $data['contact_us_sub_title_mm'],
                 'contact_us_footer_desc_en'         => $data['contact_us_footer_desc_en'],
                 'contact_us_footer_desc_mm'         => $data['contact_us_footer_desc_mm'],
                 'contact_us_footer_action'          => $data['contact_us_footer_action'],

@@ -22,12 +22,27 @@ return new class extends Migration
             $table->text('us_second_contact_desc_en')->nullable()->change();
             $table->text('us_second_contact_desc_mm')->nullable()->change();
 
+            $this->checkExistdrop('us_first_contact_title_en');
+            $this->checkExistdrop('us_first_contact_title_mm');
+
+
+            $this->checkExistdrop('us_second_contact_title_en');
+            $this->checkExistdrop('us_second_contact_title_mm');
+
+            $table->text('us_first_contact_title_en')->nullable();
+            $table->text('us_first_contact_title_mm')->nullable();
+
+            $table->text('us_second_contact_title_en')->nullable();
+            $table->text('us_second_contact_title_mm')->nullable();
+
 
             $this->checkExistdrop('us_footer_title_en');
             $this->checkExistdrop('us_footer_title_mm');
             $this->checkExistdrop('us_footer_desc_en');
             $this->checkExistdrop('us_footer_desc_mm');
             $this->checkExistdrop('us_footer_image');
+            $this->checkExistdrop('contact_us_sub_title_en');
+            $this->checkExistdrop('contact_us_sub_title_mm');
 
 
             $table->string('us_footer_title_en')->nullable();
@@ -35,6 +50,9 @@ return new class extends Migration
             $table->text('us_footer_desc_en')->nullable();
             $table->text('us_footer_desc_mm')->nullable();
             $table->string('us_footer_image')->nullable();
+
+            $table->string('contact_us_sub_title_en')->nullable();
+            $table->string('contact_us_sub_title_mm')->nullable();
 
 
         });

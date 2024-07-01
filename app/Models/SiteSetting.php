@@ -29,7 +29,8 @@ class SiteSetting extends Model
         'us_footer_action_exist',
          'support_quote_action_exist',
          'support_goodToKnow_action_exist',
-        'us_footer_title_en','us_footer_title_mm','us_footer_desc_en', 'us_footer_desc_mm', 'us_footer_image'
+        'us_footer_title_en','us_footer_title_mm','us_footer_desc_en', 'us_footer_desc_mm', 'us_footer_image','contact_us_sub_title_en',
+'contact_us_sub_title_mm'
     ];
 
 
