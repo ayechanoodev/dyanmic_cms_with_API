@@ -22,6 +22,10 @@ class ContactController extends BaseController
                 'contact_us_footer_title_en' => $siteSetting->contact_us_footer_title_en,
                 'contact_us_footer_title_mm' => $siteSetting->contact_us_footer_title_mm,
             ],
+            'contact_us_footer_sub_title' => [
+                'contact_us_footer_sub_title_en' => $siteSetting->contact_us_sub_title_en,
+                'contact_us_footer_sub_title_mm' => $siteSetting->contact_us_sub_title_mm,
+            ],
             'contact_us_footer_desc' => [
                 'contact_us_footer_desc_en' => $siteSetting->contact_us_footer_desc_en,
                 'contact_us_footer_desc_mm' => $siteSetting->contact_us_footer_desc_mm,
