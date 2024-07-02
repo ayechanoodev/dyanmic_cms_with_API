@@ -30,8 +30,14 @@ class ContactController extends BaseController
                 'contact_us_footer_desc_en' => $siteSetting->contact_us_footer_desc_en,
                 'contact_us_footer_desc_mm' => $siteSetting->contact_us_footer_desc_mm,
             ],
-            'contact_us_footer_action' => $siteSetting->contact_us_footer_action,
-            'is_internal'              => strpos($siteSetting->contact_us_footer_action, config('app.url')) !== false,
+            'action' => [
+                'title' => [
+                    'en' => 'Call Now',
+                    'mm' => 'Call Now',
+                ],
+                'is_internal'  => strpos($siteSetting->contact_us_footer_action, config('app.url')) !== false,
+                'link' => $siteSetting->contact_us_footer_action
+            ],
             'contact_us_footer_image'  => $siteSetting->contact_us_footer_image ? url('storage/'.$siteSetting->contact_us_footer_image) : null,
         ] : null;
 

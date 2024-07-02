@@ -134,6 +134,10 @@ class SiteSettingController extends Controller
                     'en' => $siteSettingData['us_first_contact_title_en'],
                     'mm' => $siteSettingData['us_first_contact_title_mm'] ?? $siteSettingData['us_first_contact_title_en'],
                 ],
+                'sub_title' => [
+                    'en' => $siteSettingData['us_first_contact_sub_title_en'],
+                    'mm' => $siteSettingData['us_first_contact_sub_title_mm'] ?? $siteSettingData['us_first_contact_sub_title_en'],
+                ],
                 'note' => [
                     'en' => $siteSettingData['us_first_contact_note_en'],
                     'mm' => $siteSettingData['us_first_contact_note_mm'] ?? $siteSettingData['us_first_contact_note_en'],
@@ -148,6 +152,10 @@ class SiteSettingController extends Controller
                 'title' => [
                     'en' => $siteSettingData['us_second_contact_title_en'],
                     'mm' => $siteSettingData['us_second_contact_title_mm'] ?? $siteSettingData['us_second_contact_title_en'],
+                ],
+                'sub_title' => [
+                    'en' => $siteSettingData['us_first_contact_sub_title_en'],
+                    'mm' => $siteSettingData['us_first_contact_sub_title_mm'] ?? $siteSettingData['us_first_contact_sub_title_en'],
                 ],
                 'note' => [
                     'en' => $siteSettingData['us_second_contact_note_en'],
