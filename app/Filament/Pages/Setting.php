@@ -117,6 +117,8 @@ class Setting extends Page implements HasForms
 
             'us_first_contact_title_en' => $siteSetting['us_first_contact_title_en'],
             'us_first_contact_title_mm' => $siteSetting['us_first_contact_title_mm'],
+            'us_first_contact_sub_title_en' => $siteSetting['us_first_contact_sub_title_en'],
+            'us_first_contact_sub_title_mm' => $siteSetting['us_first_contact_sub_title_mm'],
             'us_first_contact_note_en'  => $siteSetting['us_first_contact_note_en'],
             'us_first_contact_note_mm'  => $siteSetting['us_first_contact_note_mm'],
             'us_first_contact_desc_en'  => $siteSetting['us_first_contact_desc_en'],
@@ -125,6 +127,8 @@ class Setting extends Page implements HasForms
 
             'us_second_contact_title_en' => $siteSetting['us_second_contact_title_en'],
             'us_second_contact_title_mm' => $siteSetting['us_second_contact_title_mm'],
+            'us_second_contact_sub_title_en' => $siteSetting['us_second_contact_sub_title_en'],
+            'us_second_contact_sub_title_mm' => $siteSetting['us_second_contact_sub_title_mm'],
             'us_second_contact_note_en'  => $siteSetting['us_second_contact_note_en'],
             'us_second_contact_note_mm'  => $siteSetting['us_second_contact_note_mm'],
             'us_second_contact_desc_en'  => $siteSetting['us_second_contact_desc_en'],
@@ -149,13 +153,15 @@ class Setting extends Page implements HasForms
             'about' => ['footer' => null, 'banner' => null]
         ];
 
+
+
         $refill =  $this->aboutActionRefill($refill);
 
         $data = array_merge($refill, $homeattr);
 
 
 
-        //        dd($data);
+//            dd($data);
 
         if ($siteSetting && $homepage) {
             $this->form->fill($data);
@@ -431,6 +437,8 @@ class Setting extends Page implements HasForms
                                                 Section::make([
                                                     TextInput::make('us_first_contact_title_en')->label('Title in EN'),
                                                     TextInput::make('us_first_contact_title_mm')->label('Title in MM'),
+                                                    TextInput::make('us_first_contact_sub_title_en')->label('Sub Title in EN'),
+                                                    TextInput::make('us_first_contact_sub_title_mm')->label('Sub Title in MM'),
                                                     Textarea::make('us_first_contact_desc_en')->label('Descriptiong in EN')->columnSpanFull(),
                                                     Textarea::make('us_first_contact_desc_mm')->label('Description in MM')->columnSpanFull(),
                                                     Textarea::make('us_first_contact_note_en')->label('Leave Message in EN'),
@@ -441,6 +449,8 @@ class Setting extends Page implements HasForms
                                                 Section::make([
                                                     TextInput::make('us_second_contact_title_en')->label('Title in En'),
                                                     TextInput::make('us_second_contact_title_mm')->label('Title in MM'),
+                                                    TextInput::make('us_second_contact_sub_title_en')->label('Sub Title in EN'),
+                                                    TextInput::make('us_second_contact_sub_title_mm')->label('Sub Title in MM'),
 
                                                     Textarea::make('us_second_contact_desc_en')->columnSpanFull()->label('Description in EN'),
                                                     Textarea::make('us_second_contact_desc_mm')->columnSpanFull()->label('Description in MM'),
@@ -496,21 +506,7 @@ class Setting extends Page implements HasForms
                                                 ])->visible(fn (Get $get) => $get("support.banner.action.status")),
                                             ])->columns(2)->columnSpanFull()->description('Banner Section'),
 
-                                        /*Group::make()
-                                            ->schema([
-                                                TextInput::make('footer_title_en')->label('Footer Title in En'),
-                                                TextInput::make('footer_title_mm')->label('Footer Title in Mm'),
-                                                Textarea::make('footer_desc_en')->label('Footer Description in En')->columnSpanFull(),
-                                                Textarea::make('footer_desc_mm')->label('Footer Description in Mm')->columnSpanFull(),
-                                                Checkbox::make("support.footer.action.status")->label('Add Banner Action Button')->live(),
 
-                                                Fieldset::make()->label('Action Setting')->schema([
-                                                    TextInput::make("support.banners.action.title_en")->label('Action Text in EN'),
-                                                    TextInput::make("support.banners.action.title_mm")->label('Action Text in MM'),
-                                                    Checkbox::make("support.banners.action.is_external")->label('Is External Link'),
-                                                    TextInput::make("support.banners..action.link")->label('Enter action link!')->columnSpanFull(),
-                                                ])->visible(fn (Get $get) => $get("support.banner.action.status")),
-                                            ])->columns(2)->columnSpanFull(),*/
 
                                         Group::make()
                                             ->schema([
@@ -635,6 +631,8 @@ class Setting extends Page implements HasForms
                 'us_mvv'                     => $data['us_mvv'],
                 'us_first_contact_title_en'  => $data['us_first_contact_title_en'],
                 'us_first_contact_title_mm'  => $data['us_first_contact_title_mm'],
+                'us_first_contact_sub_title_en'  => $data['us_first_contact_sub_title_en'],
+                'us_first_contact_sub_title_mm'  => $data['us_first_contact_sub_title_mm'],
                 'us_first_contact_note_en'   => $data['us_first_contact_note_en'],
                 'us_first_contact_note_mm'   => $data['us_first_contact_note_mm'],
                 'us_first_contact_desc_en'   => $data['us_first_contact_desc_en'],
@@ -642,6 +640,8 @@ class Setting extends Page implements HasForms
                 'us_first_contact_image'     => $data['us_first_contact_image'],
                 'us_second_contact_title_en' => $data['us_second_contact_title_en'],
                 'us_second_contact_title_mm' => $data['us_second_contact_title_mm'],
+                'us_second_contact_sub_title_en' => $data['us_second_contact_sub_title_en'],
+                'us_second_contact_sub_title_mm' => $data['us_second_contact_sub_title_mm'],
                 'us_second_contact_note_en'  => $data['us_second_contact_note_en'],
                 'us_second_contact_note_mm'  => $data['us_second_contact_note_mm'],
                 'us_second_contact_desc_en'  => $data['us_second_contact_desc_en'],
