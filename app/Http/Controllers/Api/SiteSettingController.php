@@ -154,8 +154,8 @@ class SiteSettingController extends Controller
                     'mm' => $siteSettingData['us_second_contact_title_mm'] ?? $siteSettingData['us_second_contact_title_en'],
                 ],
                 'sub_title' => [
-                    'en' => $siteSettingData['us_first_contact_sub_title_en'],
-                    'mm' => $siteSettingData['us_first_contact_sub_title_mm'] ?? $siteSettingData['us_first_contact_sub_title_en'],
+                    'en' => $siteSettingData['us_second_contact_sub_title_en'],
+                    'mm' => $siteSettingData['us_second_contact_sub_title_mm'] ?? $siteSettingData['us_second_contact_sub_title_en'],
                 ],
                 'note' => [
                     'en' => $siteSettingData['us_second_contact_note_en'],
