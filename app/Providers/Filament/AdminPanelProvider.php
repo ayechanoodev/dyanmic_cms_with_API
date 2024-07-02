@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\Setting;
 use Filament\Http\Middleware\Authenticate;
@@ -40,8 +41,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
-                // Widgets\AccountWidget::class,
-                // Widgets\FilamentInfoWidget::class,
+                 Widgets\AccountWidget::class,
+                 Widgets\FilamentInfoWidget::class,
             ])
             ->userMenuItems([
                 MenuItem::make()
@@ -60,6 +61,8 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->brandName('DKSH Myanmar')
+            ->profile(EditProfile::class)
             ->authMiddleware([
                 Authenticate::class,
             ]);

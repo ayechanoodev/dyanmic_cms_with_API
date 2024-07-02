@@ -3,6 +3,7 @@
 namespace App\Filament\Pages\Auth;
 
 use Filament\Pages\Auth\Login as BaseLogin;
+use Illuminate\Contracts\Support\Htmlable;
 
 class Login extends BaseLogin
 {
@@ -16,5 +17,10 @@ class Login extends BaseLogin
                 'remember' => true,
             ]);
         }
+    }
+
+    public function getHeading(): string|Htmlable
+    {
+        return __('Admin Login');
     }
 }

@@ -127,7 +127,7 @@ class SiteSettingController extends Controller
                     'mm' => $siteSettingData['us_banner_desc_mm'] ?? $siteSettingData['us_banner_desc_en'],
                 ],
                 'action' => new LinkResource($siteSetting->bannerLink),
-                'image'  => $siteSettingData['us_banner_image'],
+                'image'  => $siteSettingData['banner_image'],
             ],
             'first_contact' => [
                 'title' => [
