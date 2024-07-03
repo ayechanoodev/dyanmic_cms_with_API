@@ -53,6 +53,8 @@ class MainCategoryResource extends Resource
                 Textarea::make('cover_mm_desc')->label('Cover Description in MM')->rows(5)
                     ->cols(10),
 
+                TextInput::make('cover_en_link_name')->label('Cover Link Title in En'),
+                TextInput::make('cover_mm_link_name')->label('Cover Link Title in MM'),
                 FileUpload::make('cover_img'),
 
                 TextInput::make('slug')->required(),
