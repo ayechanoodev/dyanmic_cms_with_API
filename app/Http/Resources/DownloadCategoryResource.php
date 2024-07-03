@@ -18,6 +18,15 @@ class DownloadCategoryResource extends JsonResource
         if(array_key_exists('image', $data) && !is_null($data['image'])){
             $data['image'] = url('storage/'.$data['image']);
         }
+
+        if(array_key_exists('brochures',$data) && count($data['brochures']) > 0){
+            $data['brochures'] = collect($data['brochures'])->map(function ($item, $key) {
+                if(!is_null($item['image'])){
+                    $item['image'] = url('storage/'.$item['image']);
+                }
+                return $item;
+            });
+        }
         return $data;
     }
 }
