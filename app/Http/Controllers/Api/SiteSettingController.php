@@ -127,7 +127,7 @@ class SiteSettingController extends Controller
                     'mm' => $siteSettingData['us_banner_desc_mm'] ?? $siteSettingData['us_banner_desc_en'],
                 ],
                 'action' => $siteSetting->bannerLink ? new LinkResource($siteSetting->bannerLink) : null,
-                'image'  => $siteSettingData['us_banner_image'] ? url('storage'.$siteSetting['us_banner_image']) : null,
+                'image'  => $siteSettingData['us_banner_image'] ? url('storage/'.$siteSetting['us_banner_image']) : null,
             ],
             'first_contact' => [
                 'title' => [
@@ -146,7 +146,7 @@ class SiteSettingController extends Controller
                     'en' => $siteSettingData['us_first_contact_desc_en'],
                     'mm' => $siteSettingData['us_first_contact_desc_mm'] ?? $siteSettingData['us_first_contact_desc_en'],
                 ],
-                'image' => url('storage/'.$siteSettingData['us_first_contact_image']),
+                'image' => $siteSettingData['us_first_contact_image'] ?  url('storage/'.$siteSettingData['us_first_contact_image']) : null,
             ],
             'second_contact' => [
                 'title' => [
