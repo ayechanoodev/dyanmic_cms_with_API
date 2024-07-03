@@ -613,6 +613,7 @@ class Setting extends Page implements HasForms
         try {
             $data = $this->form->getState();
 
+
 //            for support page save
 
             $existingSettings = SiteSetting::firstOrNew(['id' => 1]);
@@ -647,6 +648,11 @@ class Setting extends Page implements HasForms
                 'us_second_contact_desc_en'  => $data['us_second_contact_desc_en'],
                 'us_second_contact_desc_mm'  => $data['us_second_contact_desc_mm'],
                 'us_second_contact_image'    => $data['us_second_contact_image'],
+                'us_banner_image'           => $data['us_banner_image'],
+                'us_banner_title_en'        => $data['us_banner_title_en'],
+                'us_banner_title_mm'        => $data['us_banner_title_mm'],
+                'us_banner_desc_en'         => $data['us_banner_desc_en'],
+                'us_banner_desc_mm'         => $data['us_banner_desc_mm'],
 
                 'us_footer_title_en'        => $data['us_footer_title_en'],
                 'us_footer_title_mm'        => $data['us_footer_title_mm'],
@@ -668,6 +674,7 @@ class Setting extends Page implements HasForms
             ];
 
 
+
             $attributes = array_merge($existingSettings->toArray(), $attributes);
 
             $homeAttr = $data['home'];
@@ -678,6 +685,8 @@ class Setting extends Page implements HasForms
 
 
             SiteSetting::updateOrCreate(['id' => 1], $attributes);
+
+
             $this->aboutUsSave($data['about']);
         } catch (Halt $exception) {
             return $exception;
@@ -756,12 +765,14 @@ class Setting extends Page implements HasForms
     public  function aboutUsSave($inputs){
 
 
+
         $siteSetting = SiteSetting::first();
 
         $action_list = Arr::only($inputs,['banner','footer']);
 
 
-        if(array_key_exists('banner', $action_list) && ($action_list['banner']['action'] == true)){
+
+        if(array_key_exists('banner', $action_list) && ($action_list['banner']['action']['status'] == true)){
             $link = $action_list['banner']['action'];
 
             $siteSetting->bannerLink()->updateOrCreate(['model_id' => $siteSetting->id, 'model_type' => 'App\Models\SiteSetting',
@@ -773,10 +784,15 @@ class Setting extends Page implements HasForms
                 'action_type' => 1,
             ]);
 
+        }else{
+
+            if($siteSetting->bannerLink){
+                $siteSetting->bannerLink()->delete();
+            }
         }
 
 
-        if(array_key_exists('footer', $action_list) && ($action_list['footer']['action'] == true)){
+        if(array_key_exists('footer', $action_list) && ($action_list['footer']['action']['status'] == true)){
             $link = $action_list['footer']['action'];
 
             $siteSetting->footerLink()->updateOrCreate(['model_id' => $siteSetting->id, 'model_type' => 'App\Models\SiteSetting',
@@ -788,6 +804,10 @@ class Setting extends Page implements HasForms
                 'action_type' => 1,
             ]);
 
+        }else{
+            if($siteSetting->footerLink){
+                $siteSetting->footerLink()->delete();
+            }
         }
 
 
@@ -858,6 +878,10 @@ class Setting extends Page implements HasForms
                 //            for link creating
                 if ($video['action']['status'] === true) {
                     $this->linkCreate($video, $homepage, 'App\Models\HomePage', 2);
+                }else{
+                    if($homepage->videoLink){
+                        $homepage->videoLink()->delete();
+                    }
                 }
             }
         }
@@ -879,6 +903,10 @@ class Setting extends Page implements HasForms
                 //            for link creating
                 if ($p_setting['action']['status'] === true) {
                     $this->linkCreate($p_setting, $homepage, 'App\Models\HomePage', config('helper.link_grade.main_sec'));
+                }else{
+                    if($homepage->videoLink){
+                        $homepage->mainSecLink()->delete();
+                    }
                 }
             }
         }
@@ -899,6 +927,10 @@ class Setting extends Page implements HasForms
                 //            for link creating
                 if ($img_setting['action']['status'] === true) {
                     $this->linkCreate($img_setting, $homepage, 'App\Models\HomePage', config('helper.link_grade.img_sec'));
+                }else{
+                    if($homepage->imgLink){
+                        $homepage->imgLink()->delete();
+                    }
                 }
             }
         }
@@ -910,7 +942,7 @@ class Setting extends Page implements HasForms
 
             $homepage->good_to_knows = json_encode($blog_setting['selected_value']);
 
-            //            dd($img_setting);
+            // dd($img_setting);
         }
 
         //        for project ref
@@ -923,7 +955,6 @@ class Setting extends Page implements HasForms
             $homepage->prj_ref_title_mm = json_encode($prj_setting['title_mm']);
             $homepage->prj_ref_desc_en = json_encode($prj_setting['desc_en']);
             $homepage->prj_ref_desc_mm = json_encode($prj_setting['desc_mm']);
-
             //            dd($img_setting);
         }
 

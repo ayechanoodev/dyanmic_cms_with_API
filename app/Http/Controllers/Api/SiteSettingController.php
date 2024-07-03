@@ -126,8 +126,8 @@ class SiteSettingController extends Controller
                     'en' => $siteSettingData['us_banner_desc_en'],
                     'mm' => $siteSettingData['us_banner_desc_mm'] ?? $siteSettingData['us_banner_desc_en'],
                 ],
-                'action' => new LinkResource($siteSetting->bannerLink),
-                'image'  => $siteSettingData['banner_image'],
+                'action' => $siteSetting->bannerLink ? new LinkResource($siteSetting->bannerLink) : null,
+                'image'  => $siteSettingData['us_banner_image'] ? url('storage'.$siteSetting['us_banner_image']) : null,
             ],
             'first_contact' => [
                 'title' => [
@@ -165,7 +165,7 @@ class SiteSettingController extends Controller
                     'en' => $siteSettingData['us_second_contact_desc_en'],
                     'mm' => $siteSettingData['us_second_contact_desc_mm'] ?? $siteSettingData['us_second_contact_desc_en'],
                 ],
-                'image' => url('storage/'.$siteSettingData['us_second_contact_image']),
+                'image' => $siteSettingData['us_second_contact_image'] ?  url('storage/'.$siteSettingData['us_second_contact_image']) : null,
             ],
 
             'footer' => [
@@ -177,8 +177,8 @@ class SiteSettingController extends Controller
                     'en' => $siteSettingData['us_footer_desc_en'],
                     'mm' => $siteSettingData['us_footer_desc_mm'] ?? $siteSettingData['us_footer_desc_en'],
                 ],
-                'action' => new LinkResource($siteSetting->footerLink),
-                'image'  => url('storage/'.$siteSettingData['us_footer_image']),
+                'action' => $siteSetting->footerLink ?  new LinkResource($siteSetting->footerLink) : null,
+                'image'  => $siteSettingData['us_footer_image'] ?  url('storage/'.$siteSettingData['us_footer_image']) : null,
             ],
 
         ];
