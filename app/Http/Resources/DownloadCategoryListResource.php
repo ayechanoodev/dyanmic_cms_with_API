@@ -14,7 +14,22 @@ class DownloadCategoryListResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        $data =  parent::toArray($request);
+
+        if(array_key_exists('image', $data) && !is_null($data['image'])){
+            $data['image'] = url('storage/'.$data['image']);
+        }
+
+        if(array_key_exists('children',$data) && count($data['children']) > 0){
+            $data['children'] = collect($data['children'])->map(function ($item, $key) {
+                if(!is_null($item['image'])){
+                    $item['image'] = url('storage/'.$item['image']);
+                }
+                return $item;
+            });
+        }
+
+        return $data;
 
         return [
             'id'    => $this->id,
