@@ -770,8 +770,7 @@ class Setting extends Page implements HasForms
 
         $action_list = Arr::only($inputs,['banner','footer']);
 
-
-
+        
         if(array_key_exists('banner', $action_list) && ($action_list['banner']['action']['status'] == true)){
             $link = $action_list['banner']['action'];
 
@@ -785,7 +784,6 @@ class Setting extends Page implements HasForms
             ]);
 
         }else{
-
             if($siteSetting->bannerLink){
                 $siteSetting->bannerLink()->delete();
             }

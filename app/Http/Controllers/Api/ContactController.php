@@ -16,7 +16,16 @@ class ContactController extends BaseController
     public function index(ContactApiRequest $request)
     {
         $query = Contact::query()->with('footer');
-        $siteSetting = SiteSetting::select('contact_us_footer_title_en', 'contact_us_footer_title_mm', 'contact_us_footer_desc_en', 'contact_us_footer_desc_mm', 'contact_us_footer_action', 'contact_us_footer_image')->first();
+        $siteSetting = SiteSetting::
+        select('contact_us_footer_title_en',
+            'contact_us_sub_title_en',
+            'contact_us_sub_title_mm',
+            'contact_us_footer_desc_en',
+            'contact_us_footer_desc_mm', 'contact_us_footer_action', 'contact_us_footer_image')
+            ->first();
+
+
+
         $footer = $siteSetting ? [
             'contact_us_footer_title' => [
                 'contact_us_footer_title_en' => $siteSetting->contact_us_footer_title_en,

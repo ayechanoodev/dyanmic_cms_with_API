@@ -31,6 +31,8 @@ class SiteSetting extends Model
          'support_goodToKnow_action_exist',
         'us_footer_title_en','us_footer_title_mm','us_footer_desc_en', 'us_footer_desc_mm', 'us_footer_image','contact_us_sub_title_en',
 'contact_us_sub_title_mm',
+        'contact_us_sub_title_en',
+        'contact_us_sub_title_mm',
         'us_first_contact_sub_title_en',
         'us_first_contact_sub_title_mm',
         'us_second_contact_sub_title_en',

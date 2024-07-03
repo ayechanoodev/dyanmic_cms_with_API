@@ -107,6 +107,7 @@ class SiteSettingController extends Controller
         $siteSettingData = $siteSetting->toArray();
 
 
+
         $aboutData = [
             'title' => [
                 'en' => $siteSettingData['us_title_en'],
