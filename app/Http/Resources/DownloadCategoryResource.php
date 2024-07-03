@@ -24,6 +24,10 @@ class DownloadCategoryResource extends JsonResource
                 if(!is_null($item['image'])){
                     $item['image'] = url('storage/'.$item['image']);
                 }
+
+                if(!is_null($item['download_file'])){
+                    $item['download_file'] = url('storage/'.$item['download_file']);
+                }
                 return $item;
             });
         }
