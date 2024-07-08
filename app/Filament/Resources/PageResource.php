@@ -46,15 +46,13 @@ class PageResource extends Resource
                                 ->schema([
                                     Components\TextInput::make('title_en')->label('Title in EN'),
                                     Components\TextInput::make('title_mm')->label('Title in MM'),
-                                    TiptapEditor::make('desc_en')
-                                        ->profile('default')
-                                        ->disableFloatingMenus()
-                                        ->disableBubbleMenus()
+                                    Components\RichEditor::make('desc_en')
+
+
                                         ->label('Description in English'),
-                                    TiptapEditor::make('desc_mm')
-                                        ->profile('default')
-                                        ->disableFloatingMenus()
-                                        ->disableBubbleMenus()
+                                    Components\RichEditor::make('desc_mm')
+
+
                                         ->label('Description in MM'),
                                     Components\Grid::make()->schema([
                                         Components\Select::make('main_category_id')
