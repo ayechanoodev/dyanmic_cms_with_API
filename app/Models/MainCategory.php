@@ -67,4 +67,6 @@ class MainCategory extends Model
     {
         return $this->hasOne(Page::class)->latest();
     }
+
+
 }

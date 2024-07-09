@@ -30,6 +30,29 @@ class MainCategoryResource extends Resource
 
     public static function form(Form $form): Form
     {
+        $parent_list =  collect(\DB::select('WITH RECURSIVE generation AS (
+    SELECT id, name,
+        parent_id,
+        0 AS generation_number
+    FROM main_categories
+    WHERE parent_id IS NULL
+
+UNION ALL
+
+    SELECT child.id,child.name,
+        child.parent_id,
+        generation_number+1 AS generation_number
+    FROM main_categories child
+    JOIN generation g
+      ON g.id = child.parent_id
+)
+
+SELECT name, id,
+     generation_number
+FROM generation where generation_number <2 ;'));
+
+
+
         /*protected $fillable = ['name','type_id',
         'nav_en_title','cover_en_title','cover_en_desc','cover_img','cover_en_link_name',
         'nav_mm_title','cover_mm_title','cover_mm_desc','cover_mm_link_name','slug','parent_id','published'];*/
@@ -62,7 +85,7 @@ class MainCategoryResource extends Resource
                 Checkbox::make('is_child')
                     ->live(),
                 Select::make('parent_id')
-                    ->options(MainCategory::all()->pluck('name', 'id'))
+                    ->options($parent_list->pluck('name','id')->toArray())
                     ->visible(fn (GET $get) => $get('is_child') === true),
 
             ]);
