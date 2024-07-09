@@ -62,11 +62,10 @@ class FooterResource extends Resource
                         $list['1'] = [];
                         $list['2'] = [];
                         $list['default'] = [];
-                        if ($get('type') === 1) {
+                        if ($get('type') == 1) {
                             //                            $set('type',  1);
                             $item = Section::make('Image Section')
                                 ->schema([
-
                                     TextInput::make('detail.f1.title_en')->label('Title in EN'),
                                     TextInput::make('detail.f1.title_mm')->label('Title in MM'),
                                     Textarea::make('detail.f1.desc_en')->label('Description in EN'),
@@ -78,11 +77,17 @@ class FooterResource extends Resource
                                         TextInput::make('detail.f1.action.title_en')->label('Action Text in EN'),
                                         TextInput::make('detail.f1.action.title_mm')->label('Action Text in MM'),
                                         Checkbox::make('detail.f1.action.is_external')->label('Is External Link')->live(),
-                                        TextInput::make('detail.f1.action.link')->label('Enter action link!')->columnSpanFull(),
+                                        TextInput::make('detail.f1.action.link')
+                                            ->label('Enter action URL link!')
+                                            ->url()
+                                            ->required()
+                                            ->columnSpanFull(),
                                     ])->visible(fn (Get $get) => $get('detail.f1.action_link_exist')),
 
                                 ])->columns(2);
                             $list['1'][] = $item;
+
+                            \Log::error($list);
 
                             return $list[1];
                         } else {
@@ -99,10 +104,14 @@ class FooterResource extends Resource
                                         Checkbox::make('detail.f'.$i.'.action_link_exist')->label('Add Action Link')->live(),
                                         //                                            adding action link with field set for link two
                                         Fieldset::make()->label('Setting')->schema([
-                                            TextInput::make('detail.f'.$i.'.action.title_en')->label('Action Text in EN'),
-                                            TextInput::make('detail.f'.$i.'.action.title_mm')->label('Action Text in MM'),
+                                            TextInput::make('detail.f'.$i.'.action.title_en')->label('Action Text in EN')->requiredIf('detail.f'.$i.'.action_link_exist', true),
+                                            TextInput::make('detail.f'.$i.'.action.title_mm')->label('Action Text in MM')->requiredIf('detail.f'.$i.'.action_link_exist', true),
                                             Checkbox::make('detail.f'.$i.'.action.is_external')->label('Is External Link')->live(),
-                                            TextInput::make('detail.f'.$i.'.action.link')->label('Enter action link!')->columnSpanFull(),
+                                            TextInput::make('detail.f'.$i.'.action.link')->required()
+                                                ->label('Enter action link!')
+                                                ->url()
+                                                ->requiredIf('detail.f'.$i.'.action_link_exist', true)
+                                                ->columnSpanFull(),
                                         ])->visible(fn (Get $get) => $get('detail.f'.$i.'.action_link_exist')),
                                     ]);
                                 $i++;

@@ -65,7 +65,8 @@ class EditFooter extends EditRecord
 
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
-        if ($data['type'] === 2) {
+
+        if ($data['type'] == 2) {
             $record->title_en = $data['title_en'];
             $record->title = $data['title'];
             $record->title_mm = $data['title_mm'];
@@ -82,12 +83,13 @@ class EditFooter extends EditRecord
 
         foreach ($data['detail'] as $detail) {
 
-            if (is_null($detail['image']) && $detail['action_link_exist'] == false) {
-                continue;
-            }
+//
+//            if (is_null($detail['image']) && $detail['action_link_exist'] == false) {
+//                continue;
+//            }
 
 
-            if ($detail['action_link_exist'] != false) {
+            if ($detail['action_link_exist'] == true) {
 
                 $item = [
                     'footer_id' => $record->id,
@@ -106,6 +108,7 @@ class EditFooter extends EditRecord
 
                 ];
             } else {
+
                 $item = [
                     'footer_id' => $record->id,
                     'image' => $detail['image'],
@@ -118,10 +121,16 @@ class EditFooter extends EditRecord
                     'action_link_exist' => false
 
                 ];
+
+
             }
 
 
-              Footerdetail::create($item);
+
+
+             $updateDate =  Footerdetail::create($item);
+
+          return $updateDate;
 
 
         }
