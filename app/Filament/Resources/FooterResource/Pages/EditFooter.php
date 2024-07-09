@@ -24,7 +24,11 @@ class EditFooter extends EditRecord
     {
         $model = $this->record;
 
+
+
         $data['detail'] = [];
+
+
 
         foreach ($model->details as $index => $item) {
             $i = $index + 1;
@@ -47,7 +51,7 @@ class EditFooter extends EditRecord
                 'action_link_exist' => $item->action_link_exist,
 
                 'action' => [
-                    'is_external' => $item->action_link_type === 1 ? true : false,
+                    'is_external' => $item->action_link_type == 1 ? true : false,
                     'title_en'    => $item->action_en,
                     'title_mm'    => $item->action_mm,
                     'link'        => $item->action_link,
@@ -74,27 +78,52 @@ class EditFooter extends EditRecord
 
         $record->details()->delete();
 
+
+
         foreach ($data['detail'] as $detail) {
-            if (is_null($detail['title_en'])) {
+
+            if (is_null($detail['image']) && $detail['action_link_exist'] == false) {
                 continue;
             }
 
-            Footerdetail::create([
-                'footer_id' => $record->id,
-                'image'     => $detail['image'],
-                'title_en'  => $detail['title_en'],
-                'title_mm'  => $detail['title_mm'],
 
-                'desc_en' => $detail['desc_en'],
-                'desc_mm' => $detail['desc_mm'],
+            if ($detail['action_link_exist'] != false) {
 
-                'action_link_exist' => $detail['action_link_exist'],
-                'action_link_type'  => $detail['action']['is_external'] === true ? 1 : 0,  //1 for external, 0 for internal
-                'action_link'       => $detail['action']['link'],
-                'action_en'         => $detail['action']['title_en'],
-                'action_mm'         => $detail['action']['title_mm'],
+                $item = [
+                    'footer_id' => $record->id,
+                    'image' => $detail['image'],
+                    'title_en' => $detail['title_en'],
+                    'title_mm' => $detail['title_mm'],
 
-            ]);
+                    'desc_en' => $detail['desc_en'],
+                    'desc_mm' => $detail['desc_mm'],
+
+                    'action_link_exist' => $detail['action_link_exist'],
+                    'action_link_type' => $detail['action']['is_external'] == true ? 1 : 0,  //1 for external, 0 for internal
+                    'action_link' => $detail['action']['link'],
+                    'action_en' => $detail['action']['title_en'],
+                    'action_mm' => $detail['action']['title_mm'],
+
+                ];
+            } else {
+                $item = [
+                    'footer_id' => $record->id,
+                    'image' => $detail['image'],
+                    'title_en' => $detail['title_en'],
+                    'title_mm' => $detail['title_mm'],
+
+                    'desc_en' => $detail['desc_en'],
+                    'desc_mm' => $detail['desc_mm'],
+
+                    'action_link_exist' => false
+
+                ];
+            }
+
+
+              Footerdetail::create($item);
+
+
         }
 
         return $record;

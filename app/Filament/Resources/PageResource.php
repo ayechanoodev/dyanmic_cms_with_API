@@ -159,7 +159,7 @@ class PageResource extends Resource
                                     Components\Section::make('')
                                         ->schema([
                                             Components\Select::make('footer_id')
-                                                ->options(Footer::get()->pluck('title', 'id'))
+                                                ->options(Footer::whereNotNull('title')->get()->pluck('title', 'id'))
                                                 ->live()->columnSpanFull(),
 
                                             FooterVerticalCard::make('')
