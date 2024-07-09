@@ -770,7 +770,7 @@ class Setting extends Page implements HasForms
 
         $action_list = Arr::only($inputs,['banner','footer']);
 
-        
+
         if(array_key_exists('banner', $action_list) && ($action_list['banner']['action']['status'] == true)){
             $link = $action_list['banner']['action'];
 
@@ -813,6 +813,7 @@ class Setting extends Page implements HasForms
 
     public function updateHome($inputs)
     {
+
         //        banner detail create and update
         $homepage = HomePage::first();
         //for banner saving
@@ -852,6 +853,12 @@ class Setting extends Page implements HasForms
                         $temp_arr['action_mm'] = $item['action']['title_mm'];
                         $temp_arr['is_external'] = $item['action']['is_external'] === true ? 1 : 0;
                         $temp_arr['slug'] = $item['action']['link'];
+                    }else{
+                        $temp_arr['action_exist'] = false;
+                        $temp_arr['action_en'] = null;
+                        $temp_arr['action_mm'] = null;
+                        $temp_arr['is_external'] = false;
+                        $temp_arr['slug'] = null;
                     }
                     $bd->update($temp_arr);
                 }
