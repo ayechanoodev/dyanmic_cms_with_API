@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\TypeResource\Pages;
 use App\Models\Type;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -12,7 +13,7 @@ use Filament\Tables\Table;
 
 class TypeResource extends Resource
 {
-    protected static ?string $navigationGroup = 'Settings';
+    protected static ?string $navigationGroup = '';
 
     protected static ?string $model = Type::class;
 
@@ -25,6 +26,7 @@ class TypeResource extends Resource
         return $form
             ->schema([
                 TextInput::make('name'),
+                RichEditor::make('remark')
             ]);
     }
 
