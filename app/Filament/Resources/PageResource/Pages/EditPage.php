@@ -4,6 +4,7 @@ namespace App\Filament\Resources\PageResource\Pages;
 
 use App\Filament\Resources\PageResource;
 use App\Models\Bannerdetail;
+use App\Models\PageFooter;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -98,10 +99,19 @@ class EditPage extends EditRecord
             ]);
         }
 
+
         if (array_key_exists('footer_id', $data) && ! is_null($data['footer_id'])) {
-            $record->footer()->update([
-                'footer_id' => $data['footer_id'],
-            ]);
+            if($record->footer){
+                $record->footer()->update([
+                    'footer_id' => $data['footer_id'],
+                ]);
+            }else{
+                PageFooter::create([
+                    'page_id'   => $record->id,
+                    'footer_id' => $data['footer_id'],
+                ]);
+            }
+
         }
 
         return $record;
