@@ -44,7 +44,7 @@ class FooterResource extends Resource
                     ->live(),
                 Section::make('')->schema(function (Get $get) {
                     \Log::info($get('type'));
-                    if ($get('type') === 2) {
+                    if ($get('type') == 2) {
                         return [
                             TextInput::make('title_en'),
                             TextInput::make('title_mm'),
@@ -54,7 +54,7 @@ class FooterResource extends Resource
                     } else {
                         return [];
                     }
-                })->visible(fn (Get $get) => $get('type') === 2),
+                })->visible(fn (Get $get) => $get('type') == 2),
 
                 Grid::make(2)
                     ->label('i am here')

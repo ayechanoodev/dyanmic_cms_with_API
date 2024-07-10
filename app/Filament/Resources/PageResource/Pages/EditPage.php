@@ -42,9 +42,13 @@ class EditPage extends EditRecord
             $data['banners'][$k + 1] = $item;
         }
 
+
+
         if ($model->footer) {
             $data['footer_id'] = $model->footer->id;
         }
+
+
 
         return $data;
     }
@@ -67,6 +71,8 @@ class EditPage extends EditRecord
 
         $record->update($page);
         $record->refresh();
+
+
 
         $main_banner = $record->mainbanner;
 

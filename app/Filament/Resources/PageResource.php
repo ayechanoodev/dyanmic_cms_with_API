@@ -35,6 +35,9 @@ class PageResource extends Resource
 
     public static function form(Form $form): Form
     {
+
+
+
         return $form->schema([
             Components\Select::make('type_id')
                 ->options(Type::all()->pluck('name', 'id'))->live(),
@@ -51,8 +54,6 @@ class PageResource extends Resource
 
                                         ->label('Description in English'),
                                     Components\RichEditor::make('desc_mm')
-
-
                                         ->label('Description in MM'),
                                     Components\Grid::make()->schema([
                                         Components\Select::make('main_category_id')
