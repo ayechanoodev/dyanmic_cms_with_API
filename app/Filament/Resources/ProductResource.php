@@ -38,6 +38,27 @@ class ProductResource extends Resource
 
     public static function form(Form $form): Form
     {
+        $main_list =  collect(\DB::select('WITH RECURSIVE generation AS (
+    SELECT id, name,
+        parent_id,
+        0 AS generation_number
+    FROM main_categories
+    WHERE parent_id IS NULL
+
+UNION ALL
+
+    SELECT child.id,child.name,
+        child.parent_id,
+        generation_number+1 AS generation_number
+    FROM main_categories child
+    JOIN generation g
+      ON g.id = child.parent_id
+)
+
+SELECT name, id,
+     generation_number
+FROM generation where generation_number = 2 ;'));
+
         return $form
             ->schema([
                 Section::make()
@@ -46,11 +67,12 @@ class ProductResource extends Resource
 
                         Select::make('application')
                             ->multiple()
-                            ->options(MainCategory::doesnthave('children')->get()->pluck('name', 'id')),
+                            ->options($main_list->pluck('name', 'id')),
 
                         Select::make('main_category_id')->label('Choose Category')
                             ->options(
-                                fn ($record) => (MainCategory::doesntHave('children')->with('parent')->get()->groupBy('parent.name')->map->pluck('name', 'id'))
+                                fn ($record) => (MainCategory::doesntHave('children')->with('parent')
+                                    ->get()->groupBy('parent.name')->map->pluck('name', 'id'))
                             )
                             ->getOptionLabelFromRecordUsing(fn (Model $record) => dd($record))
                             ->searchable()

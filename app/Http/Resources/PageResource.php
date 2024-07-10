@@ -44,6 +44,8 @@ class PageResource extends JsonResource
         $data['paracticals'] = PracticalResource::collection($this->maincategory->practicals);
 
         $data['banners'] = BannerDetailResource::collection($this->banners->filter(fn ($item) => !is_null($item->image)));
+
+
         $data['footer'] = is_null($this->footer) ? null : new FooterResource($this->footer);
         $data['main_category'] = new MainCategoryresource($this->mainCategory);
 

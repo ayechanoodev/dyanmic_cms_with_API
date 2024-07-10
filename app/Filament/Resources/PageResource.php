@@ -194,7 +194,7 @@ class PageResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('maincategory.name'),
+                Tables\Columns\TextColumn::make('maincategory.name')->searchable(),
                 Tables\Columns\TextColumn::make('type.name'),
             ])
             ->filters([

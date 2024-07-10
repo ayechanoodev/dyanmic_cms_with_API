@@ -14,6 +14,7 @@ use Filament\Tables\Table;
 class TypeResource extends Resource
 {
     protected static ?string $navigationGroup = '';
+    protected static bool $shouldRegisterNavigation = false;
 
     protected static ?string $model = Type::class;
 

@@ -96,8 +96,8 @@ FROM generation where generation_number <2 ;'));
         return $table
             ->columns([
                 TextColumn::make('name'),
-                TextColumn::make('slug'),
-                TextColumn::make('parent.name'),
+                TextColumn::make('slug')->searchable(),
+                TextColumn::make('parent.name')->searchable(),
                 ImageColumn::make('cover_img'),
             ])
             ->filters([

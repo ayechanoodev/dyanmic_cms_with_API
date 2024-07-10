@@ -38,6 +38,10 @@ class Page extends Model
 
     public function footer()
     {
-        return $this->hasOneThrough(Footer::class, PageFooter::class, 'page_id', 'id', 'id', 'footer_id');
+
+        return  $this->hasOneThrough(Footer::class, PageFooter::class, 'page_id', 'id', 'id', 'footer_id');
+
     }
+
+
 }

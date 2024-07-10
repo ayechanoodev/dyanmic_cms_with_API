@@ -24,6 +24,8 @@ class EditPage extends EditRecord
     {
         $model = $this->record;
 
+
+
         $data['banners'] = [];
 
         foreach ($model->banners as $k => $banner) {
@@ -56,6 +58,7 @@ class EditPage extends EditRecord
 
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
+
         //create Product
         $page = [
             'code'             => 'product',
@@ -101,11 +104,15 @@ class EditPage extends EditRecord
 
 
         if (array_key_exists('footer_id', $data) && ! is_null($data['footer_id'])) {
+
+
+
             if($record->footer){
                 $record->footer()->update([
                     'footer_id' => $data['footer_id'],
                 ]);
             }else{
+
                 PageFooter::create([
                     'page_id'   => $record->id,
                     'footer_id' => $data['footer_id'],
@@ -113,6 +120,10 @@ class EditPage extends EditRecord
             }
 
         }
+
+
+
+
 
         return $record;
     }
