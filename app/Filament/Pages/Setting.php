@@ -397,7 +397,11 @@ class Setting extends Page implements HasForms
                                                     TextInput::make('about.banner.action.title_en')->label('Action Text in EN'),
                                                     Checkbox::make('about.banner.action.is_external')->label('External link?'),
                                                     TextInput::make('about.banner.action.title_mm')->label('Action Text in MM'),
-                                                    TextInput::make('about.banner.action.link')->label('Enter action link!')->columnSpanFull(),
+                                                    TextInput::make('about.banner.action.link')
+                                                        ->label('Enter action link!')
+                                                        ->url()
+                                                        ->requiredIf('about.banner.action.status', true)
+                                                        ->columnSpanFull(),
                                                 ])->visible(fn (Get $get) => $get('about.banner.action.status')),
                                             ])->columns(2)->columnSpanFull()->label('Banner'),
 
@@ -502,7 +506,10 @@ class Setting extends Page implements HasForms
                                                     TextInput::make("support.banner.action.title_en")->label('Action Text in EN')->requiredIf('support.banner.action.status', true),
                                                     TextInput::make("support.banner.action.title_mm")->label('Action Text in MM')->requiredIf('support.banner.action.status', true),
                                                     Checkbox::make("support.banner.action.is_external")->label('Is External Link')->requiredIf('support.banner.action.status', true),
-                                                    TextInput::make("support.banner.action.link")->label('Enter action link!')->requiredIf('support.banner.action.status', true)->columnSpanFull(),
+                                                    TextInput::make("support.banner.action.link")->label('Enter action link!')
+                                                        ->url()
+                                                        ->requiredIf('support.banner.action.status', true)
+                                                        ->columnSpanFull(),
                                                 ])->visible(fn (Get $get) => $get("support.banner.action.status")),
                                             ])->columns(2)->columnSpanFull()->description('Banner Section'),
 
@@ -526,7 +533,11 @@ class Setting extends Page implements HasForms
                                                         TextInput::make("support.quote.action.title_en")->label('Action Text in EN'),
                                                         TextInput::make("support.quote.action.title_mm")->label('Action Text in MM'),
                                                         Checkbox::make("support.quote.action.is_external")->label('Is External Link'),
-                                                        TextInput::make("support.quote.action.link")->label('Enter action link!')->columnSpanFull(),
+                                                        TextInput::make("support.quote.action.link")
+                                                            ->url()
+                                                            ->requiredIf('support.quote.action.status',true)
+                                                            ->label('Enter action link!')
+                                                            ->columnSpanFull(),
                                                     ])->visible(fn (Get $get) => $get("support.quote.action.status")),
                                                 ])->columns(2)->description('Quote Section'),
 
@@ -544,7 +555,11 @@ class Setting extends Page implements HasForms
                                                         TextInput::make("support.gtoknow.action.title_en")->label('Action Text in EN'),
                                                         TextInput::make("support.gtoknow.action.title_mm")->label('Action Text in MM'),
                                                         Checkbox::make("support.gtoknow.action.is_external")->label('Is External Link'),
-                                                        TextInput::make("support.gtoknow.action.link")->label('Enter action link!')->columnSpanFull(),
+                                                        TextInput::make("support.gtoknow.action.link")
+                                                            ->label('Enter action link!')
+                                                            ->url()
+                                                            ->requiredIf('support.gtoknow.action.status', true)
+                                                            ->columnSpanFull(),
                                                     ])->visible(fn (Get $get) => $get("support.gtoknow.action.status")),
                                                 ])->columns(2)->description('data of good to know'),
                                             ])->columnSpanFull(),
@@ -596,10 +611,10 @@ class Setting extends Page implements HasForms
                                 TextInput::make('contact_us_sub_title_mm')->label('Contact us Footer Sub Title in MM'),
                                 TextInput::make('contact_us_footer_desc_en')->label('Contact us Footer Description in EN'),
                                 TextInput::make('contact_us_footer_desc_mm')->label('Contact us Footer Description in MM'),
-                                TextInput::make('contact_us_footer_action')->label('Enter Link'),
-                                TextInput::make('contact_us_footer_action_title_en')->label('Action Title in EN'),
-                                TextInput::make('contact_us_footer_action_title_mm')->label('Action Title in MM'),
-                                FileUpload::make('contact_us_footer_image'),
+                                TextInput::make('contact_us_footer_action')->label('Enter Link')->url(),
+                                TextInput::make('contact_us_footer_action_title_en')->label('Action Title in EN')->requiredWith('contact_us_footer_action'),
+                                TextInput::make('contact_us_footer_action_title_mm')->label('Action Title in MM')->requiredWith('contact_us_footer_action'),
+                                FileUpload::make('contact_us_footer_image')->required(),
                             ]),
 
                     ]),
@@ -700,8 +715,6 @@ class Setting extends Page implements HasForms
 
     public  function supportSave($inputs){
 
-
-
          $support_inputs = Arr::except($inputs,['banner','quote','gtoknow']);
          $action_list = Arr::only($inputs,['banner','quote','gtoknow']);
          $support = Supportpage::first();
@@ -710,10 +723,7 @@ class Setting extends Page implements HasForms
         $support->update($support_inputs);
 
 
-
-
-
-        if(array_key_exists('banner', $action_list) && ($action_list['banner']['action'] == true)){
+        if(array_key_exists('banner', $action_list) && ($action_list['banner']['action']['status'] == true)){
             $link = $action_list['banner']['action'];
 
 
@@ -727,9 +737,14 @@ class Setting extends Page implements HasForms
                 ]);
 
 
+        }else{
+            if($support->bannerLink){
+                $support->bannerLink()->delete();
+            }
+
         }
 
-        if(array_key_exists('quote', $action_list) && ($action_list['quote']['action'] == true)){
+        if(array_key_exists('quote', $action_list) && ($action_list['quote']['action']['status'] == true)){
             $link = $action_list['quote']['action'];
 
                $support->quotLink()->updateOrCreate(['model_id' => $support->id, 'model_type' => 'App\Models\Supportpage',
@@ -741,9 +756,14 @@ class Setting extends Page implements HasForms
                    'action_type' => 1,
                ]);
 
+        }else{
+            if($support->quotLink){
+                $support->quotLink()->delete();
+            }
+
         }
 
-        if(array_key_exists('gtoknow', $action_list) && ($action_list['gtoknow']['action'] == true)){
+        if(array_key_exists('gtoknow', $action_list) && ($action_list['gtoknow']['action']['status'] == true)){
             $link = $action_list['gtoknow']['action'];
 
 
@@ -756,7 +776,13 @@ class Setting extends Page implements HasForms
                 'value'       => $link['link'] ?? null,
                 'action_type' => 1,
             ]);
+        }else{
+            if($support->gtoKLink){
+                $support->gtoKLink()->delete();
+            }
+
         }
+
 
 
 
