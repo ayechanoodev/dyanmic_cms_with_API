@@ -1,19 +1,22 @@
 <?php
 
-namespace App\Filament\Resources\UserResource\Pages;
+namespace app\filament\resources\userresource\pages;
 
-use App\Filament\Resources\UserResource;
-use Filament\Actions;
-use Filament\Resources\Pages\ListRecords;
+use app\filament\resources\userresource;
+use filament\actions;
+use Filament\Actions\Action;
+use Filament\Actions\CreateAction;
+use filament\resources\pages\listrecords;
 
-class ListUsers extends ListRecords
+class listusers extends listrecords
 {
-    protected static string $resource = UserResource::class;
+    protected static string $resource = userresource::class;
 
-    protected function getHeaderActions(): array
+    protected function getheaderactions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            CreateAction::make(),
+
         ];
     }
 }
