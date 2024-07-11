@@ -37,8 +37,8 @@ class ProductDetailResource extends Resource
                             ->searchable(),
                         Select::make('main_field_id')
                             ->label('MainField')
-                            ->options(MainField::all()->pluck('name', 'id'))
-                            ->searchable(),
+                            ->options(MainField::all()->pluck('name', 'id')),
+
                         TextInput::make('value')
                             ->label('Product Value'),
                     ])->columns(3),
@@ -51,7 +51,7 @@ class ProductDetailResource extends Resource
             ->columns([
                 TextColumn::make('product.name')
                     ->searchable(),
-                TextColumn::make('mainField.name')
+                TextColumn::make('field.name')
                     ->searchable(),
                 TextColumn::make('value'),
             ])

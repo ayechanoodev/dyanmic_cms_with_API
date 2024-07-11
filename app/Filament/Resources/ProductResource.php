@@ -117,7 +117,7 @@ join main_categories m on m.id = generation.parent_id
                                     foreach ($fields as $field) {
                                         $item =
                                             TextInput::make("field.{$field->id}")
-                                                ->label($field->name);
+                                                ->label($field->name)->required();
                                         $list[$parent_cat->name][] = $item;
                                     }
 

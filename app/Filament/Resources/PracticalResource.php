@@ -27,6 +27,28 @@ class PracticalResource extends Resource
 
     public static function form(Form $form): Form
     {
+        $cate =  collect(\DB::select('WITH RECURSIVE generation AS (
+    SELECT id, name ,
+        parent_id,
+        0 AS generation_number
+    FROM main_categories
+    WHERE parent_id IS NULL
+
+UNION ALL
+
+    SELECT child.id,child.name,
+        child.parent_id,
+        generation_number+1 AS generation_number
+    FROM main_categories child
+    JOIN generation g
+      ON g.id = child.parent_id
+)
+
+SELECT  generation.*, m.name as parent_name
+FROM generation
+join main_categories m on m.id = generation.parent_id
+join pages p on p.main_category_id = generation.id
+ where generation_number = 2 ;'));
         return $form
             ->schema([
 
@@ -53,7 +75,8 @@ class PracticalResource extends Resource
                     ->required(fn (Forms\Get $get) => $get('link_exist')),
 
                 Select::make('main_category_id')
-                    ->options(MainCategory::all()->pluck('name', 'id'))
+                    ->label('Main Category')
+                    ->options( $cate->groupBy('parent_name')->map->pluck('name', 'id'))
                     ->required(),
 
             ]);

@@ -12,6 +12,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
+use Tiptap\Core\Schema;
 
 class GoodToKnowResource extends Resource
 {
@@ -26,6 +27,7 @@ class GoodToKnowResource extends Resource
         return $form
             ->schema([
                 Section::make('Cover Title')->schema([
+
                     Forms\Components\TextInput::make('cover_title_en')
                         ->required()
                         ->label('Cover Title in EN')
@@ -56,21 +58,37 @@ class GoodToKnowResource extends Resource
                         ->image(),
                     Forms\Components\Toggle::make('is_active')->label('Active Status'),
                 ]),
-                Section::make('Description')->schema([
-                    Forms\Components\RichEditor::make('cover_desc_en')
-                        ->required()
-                        ->label('Cover Description in EN')
-                        ->columnSpanFull(),
-                    Forms\Components\RichEditor::make('cover_desc_mm')
-                        ->label('Cover Description in MM')
-                        ->columnSpanFull(),
-                    Forms\Components\RichEditor::make('main_desc_en')
-                        ->required()
-                        ->label('Main Description in EN')
-                        ->columnSpanFull(),
-                    Forms\Components\RichEditor::make('main_desc_mm')
-                        ->label('Main Description in MM')
-                        ->columnSpanFull(),
+                Section::make('Description')
+                    ->collapsible()
+                    ->collapsed()
+                    ->schema([
+                        Section::make('For Cover')
+                            ->collapsed()
+                            ->collapsible()
+                            ->schema([
+                            Forms\Components\RichEditor::make('cover_desc_en')
+                                ->required()
+                                ->label('Cover Description in EN')
+                                ->columnSpanFull(),
+                            Forms\Components\RichEditor::make('cover_desc_mm')
+                                ->label('Cover Description in MM')
+                                ->columnSpanFull(),
+                        ]),
+
+                        Section::make('For Detail')
+                            ->collapsed()
+                            ->collapsible()
+                                ->schema([
+                                    Forms\Components\RichEditor::make('main_desc_en')
+                                        ->required()
+                                        ->label('Main Description in EN')
+                                        ->columnSpanFull(),
+                                    Forms\Components\RichEditor::make('main_desc_mm')
+                                        ->label('Main Description in MM')
+                                        ->columnSpanFull(),
+                                ])
+
+
                 ]),
 
             ]);
@@ -113,6 +131,7 @@ class GoodToKnowResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

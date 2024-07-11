@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\MainCategory;
+use App\Observers\MainCategoryObserver;
 use Filament\Support\Assets\Css;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Support\ServiceProvider;
@@ -24,5 +26,7 @@ class AppServiceProvider extends ServiceProvider
         FilamentAsset::register([
             Css::make('my_custom_style', __DIR__.'/../../resources/css/tiptap/extension.css'),
         ]);
+
+        MainCategory::observe(MainCategoryObserver::class);
     }
 }

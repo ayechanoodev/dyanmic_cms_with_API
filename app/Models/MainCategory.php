@@ -71,6 +71,11 @@ class MainCategory extends Model
         return $this->hasOne(Page::class)->latest();
     }
 
+    public function pages()
+    {
+        return $this->hasMany(Page::class)->latest();
+    }
+
     public static function withGenerationLevels($type= null)
     {
         if(is_null($type)){
