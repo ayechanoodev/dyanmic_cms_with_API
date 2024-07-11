@@ -188,8 +188,12 @@ class Setting extends Page implements HasForms
                     ->tabs([
                         Tabs\Tab::make('General Information')
                             ->schema([
-                                TextInput::make('phone')
-                                    ->tel(),
+                               TextInput::make('phone')
+                                    ->tel()
+                                    ->placeholder('9xxxxxxxxx')
+                                    ->required()
+                                    ->prefix('+95')
+                                    ->maxLength(12),
                                 TextInput::make('facebook')
                                     ->url(),
                                 TextInput::make('youtube')

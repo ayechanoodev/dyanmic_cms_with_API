@@ -37,7 +37,7 @@ class ContactResource extends Resource
                     ->maxLength(255),
                 Forms\Components\TextInput::make('phone')
                     ->tel()
-                    ->telRegex('/^(?:\+95|09)[-\s\.]?\d{1,3}[-\s\.]?\d{3}[-\s\.]?\d{4,6}$/')
+                    ->placeholder('9xxxxxxxxx')
                     ->required()
                     ->prefix('+95-')
                     ->maxLength(12),
