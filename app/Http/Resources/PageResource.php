@@ -14,6 +14,7 @@ class PageResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+
         $data = ['id'          => $this->id,
             'type'             => $this->type_id,
             'main_category_id' => $this->main_category_id,
@@ -33,6 +34,7 @@ class PageResource extends JsonResource
         ];
         $maincategory = $this->maincategory;
         $children = $maincategory->children;
+
         if (count($children) > 0) {
             $data['list'] = MainCategoryresource::collection($children);
             $data['products'] = null;

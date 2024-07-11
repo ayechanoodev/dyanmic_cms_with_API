@@ -23,11 +23,14 @@ class FieldResource extends Resource
 
     public static function form(Form $form): Form
     {
+
+
+
         return $form
             ->schema([
                 Forms\Components\Select::make('main_category_id')
                     ->label('Choose Category')
-                    ->options(MainCategory::all()->pluck('name', 'id')),
+                    ->options(MainCategory::getChildrenWithGenerationLevel(1, 1)->pluck('name', 'id')),
                 Forms\Components\TextInput::make('name')
                     ->label('Enter Field Name'),
             ]);
@@ -38,6 +41,7 @@ class FieldResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('category.name'),
+                Tables\Columns\TextColumn::make('category.parent.name'),
                 Tables\Columns\TextColumn::make('name'),
             ])
             ->filters([

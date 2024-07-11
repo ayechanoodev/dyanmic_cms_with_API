@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+use Illuminate\Database\Eloquent\Collection;
+
 class MainCategory extends Model
 {
     use HasFactory;
@@ -50,6 +52,7 @@ class MainCategory extends Model
 
     public function popularProducts()
     {
+
         return $this->hasMany(Product::class)->where('is_popular', true);
     }
 
@@ -67,6 +70,84 @@ class MainCategory extends Model
     {
         return $this->hasOne(Page::class)->latest();
     }
+
+    public static function withGenerationLevels($type= null)
+    {
+        if(is_null($type)){
+            $categories = self::with('children')->whereNull('parent_id')->get();
+        }else{
+            $categories = self::with('children')->whereNull('parent_id')->where('type_id', $type)->get();
+        }
+
+        return self::assignGenerationLevels($categories);
+    }
+
+    private static function assignGenerationLevels(Collection $categories, $generation = 0)
+    {
+        foreach ($categories as $category) {
+            $category->generation_level = $generation;
+            if ($category->children) {
+                self::assignGenerationLevels($category->children, $generation + 1);
+            }
+        }
+
+        return $categories;
+    }
+
+    public static function getChildrenWithGenerationLevel($level, $type = null)
+    {
+        $categories = self::withGenerationLevels($type);
+        return self::filterByGenerationLevel($categories, $level);
+    }
+
+    private static function filterByGenerationLevel(Collection $categories, $level)
+    {
+        $filteredCategories = collect();
+
+        foreach ($categories as $category) {
+            if ($category->generation_level == $level) {
+                $filteredCategories->push($category);
+            }
+
+            if ($category->children) {
+                $childFilteredCategories = self::filterByGenerationLevel($category->children, $level);
+                $filteredCategories = $filteredCategories->merge($childFilteredCategories);
+            }
+        }
+
+        return $filteredCategories;
+    }
+
+    public function getAllParents()
+    {
+        $parents = collect();
+        $parent = $this->parent;
+
+        while ($parent) {
+            $parents->push($parent);
+            $parent = $parent->parent;
+        }
+
+        return $parents;
+    }
+
+//    private static function filterByGenerationLevel(Collection $categories, $level)
+//    {
+//        $filteredCategories = collect();
+//
+//        foreach ($categories as $category) {
+//            if ($category->generation_level == $level) {
+//                $filteredCategories->push($category);
+//            }
+//
+//            if ($category->children) {
+//                $childFilteredCategories = self::filterByGenerationLevel($category->children, $level);
+//                $filteredCategories = $filteredCategories->merge($childFilteredCategories);
+//            }
+//        }
+//
+//        return $filteredCategories;
+//    }
 
 
 }

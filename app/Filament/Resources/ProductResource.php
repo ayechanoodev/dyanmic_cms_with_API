@@ -59,6 +59,29 @@ SELECT name, id,
      generation_number
 FROM generation where generation_number = 2 ;'));
 
+        $cate =  collect(\DB::select('WITH RECURSIVE generation AS (
+    SELECT id, name ,
+        parent_id,
+        0 AS generation_number
+    FROM main_categories
+    WHERE parent_id IS NULL
+
+UNION ALL
+
+    SELECT child.id,child.name,
+        child.parent_id,
+        generation_number+1 AS generation_number
+    FROM main_categories child
+    JOIN generation g
+      ON g.id = child.parent_id
+)
+
+SELECT  generation.*, m.name as parent_name
+FROM generation
+join main_categories m on m.id = generation.parent_id
+ where generation_number = 2 ;'));
+
+
         return $form
             ->schema([
                 Section::make()
@@ -71,8 +94,7 @@ FROM generation where generation_number = 2 ;'));
 
                         Select::make('main_category_id')->label('Choose Category')
                             ->options(
-                                fn ($record) => (MainCategory::doesntHave('children')->with('parent')
-                                    ->get()->groupBy('parent.name')->map->pluck('name', 'id'))
+                                $cate->groupBy('parent_name')->map->pluck('name', 'id')
                             )
                             ->getOptionLabelFromRecordUsing(fn (Model $record) => dd($record))
                             ->searchable()

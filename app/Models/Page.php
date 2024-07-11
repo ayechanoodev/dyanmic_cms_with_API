@@ -23,6 +23,7 @@ class Page extends Model
 
     public function maincategory()
     {
+
         return $this->belongsTo(MainCategory::class, 'main_category_id', 'id');
     }
 
