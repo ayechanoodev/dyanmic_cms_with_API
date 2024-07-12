@@ -55,11 +55,11 @@ class DownloadBrochureResource extends Resource
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\ImageColumn::make('image'),
-                Tables\Columns\TextColumn::make('download_file')
-                    ->formatStateUsing(
-                        fn ($state, $record) => '<a href="'.Storage::url($record->download_file).'" download>Download File</a>'
-                    )
-                    ->html(),
+//                Tables\Columns\TextColumn::make('download_file')
+//                    ->formatStateUsing(
+//                        fn ($state, $record) => '<a href="'.Storage::url($record->download_file).'" download>Download File</a>'
+//                    )
+//                    ->html(),
                 Tables\Columns\TextColumn::make('category.title_en')
                     ->limit(20)
                     ->sortable(),
