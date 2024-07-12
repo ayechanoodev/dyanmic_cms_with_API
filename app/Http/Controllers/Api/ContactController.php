@@ -43,8 +43,8 @@ class ContactController extends BaseController
             ],
             'action' => [
                 'title' => [
-                    'en' => 'Call Now',
-                    'mm' => 'Call Now',
+                    'en' => $siteSetting->contact_us_footer_action_title_en,
+                    'mm' => $siteSetting->contact_us_footer_action_title_mm ?? $siteSetting->contact_us_footer_action_title_en,
                 ],
                 'is_internal'  => strpos($siteSetting->contact_us_footer_action, config('app.url')) !== false,
                 'link' => $siteSetting->contact_us_footer_action
