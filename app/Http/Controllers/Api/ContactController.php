@@ -24,12 +24,7 @@ class ContactController extends BaseController
             'contact_us_footer_desc_mm',
             'contact_us_footer_action',
             'contact_us_footer_image', 'contact_us_footer_action_title_en','contact_us_footer_action_title_mm')
-
             ->first();
-
-
-
-
 
 
         $footer = $siteSetting ? [

@@ -132,8 +132,10 @@ join main_categories m on m.id = generation.parent_id
                 Section::make()
                     ->schema([
                         FileUpload::make('image')->label('Upload Image'),
-                        FileUpload::make('brouchure_pdf')->label('Upload Brouchure')
-                            ->directory('brouchures')->downloadable(),
+                        FileUpload::make('brouchure_pdf')->label('Upload Brouchure using PDF')
+                            ->directory('brouchures')
+                            ->acceptedFileTypes(['application/pdf'])
+                            ->downloadable(),
                         //                        Textarea::make('cover_desc')->rows(3)
                     ])->columnSpan(1),
 
