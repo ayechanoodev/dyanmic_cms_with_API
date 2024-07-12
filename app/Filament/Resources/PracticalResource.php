@@ -56,23 +56,23 @@ join pages p on p.main_category_id = generation.id
                     ->label('Title in EN ')->required(),
                 TextInput::make('mm_title')
                     ->label('Title in MM'),
-                TextInput::make('en_desc')
+                Forms\Components\Textarea::make('en_desc')
                     ->label('Short Description in EN')->required(),
 
-                TextInput::make('mm_desc')
+                Forms\Components\Textarea::make('mm_desc')
                     ->label('Short Description in MM'),
 
                 FileUpload::make('cover_img')->columnSpan(1)->required(),
 
-                Checkbox::make('link_exist')->label('add link?')->live(),
-                TextInput::make('link_en_name')->label('Text in EM')->visible(fn (Forms\Get $get) => $get('link_exist'))->required(fn (Forms\Get $get) => $get('link_exist')),
-                TextInput::make('link_mm_name')->label('Text in MM')->visible(fn (Forms\Get $get) => $get('link_exist')),
+//                Checkbox::make('link_exist')->label('add link?')->live(),
+//                TextInput::make('link_en_name')->label('Text in EM')->visible(fn (Forms\Get $get) => $get('link_exist'))->required(fn (Forms\Get $get) => $get('link_exist')),
+//                TextInput::make('link_mm_name')->label('Text in MM')->visible(fn (Forms\Get $get) => $get('link_exist')),
 
-                Select::make('goto')
-                    ->label('Choose Redirect Link')
-                    ->options(MainCategory::all()->pluck('name', 'id'))
-                    ->visible(fn (Forms\Get $get) => $get('link_exist'))
-                    ->required(fn (Forms\Get $get) => $get('link_exist')),
+//                Select::make('goto')
+//                    ->label('Choose Redirect Link')
+//                    ->options(MainCategory::all()->pluck('name', 'id'))
+//                    ->visible(fn (Forms\Get $get) => $get('link_exist'))
+//                    ->required(fn (Forms\Get $get) => $get('link_exist')),
 
                 Select::make('main_category_id')
                     ->label('Main Category')

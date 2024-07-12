@@ -51,6 +51,7 @@ class Setting extends Page implements HasForms
     public function mount(): void
     {
         $siteSetting = SiteSetting::first();
+
 //        dd($siteSetting);
         $homepage = HomePage::with('banner')->first();
         $homeattr['home'] = ['banners' => [],
@@ -149,6 +150,8 @@ class Setting extends Page implements HasForms
             'contact_us_footer_desc_en'  => $siteSetting['contact_us_footer_desc_en'],
             'contact_us_footer_desc_mm'  => $siteSetting['contact_us_footer_desc_mm'],
             'contact_us_footer_action'   => $siteSetting['contact_us_footer_action'],
+            'contact_us_footer_action_title_en'   => $siteSetting['contact_us_footer_action_title_en'],
+            'contact_us_footer_action_title_mm'   => $siteSetting['contact_us_footer_action_title_mm'],
             'contact_us_footer_image'    => $siteSetting['contact_us_footer_image'],
             'about' => ['footer' => null, 'banner' => null]
         ];
@@ -215,8 +218,8 @@ class Setting extends Page implements HasForms
                                                 ->schema([
                                                     TextInput::make("home.banners.{$i}.title_en"),
                                                     TextInput::make("home.banners.{$i}.title_mm"),
-                                                    TextInput::make("home.banners.{$i}.desc_en"),
-                                                    TextInput::make("home.banners.{$i}.desc_mm"),
+                                                    Textarea::make("home.banners.{$i}.desc_en"),
+                                                    Textarea::make("home.banners.{$i}.desc_mm"),
                                                     Hidden::make("home.banners.{$i}.old_id"),
                                                     FileUpload::make("home.banners.{$i}.image")
                                                         ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())->prepend(date('Y-m-d').'-'.strtotime(date('H:i:s')).'_banner-')),
@@ -342,8 +345,8 @@ class Setting extends Page implements HasForms
                                             })->maxItems(3),
                                         TextInput::make('home.prj_ref.title_en'),
                                         TextInput::make('home.prj_ref.title_mm'),
-                                        TextInput::make('home.prj_ref.desc_en'),
-                                        TextInput::make('home.prj_ref.desc_mm'),
+                                        Textarea::make('home.prj_ref.desc_en'),
+                                        Textarea::make('home.prj_ref.desc_mm'),
                                     ])->columns([
                                         'sm'  => 2,
                                         'xl'  => 2,
@@ -527,8 +530,8 @@ class Setting extends Page implements HasForms
                                                     ->schema([
                                                     TextInput::make('support.quote_title_en')->label('Quote Title in En'),
                                                     TextInput::make('support.quote_title_mm')->label('Quote Title in Mm'),
-                                                    TextInput::make('support.quote_short_desc_en')->label('Quote Short Description in En'),
-                                                    TextInput::make('support.quote_short_desc_mm')->label('Quote Short Description in Mm'),
+                                                        Textarea::make('support.quote_short_desc_en')->label('Quote Short Description in En'),
+                                                        Textarea::make('support.quote_short_desc_mm')->label('Quote Short Description in Mm'),
                                                     TextInput::make('support.quote_desc_en')->label('Quote Description in En'),
                                                     TextInput::make('support.quote_desc_mm')->label('Quote Description in Mm'),
 
@@ -554,10 +557,10 @@ class Setting extends Page implements HasForms
                                                     ->schema([
                                                     TextInput::make('support.goodToKnow_title_en')->label('Good to Know Title in EN'),
                                                     TextInput::make('support.goodToKnow_title_mm')->label('Good to Know Title in MM'),
-                                                    TextInput::make('support.goodToKnow_short_desc_en')->label('Good to Know Short Description in EN'),
-                                                    TextInput::make('support.goodToKnow_short_desc_mm')->label('Good to Know Short Description in MM'),
-                                                    TextInput::make('support.goodToKnow_desc_en')->label('Good to Know Description in EN'),
-                                                    TextInput::make('support.goodToKnow_desc_mm')->label('Good to Know Description in MM'),
+                                                        Textarea::make('support.goodToKnow_short_desc_en')->label('Good to Know Short Description in EN'),
+                                                        Textarea::make('support.goodToKnow_short_desc_mm')->label('Good to Know Short Description in MM'),
+                                                        Textarea::make('support.goodToKnow_desc_en')->label('Good to Know Description in EN'),
+                                                        Textarea::make('support.goodToKnow_desc_mm')->label('Good to Know Description in MM'),
                                                     FileUpload::make('support.goodToKnow_image'),
                                                     Checkbox::make("support.gtoknow.action.status")->label('Add Action Button')->live(),
 
