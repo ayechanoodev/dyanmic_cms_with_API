@@ -9,6 +9,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Storage;
 
 class DownloadBrochureResource extends Resource
 {
@@ -55,7 +56,10 @@ class DownloadBrochureResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\ImageColumn::make('image'),
                 Tables\Columns\TextColumn::make('download_file')
-                    ->searchable(),
+                    ->formatStateUsing(
+                        fn ($state, $record) => '<a href="'.Storage::url($record->download_file).'" download>Download File</a>'
+                    )
+                    ->html(),
                 Tables\Columns\TextColumn::make('category.title_en')
                     ->limit(20)
                     ->sortable(),
