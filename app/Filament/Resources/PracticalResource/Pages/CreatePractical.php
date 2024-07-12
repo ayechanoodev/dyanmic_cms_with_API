@@ -12,9 +12,9 @@ class CreatePractical extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         //        $data['user_id'] = auth()->id();
-        if ($data['link_exist'] === false) {
-            unset($data['link_exist']);
-        }
+//        if ($data['link_exist'] === false) {
+//            unset($data['link_exist']);
+//        }
 
         return $data;
     }

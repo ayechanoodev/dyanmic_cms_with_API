@@ -19,9 +19,9 @@ class EditPractical extends EditRecord
 
     protected function mutateFormDataBeforeFill(array $data): array
     {
-        if ($data['goto']) {
-            $data['link_exist'] = true;
-        }
+//        if ($data['goto']) {
+//            $data['link_exist'] = true;
+//        }
 
         //        unset($data['is_admin']);
 
