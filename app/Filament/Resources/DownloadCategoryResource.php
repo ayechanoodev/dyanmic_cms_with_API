@@ -43,7 +43,7 @@ class DownloadCategoryResource extends Resource
                         Forms\Components\Textarea::make('desc_mm')
                             ->label('Description In Mm')
                             ->columnSpanFull(),
-                        Forms\Components\Repeater::make('brochures')
+                        /*Forms\Components\Repeater::make('brochures')
                             ->schema([
                                 Forms\Components\TextInput::make('title_en')
                                     ->required()
@@ -62,7 +62,7 @@ class DownloadCategoryResource extends Resource
 
                             ->hidden(fn (Forms\Get $get) => $get('parent_id') === null)
                             ->columns(2)
-                            ->columnSpanFull(),
+                            ->columnSpanFull(),*/
 
                     ])
                     ->columns(2)
@@ -78,6 +78,7 @@ class DownloadCategoryResource extends Resource
                                     ->maxLength(255)
                                     ->unique(DownloadCategory::class, 'slug', ignoreRecord: true),
                                 Forms\Components\Select::make('parent_id')
+                                    ->label('Choose Section')
                                     ->relationship('parent', 'title_en')
                                     ->reactive()
                                     ->afterStateUpdated(fn ($state, Forms\Set $set) => $set('image_hidden', $state === null))

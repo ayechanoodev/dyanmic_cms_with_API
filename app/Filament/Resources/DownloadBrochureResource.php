@@ -23,17 +23,21 @@ class DownloadBrochureResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title_en')
+                    ->label('Title in EN')
                     ->required()
                     ->maxLength(255),
                 Forms\Components\TextInput::make('title_mm')
+                    ->label('Title in MM')
                     ->maxLength(255),
                 Forms\Components\FileUpload::make('image')
                     ->image(),
                 Forms\Components\FileUpload::make('download_file')
+                    ->label('Upload File with PDF extension')
                     ->directory('download_category')
-                // ->acceptedF  ileTypes(['application/pdf'])
+                    ->acceptedFileTypes(['application/pdf'])
                 ,
                 Forms\Components\Select::make('download_category_id')
+                    ->label('Choose Category')
                     ->relationship(name: 'category', titleAttribute: 'title_en'),
 
             ]);
