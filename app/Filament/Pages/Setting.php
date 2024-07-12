@@ -414,11 +414,11 @@ class Setting extends Page implements HasForms
                                             ->collapsible()
                                             ->collapsed()
                                             ->schema([
-                                                TextInput::make('us_title_en')->label('About us Title in en'),
-                                                TextInput::make('us_title_mm')->label('About us Title in mm'),
-                                                RichEditor::make('us_desc_en')->label('Description in Mm')
+                                                TextInput::make('us_title_en')->label('About us Title in EN'),
+                                                TextInput::make('us_title_mm')->label('About us Title in MM'),
+                                                RichEditor::make('us_desc_en')->label('Description in EN')
                                                     ->columnSpanFull()->toolbarButtons([]),
-                                                RichEditor::make('us_desc_mm')->label('Description in Mm')->columnSpanFull()->toolbarButtons([]),
+                                                RichEditor::make('us_desc_mm')->label('Description in MM')->columnSpanFull()->toolbarButtons([]),
                                                 Repeater::make('us_mvv')
                                                     ->label('Mission && Vision')
                                                     ->schema([
@@ -521,7 +521,10 @@ class Setting extends Page implements HasForms
 
                                         Group::make()
                                             ->schema([
-                                                Section::make([
+                                                Section::make()
+                                                    ->collapsible()
+                                                    ->collapsed()
+                                                    ->schema([
                                                     TextInput::make('support.quote_title_en')->label('Quote Title in En'),
                                                     TextInput::make('support.quote_title_mm')->label('Quote Title in Mm'),
                                                     TextInput::make('support.quote_short_desc_en')->label('Quote Short Description in En'),
@@ -545,13 +548,16 @@ class Setting extends Page implements HasForms
                                                     ])->visible(fn (Get $get) => $get("support.quote.action.status")),
                                                 ])->columns(2)->description('Quote Section'),
 
-                                                Section::make([
-                                                    TextInput::make('support.goodToKnow_title_en')->label('Good to Know Title in En'),
-                                                    TextInput::make('support.goodToKnow_title_mm')->label('Good to Know Title in Mm'),
-                                                    TextInput::make('support.goodToKnow_short_desc_en')->label('Good to Know Short Description in En'),
-                                                    TextInput::make('support.goodToKnow_short_desc_mm')->label('Good to Know Short Description in Mm'),
-                                                    TextInput::make('support.goodToKnow_desc_en')->label('Good to Know Description in En'),
-                                                    TextInput::make('support.goodToKnow_desc_mm')->label('Good to Know Description in Mm'),
+                                                Section::make()
+                                                    ->collapsed()
+                                                    ->collapsible()
+                                                    ->schema([
+                                                    TextInput::make('support.goodToKnow_title_en')->label('Good to Know Title in EN'),
+                                                    TextInput::make('support.goodToKnow_title_mm')->label('Good to Know Title in MM'),
+                                                    TextInput::make('support.goodToKnow_short_desc_en')->label('Good to Know Short Description in EN'),
+                                                    TextInput::make('support.goodToKnow_short_desc_mm')->label('Good to Know Short Description in MM'),
+                                                    TextInput::make('support.goodToKnow_desc_en')->label('Good to Know Description in EN'),
+                                                    TextInput::make('support.goodToKnow_desc_mm')->label('Good to Know Description in MM'),
                                                     FileUpload::make('support.goodToKnow_image'),
                                                     Checkbox::make("support.gtoknow.action.status")->label('Add Action Button')->live(),
 
@@ -607,7 +613,27 @@ class Setting extends Page implements HasForms
                                     ]),
                             ])
                             ->columns(2),
-                        Tabs\Tab::make('Contact us')
+                        Tabs\Tab::make('Contact us (Footer Section)')
+                            ->schema([
+                                TextInput::make('contact_us_footer_title_en')->label('  Title in EN'),
+                                TextInput::make('contact_us_footer_title_mm')->label('  Title in MM'),
+                                TextInput::make('contact_us_sub_title_en')->label('  Sub Title in EN'),
+                                TextInput::make('contact_us_sub_title_mm')->label('  Sub Title in MM'),
+                                TextInput::make('contact_us_footer_desc_en')->label('  Description in EN'),
+                                TextInput::make('contact_us_footer_desc_mm')->label('  Description in MM'),
+
+                                FileUpload::make('contact_us_footer_image')->required(),
+                                Fieldset::make()->label('Action Setting')->schema([
+                                    TextInput::make('contact_us_footer_action_title_en')->label('Action Title in EN')
+                                        ->required(),
+                                    TextInput::make('contact_us_footer_action_title_mm')->label('Action Title in MM')
+                                        ->required(),
+                                    TextInput::make('contact_us_footer_action')->label('Enter URL or Phone No')
+                                        ->required(),
+                                ]),
+                            ]),
+
+                       /* Tabs\Tab::make('Contact us')
                             ->schema([
                                 TextInput::make('contact_us_footer_title_en')->label('Contact us Footer Title in EN'),
                                 TextInput::make('contact_us_footer_title_mm')->label('Contact us Footer Title in MM'),
@@ -619,7 +645,7 @@ class Setting extends Page implements HasForms
                                 TextInput::make('contact_us_footer_action_title_en')->label('Action Title in EN')->requiredWith('contact_us_footer_action'),
                                 TextInput::make('contact_us_footer_action_title_mm')->label('Action Title in MM')->requiredWith('contact_us_footer_action'),
                                 FileUpload::make('contact_us_footer_image')->required(),
-                            ]),
+                            ]),*/
 
                     ]),
 
@@ -694,7 +720,11 @@ class Setting extends Page implements HasForms
 
 
 
-            $attributes = array_merge($existingSettings->toArray(), $attributes);
+
+
+
+
+            $new_attr = array_merge($existingSettings->toArray(), $attributes);
 
             $homeAttr = $data['home'];
             $this->updateHome($homeAttr);
@@ -704,6 +734,8 @@ class Setting extends Page implements HasForms
 
 
             SiteSetting::updateOrCreate(['id' => 1], $attributes);
+
+//            dd(SiteSetting::first());
 
 
             $this->aboutUsSave($data['about']);

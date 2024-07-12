@@ -36,7 +36,9 @@ class SiteSetting extends Model
         'us_first_contact_sub_title_en',
         'us_first_contact_sub_title_mm',
         'us_second_contact_sub_title_en',
-        'us_second_contact_sub_title_mm'
+        'us_second_contact_sub_title_mm',
+        'contact_us_footer_action',
+        'contact_us_footer_action_title_en','contact_us_footer_action_title_mm'
     ];
 
 
