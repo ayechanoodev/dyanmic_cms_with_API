@@ -83,6 +83,8 @@ class EditFooter extends EditRecord
 
         foreach ($data['detail'] as $detail) {
 
+
+
 //
 //            if (is_null($detail['image']) && $detail['action_link_exist'] == false) {
 //                continue;
@@ -128,9 +130,8 @@ class EditFooter extends EditRecord
 
 
 
-             $updateDate =  Footerdetail::create($item);
+             Footerdetail::create($item);
 
-          return $updateDate;
 
 
         }
