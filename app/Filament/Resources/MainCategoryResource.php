@@ -86,6 +86,7 @@ FROM generation where generation_number <2 ;'));
                     ->live(),
                 Select::make('parent_id')
                     ->options($parent_list->pluck('name','id')->toArray())
+                    ->required(fn(Get $get) => $get('is_child') === true )
                     ->visible(fn (GET $get) => $get('is_child') === true),
 
             ]);

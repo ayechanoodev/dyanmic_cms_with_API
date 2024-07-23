@@ -57,6 +57,7 @@ UNION ALL
 
 SELECT name, id,
      generation_number
+
 FROM generation where generation_number = 2 ;'));
 
         $cate =  collect(\DB::select('WITH RECURSIVE generation AS (
@@ -90,7 +91,7 @@ join main_categories m on m.id = generation.parent_id
 
                         Select::make('application')
                             ->multiple()
-                            ->options($main_list->pluck('name', 'id')),
+                            ->options( $cate->groupBy('parent_name')->map->pluck('name', 'id')),
 
                         Select::make('main_category_id')->label('Choose Category')
                             ->options(

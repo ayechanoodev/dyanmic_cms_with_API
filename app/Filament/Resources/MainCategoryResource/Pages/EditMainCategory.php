@@ -5,6 +5,7 @@ namespace App\Filament\Resources\MainCategoryResource\Pages;
 use App\Filament\Resources\MainCategoryResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Database\Eloquent\Model;
 
 class EditMainCategory extends EditRecord
 {
@@ -24,5 +25,13 @@ class EditMainCategory extends EditRecord
         }
 
         return $data;
+    }
+    protected function handleRecordUpdate(Model $record, array $data): Model
+    {
+        if($data['is_child'] == false){
+            $data['parent_id'] = null;
+        }
+        $record->update($data);
+        return $record;
     }
 }
