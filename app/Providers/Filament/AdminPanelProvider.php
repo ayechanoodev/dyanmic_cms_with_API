@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Pages\Auth\Login;
 use App\Filament\Pages\Setting;
+use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -28,6 +29,11 @@ class AdminPanelProvider extends PanelProvider
     {
         return $panel
             ->default()
+            ->font(
+                'Inter',
+                url: asset('css/font.css'),
+                provider: LocalFontProvider::class,
+            )
             ->id('admin')
             ->path('admin')
             ->login(Login::class)
@@ -41,8 +47,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
-                 Widgets\AccountWidget::class,
-//                 Widgets\FilamentInfoWidget::class,
+                Widgets\AccountWidget::class,
+                //                 Widgets\FilamentInfoWidget::class,
             ])
             ->userMenuItems([
                 MenuItem::make()
