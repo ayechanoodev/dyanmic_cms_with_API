@@ -59,12 +59,12 @@ class ProductDetailResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                // Tables\Actions\EditAction::make(),
+                // Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+                    // Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
     }
@@ -80,8 +80,8 @@ class ProductDetailResource extends Resource
     {
         return [
             'index'  => Pages\ListProductDetails::route('/'),
-            'create' => Pages\CreateProductDetail::route('/create'),
-            'edit'   => Pages\EditProductDetail::route('/{record}/edit'),
+            // 'create' => Pages\CreateProductDetail::route('/create'),
+            // 'edit'   => Pages\EditProductDetail::route('/{record}/edit'),
         ];
     }
 }
