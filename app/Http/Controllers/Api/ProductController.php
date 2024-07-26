@@ -15,8 +15,12 @@ class ProductController extends BaseController
         $opts = $request->all();
         $query = Product::query();
 
+
         if (array_key_exists('category_id', $opts)) {
-            $query->where('main_category_id', $opts['category_id']);
+            $query->where('main_category_id', $opts['category_id'])
+                ->orwhereHas('applications', function($q) use($opts){
+                    $q->where('main_category_id', $opts['category_id']);
+                });
         }
 
         return response()->json([
