@@ -45,7 +45,12 @@ class ProductController extends BaseController
         $main_category = null;
 
         if ($request->filled('category_id')) {
-            $query->where('main_category_id', $request->category_id);
+            $query->where('main_category_id', $request->category_id)
+                ->orWhereHas('applications', function($q) use ($request){
+                    $q->where('main_category_id', $request->category_id);
+                });
+
+
             $main_category = MainCategory::where('id', $request->category_id)->first();
         }
 
