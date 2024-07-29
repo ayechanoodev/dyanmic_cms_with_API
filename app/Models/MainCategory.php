@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\App;
 
 class MainCategory extends Model
 {
@@ -53,8 +54,13 @@ class MainCategory extends Model
     public function popularProducts()
     {
 
-        return $this->hasMany(Product::class)->where('is_popular', true);
+        return $this->belongsToMany(Product::class, 'applications', 'main_category_id', 'product_id')
+                ->where('is_popular', 1);
+
     }
+
+
+
 
     public function practicals()
     {

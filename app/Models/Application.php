@@ -15,4 +15,5 @@ class Application extends Model
     {
         return $this->belongsTo(MainCategory::class, 'main_category_id', 'id');
     }
+
 }
