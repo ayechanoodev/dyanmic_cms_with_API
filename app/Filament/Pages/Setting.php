@@ -223,7 +223,7 @@ class Setting extends Page implements HasForms
                                                     Textarea::make("home.banners.{$i}.desc_mm"),
                                                     Hidden::make("home.banners.{$i}.old_id"),
                                                     FileUpload::make("home.banners.{$i}.image")
-                                                        ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())->prepend(date('Y-m-d') . '-' . strtotime(date('H:i:s')) . '_banner-')),
+                                                        ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) str_replace(' ','_',str($file->getClientOriginalName())->prepend(date('Y-m-d') . '-' . strtotime(date('H:i:s')) . '_banner-'))),
                                                     Checkbox::make("home.banners.{$i}.action.status")->label('Add Action Button')->live(),
 
                                                     Fieldset::make()->label('Action Setting')->schema([
@@ -412,6 +412,8 @@ class Setting extends Page implements HasForms
                                                 ->columnSpanFull(),
                                         ])->visible(fn (Get $get) => $get('about.banner.action.status')),
                                     ])->columns(2)->columnSpanFull()->label('Banner'),
+
+
 
 
                                 Section::make('Step 2: Main Section')
