@@ -231,11 +231,17 @@ class SiteSettingController extends Controller
         $cate_list = [];
 
         if (! is_null($page->category_list)) {
-            $cate_list = json_decode($page->category_list);
+            $cate_list = collect(json_decode($page->category_list));
         }
 
-        $main_categories = MainCategory::whereIn('id', $cate_list)->get();
-        $arr['category_list'] = MainCategoryresource::collection($main_categories);
+
+        $main_categories = MainCategory::whereIn('id', $cate_list)
+                            ->get();
+        $list = $cate_list->map(function($id) use ( $main_categories){
+            return $main_categories->where('id', $id)->first();
+        });
+
+        $arr['category_list'] = MainCategoryresource::collection($list);
 
         $arr['middle_img'] = [
             'image'         => url('storage/'.$page->m_img),
