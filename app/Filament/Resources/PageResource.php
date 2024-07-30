@@ -40,7 +40,9 @@ class PageResource extends Resource
 
         return $form->schema([
             Components\Select::make('type_id')
-                ->options(Type::all()->pluck('name', 'id'))->live(),
+                ->options(Type::all()->pluck('name', 'id'))
+                ->required()
+                ->live(),
             Components\Section::make('Fill the information')
                 ->schema(function () {
                     return [
@@ -58,6 +60,7 @@ class PageResource extends Resource
                                     Components\Grid::make()->schema([
                                         Components\Select::make('main_category_id')
                                             ->label('Category')
+                                            ->required()
                                             ->options(function (Forms\Get $get) {
                                                 $type = $get('type_id');
 

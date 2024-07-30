@@ -33,7 +33,7 @@ class CreatePage extends CreateRecord
             'desc_mm'          => $data['desc_mm'],
             'card_style'       => $data['card_style'],
             'card_image_style' => $data['card_image_style'],
-            'direct_products'  => $data['direct_products'],
+            'direct_products'  => $data['direct_products'] ?? 0,
         ]);
 
         //        create banner
