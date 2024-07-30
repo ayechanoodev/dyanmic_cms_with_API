@@ -59,6 +59,15 @@ class EditPage extends EditRecord
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
 
+
+        if(!array_key_exists('card_style',$data) || is_null($data['card_style'])){
+            $data['card_style'] = 1;
+        }
+
+        if(!array_key_exists('card_image_style',$data) || is_null($data['card_image_style'])){
+            $data['card_image_style'] = 1;
+        }
+
         //create Product
         $page = [
             'code'             => 'product',
