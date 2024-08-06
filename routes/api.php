@@ -74,6 +74,11 @@ Route::get('site-setting', function (): void {
     dd(SiteSetting::get()->toArray()[0]);
 });
 
+Route::get('/analytics-api', function ():void{
+  $data =  \Spatie\Analytics\Facades\Analytics::fetchVisitorsAndPageViews(\Spatie\Analytics\Period::days(7));
+  dd($data);
+});
+
 // Route::get('support', [SiteSettingController::class, 'siteMeta']);
 
 Route::fallback(fn () => 'Hm, why did you land here somehow?');
