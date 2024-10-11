@@ -19,7 +19,7 @@ class User extends Authenticatable implements  FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        $user = User::where('email', $this->email)->frist();
+        $user = User::where('email', $this->email)->first();
         return (bool)$user;
 
     }
